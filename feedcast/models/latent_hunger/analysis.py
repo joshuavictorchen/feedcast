@@ -926,8 +926,9 @@ def main() -> None:
     log("  2. Multiplicative satiety produces meaningful volume-sensitive variation")
     log("  3. Circadian modulation adds no benefit on top of volume sensitivity")
     log("  4. Episode-level data improves all walk-forward metrics (~20%)")
-    log("  5. Internal episode gap1_MAE prefers sr~0.33; canonical multi-window")
-    log("     scoring prefers sr~1.2 — metrics disagree on direction")
+    log("  5. Internal episode gap1_MAE and canonical multi-window scoring")
+    log("     disagree on optimal sr. The direction and magnitude flip across")
+    log("     exports; see research.md for the current values.")
     log("  6. Volume-gap correlation is weaker at episode level (cluster artifact removed)")
     log("  7. Breastfeed merge has negligible impact on current data")
 

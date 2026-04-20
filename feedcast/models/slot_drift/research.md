@@ -22,12 +22,12 @@ episode slots and tracks their drift. The key research questions are:
 
 | Field | Value |
 |---|---|
-| Run date | 2026-04-16 |
-| Export | `exports/export_narababy_silas_20260416.csv` |
-| Dataset | `sha256:383bff93af3fbf40ff86f1eccecd6d2fefd9a4b7d5093eb1b37174f552ac6e74` |
+| Run date | 2026-04-20 |
+| Export | `exports/export_narababy_silas_20260420.csv` |
+| Dataset | `sha256:32f132d7269668c4a6a074d8defcd5f0be8f886f90be367325831c743867131a` |
 | Command | `.venv/bin/python -m feedcast.models.slot_drift.analysis` |
-| Canonical headline | 76.2 |
-| Availability | 26/26 windows (100%) |
+| Canonical headline | 74.3 |
+| Availability | 25/25 windows (100%) |
 | Full output | [`artifacts/research_results.txt`](artifacts/research_results.txt) |
 
 > **Staleness check:** if the current export differs from the one
@@ -43,7 +43,7 @@ shared replay infrastructure. This produces a multi-window aggregate
 directly comparable across all models.
 
 **Canonical tuning** last ran as a 560-candidate joint sweep via
-`tune_model()` on the 20260416 export, plus replay-CLI boundary checks
+`tune_model()` on the 20260420 export, plus replay-CLI boundary checks
 at finer resolution on all three axes:
 
 - `DRIFT_WEIGHT_HALF_LIFE_DAYS`: `0.5`, `1.0`, `1.5`, `2.0`, `2.5`,
@@ -52,15 +52,13 @@ at finer resolution on all three axes:
   `2.5`, `3.0`
 - `LOOKBACK_DAYS`: `5`, `7`, `9`, `10`, `11`, `12`, `14`, `21`
 
-LOOKBACK=11 is a sharp interior peak (10→68.3, 11→76.2, 12→75.3,
-13→67.3). The prior 20260413 boundary artifact at LOOKBACK=28 (67.8
-then) has receded to 63.5 on this export. THRESHOLD=2.25 is interior
-(2.0→76.0, 2.25→76.2, 2.5→73.6). DRIFT=10.0 sits on a flat plateau
-that extends from ~10 through 100+ (10→76.2, 14→76.2, 20→76.3,
-30→76.2, 100→76.1); the plateau is not a boundary artifact because
-headline declines past ~30 and because DRIFT=10 is the smallest value
-that achieves the plateau score while preserving some recency
-weighting.
+DRIFT=1.0 is a sharp interior peak (0.75→71.7, 1.0→74.3, 1.25→73.3,
+2.0→71.4). LOOKBACK=11 is a sharp interior peak (10→66.7, 11→74.3,
+12→73.3, 14→71.6). THRESHOLD=3.0 sits on a wide plateau from 2.75
+through 8.0+ with total variance 0.4 points (2.75→74.5, 3.0→74.3,
+3.5→74.6, 4.5+→74.7); THRESHOLD=3.0 is retained as the rank-1 sweep
+value and a principled plateau anchor that matches pre-20260416
+historical practice.
 
 `MIN_COMPLETE_DAYS` is not swept because it is a minimum-data guard,
 not a tuning knob.
@@ -95,14 +93,16 @@ jitter so `LOOKBACK_DAYS`, `MATCH_COST_THRESHOLD_HOURS`, and
 jitter or small drift lets many parameter combinations tie).
 
 Prior simulation runs found the synthetic DGP prefers long drift
-half-life (e.g., 7.0 days) and short lookback (e.g., 7 days). The
-current production constants (`DRIFT_WEIGHT_HALF_LIFE_DAYS=10.0`,
-`LOOKBACK_DAYS=11`) now land closer to that synthetic preference
-because the real data has converged toward a stable, oscillating
-pattern with little directional drift — the regime for which both
-synthetic and real tuning favor near-uniform weighting over short
-lookbacks. The **pipeline is sound**: it correctly optimizes for
-whichever data it sees. See the
+half-life (e.g., 7.0 days) and short lookback (e.g., 7 days). On the
+20260420 export the real-data optimum has swung back to a short half-
+life (`DRIFT_WEIGHT_HALF_LIFE_DAYS=1.0`) because directional drift has
+re-emerged: all eight slot positions have shifted 0.2-0.5h later per
+day over the preceding four days. Short half-life captures the linear
+trend; long half-life averages it away. The **pipeline is sound**: it
+correctly optimizes for whichever data it sees, and oscillates the
+drift constant between short-recency and near-uniform weighting as the
+underlying schedule alternates between drifting and stable regimes.
+See the
 [cross-model synthesis](../../research/simulation_study/research.md)
 for the full classification across all four models.
 
@@ -114,109 +114,134 @@ Aggregate scores (weighted by recency, 36h half-life):
 
 | Metric | Score |
 |---|---|
-| Headline | 76.2 |
-| Count | 95.6 |
-| Timing | 61.2 |
+| Headline | 74.3 |
+| Count | 95.9 |
+| Timing | 57.9 |
 
-All 26 windows scored (100% availability).
+All 25 windows scored (100% availability).
 
-The current production constants (`DRIFT_WEIGHT_HALF_LIFE_DAYS=10.0`,
-`LOOKBACK_DAYS=11`, `MATCH_COST_THRESHOLD_HOURS=2.25`) are rank 1 in
-the 560-candidate sweep. LOOKBACK=11 is a sharp interior peak
-(10→68.3, 11→76.2, 12→75.3, 13→67.3). THRESHOLD=2.25 is interior
-(2.0→76.0, 2.25→76.2, 2.5→73.6). DRIFT=10.0 sits on a flat plateau
-(10→76.2, 14→76.2, 20→76.3, 30→76.2, 100→76.1); the plateau peaks
-internally near DRIFT=20 (+0.04 over DRIFT=10) and declines past 30.
+The current production constants (`DRIFT_WEIGHT_HALF_LIFE_DAYS=1.0`,
+`LOOKBACK_DAYS=11`, `MATCH_COST_THRESHOLD_HOURS=3.0`) are rank 1 in
+the 560-candidate sweep. DRIFT=1.0 is a sharp interior peak
+(0.75→71.7, 1.0→74.3, 1.25→73.3, 2.0→71.4). LOOKBACK=11 is a sharp
+interior peak (10→66.7, 11→74.3, 12→73.3, 14→71.6); LOOKBACK=21
+(73.8) is a secondary peak that sits above the 12-14 shoulder because
+slot_count determination uses unweighted median, and extra history
+stabilizes the median at 8 without meaningfully affecting the now
+near-zero-weight drift estimation for older days. THRESHOLD=3.0 sits
+on a wide plateau from 2.75 through 8.0+ (2.75→74.5, 3.0→74.3,
+3.5→74.6, 4.5+→74.7, variance 0.4 points).
 
-Per-window timing scores range from 37.3 to 78.5. The most recent
-windows (April 15) score 72-85 timing; April 14 scores 43-62; April 13
-scores 37-54. The largest improvements over the prior constants
-concentrate on Apr 14 midday cutoffs, where the old regime collapsed
-to headline 43-58 (predicting 5-6 episodes for days with 8-9 actual)
-and the new regime lifts those same windows to 69-78.
+Per-window timing scores range from 43.8 to 70.7. The most recent
+windows (April 19) score 55-70 timing; April 18 scores 45-66; April 17
+scores 44-59. The largest improvements over the prior constants
+concentrate on Apr 18 afternoon cutoffs (timing lifted from 43-49 to
+54-66 range) and Apr 19 mornings (47-50 → 61-70), where directional
+drift capture corrects the template for the late-shifting pattern.
 
 ### Diagnostic findings
 
-**Episode template stability:** 8 slots from a median of 8 episodes per
-day (11 days), using the episode-level template. Only 2 of 11 days match
-the median episode count of 8 (Apr 8, Apr 15), so the initial template
-seed is fragile. The wider lookback's prior benefit (7 of 14 days
-matching a median of 7) does not carry over because episode counts have
-climbed: the 11-day window shows counts [7, 10, 7, 8, 9, 7, 7, 9, 9, 9,
-8], median 8, with most days above or below the median. Template
-refinement (Hungarian match + recompute slot centers) partially
-compensates, and the tighter cost threshold keeps refinement anchored to
-recent-pattern positions.
+**Directional schedule shift:** Over the preceding four days, episode-
+level template seed days moved from [Apr 8, Apr 15] (on the 20260416
+export) to [Apr 15, 16, 18] (on this export). Slot positions are
+0.7-1.9h later across the board, implying an average ~0.2-0.5h per
+slot per day later-shift. This is the signal the shorter drift half-
+life now captures.
 
-**Alignment quality with 2.25h threshold:** Most days have 0-2 unmatched
-episodes at the episode level. Maximum assignment cost per day ranges
-from 1.29h to 2.07h, all within the 2.25h threshold. The tighter
-threshold (down from 3.0h) keeps the template from being pulled toward
-outlier feeds while still admitting nearly every legitimate match.
+**Episode template stability:** 8 slots from a median of 8 episodes
+per day (11 days), using the episode-level template. 3 of 11 days
+match the median episode count of 8 (Apr 15, Apr 16, Apr 18),
+providing a slightly more robust seed than the prior export's 2-day
+seed (Apr 8, Apr 15). The 11-day episode counts are [9, 7, 7, 9, 9,
+9, 8, 8, 7, 8, 9], with the most recent seven days [9, 9, 8, 8, 7, 8,
+9] centered on 8.
 
-**Raw vs. episode comparison:** Raw feeds produce a median of 9 per day
-(mean 9.0); episodes produce a median of 8 (mean 8.2). Episode
-collapsing removes 0-3 cluster-internal feeds per day, with April 5 and
-April 10 showing the largest reductions (10→7 and 9→7 respectively,
-each with multi-feed clusters).
+**Alignment quality with 3.0h threshold:** Most days have 0-1
+unmatched episodes at the episode level. Maximum assignment cost per
+day ranges from 0.18h to 2.83h. The looser threshold admits four
+days (Apr 11 at 2.50h, Apr 12 at 2.93h raw; Apr 9 at 2.83h and Apr 17
+at 2.74h episode-level) that would have been rejected at the prior
+2.25h limit; at DRIFT=1.0 these older days carry near-zero weight in
+drift estimation, so admitting their matches primarily affects
+equal-weighted template refinement without distorting drift.
+
+**Raw vs. episode comparison:** Raw feeds produce a median of 9 per
+day (mean 8.9); episodes produce a median of 8 (mean 8.2). Episode
+collapsing removes 0-3 cluster-internal feeds per day, consistent
+with prior exports.
 
 ## Conclusions
 
 **Disposition: Change.** Constants updated to
-`DRIFT_WEIGHT_HALF_LIFE_DAYS=10.0`, `LOOKBACK_DAYS=11`,
-`MATCH_COST_THRESHOLD_HOURS=2.25`.
+`DRIFT_WEIGHT_HALF_LIFE_DAYS=1.0`, `LOOKBACK_DAYS=11`,
+`MATCH_COST_THRESHOLD_HOURS=3.0`.
 
-The LOOKBACK=14 regime degraded as the baby's recent pattern climbed
-(Apr 10-15 episode-level counts 7, 7, 9, 9, 9, 8; median 9) while the
-14-day median stayed at 8, pulling the template toward older, lower-count
-days. Headline fell from 66.6 (20260413 export) to 65.3 (20260416
-export, same constants), and the most recent retrospective scored 62.3
-with the model predicting 6 episodes against 8 actual.
+The DRIFT=10 (near-uniform weighting) regime degraded on this export
+because directional drift has re-emerged. Episode template seed days
+shifted from [Apr 8, Apr 15] to [Apr 15, 16, 18], slot positions moved
+0.7-1.9h later over four days, and headline with the prior constants
+fell from 76.2 to 66.0 (timing −13.7). This is the tell-tale signature
+of near-uniform weighting trying to fit a trending signal.
 
-Narrower lookback (11 days) drops the oldest three days (Apr 2-4) and
-produces a tighter fit to recent history. Tighter threshold (2.25h) sits
-just above the observed maximum alignment cost (~2.1h on most days) and
-rejects outliers that previously pulled drift estimates off. Near-uniform
-drift weighting (DRIFT=10) reflects that per-slot timing has been
-oscillating without directional drift; at an 11-day window the oldest
-day carries 50% weight, which is the smallest value on the DRIFT
-plateau (the flat region from DRIFT=10 through 100+).
+Shorter half-life (1.0 day) gives yesterday 50% weight, two days ago
+25%, three days ago 12.5%, so drift estimation tracks the current
+trajectory instead of averaging across the pre-shift history. Looser
+threshold (3.0h) admits the higher-cost matches that appear when the
+template moves toward the late-shifted recent pattern; because DRIFT=1
+gives older outliers near-zero weight, the admitted matches affect
+template refinement but not drift estimation, and the sweep confirms
+a wide plateau from 2.75h upward. LOOKBACK=11 is unchanged and
+remains a sharp interior peak; the oldest days stabilize the median
+episode count at 8 without dominating drift.
 
-All three metrics improved: headline +10.9 (65.3→76.2), count +3.3
-(92.3→95.6), timing +14.4 (46.8→61.2). The count-timing gap has narrowed
-from 45.5 to 34.4 points, its smallest value in this model's tuning
-history.
+All three metrics improved: headline +8.3 (66.0→74.3), count +3.7
+(92.2→95.9), timing +10.4 (47.5→57.9). The count-timing gap widened
+to 38.0 points from 34.4, reversing the prior export's trend as
+directional drift (previously masked by the tight-threshold /
+plateau-drift combo) resurfaced as the dominant timing source.
 
 ## Open questions
 
 ### Model-local
 
 - **Drift half-life trajectory:** The drift half-life has followed the
-  trajectory 3.0→1.0→0.25→0.80→7.0→5.0→2.5→10.0, now at near-uniform
-  weighting over an 11-day window (oldest day 50% weight). The plateau
-  at DRIFT≥10 is evidence that the model's linear-drift hypothesis is
-  not carrying much signal on current data — timing is oscillating, not
-  drifting. Future exports should monitor whether a directional trend
-  re-emerges (overnight consolidation, schedule shift) that would pull
-  the optimum back toward a shorter half-life.
-- **Fragile template seed at slot_count=8:** Only 2 of 11 days match the
-  episode-level median of 8 (Apr 8, Apr 15). Template refinement via
-  Hungarian matching partially compensates, but if episode counts drift
-  further up (toward median 9), the seed may need to be rebuilt from a
-  wider lookback window or with a tolerant seed rule.
+  trajectory 3.0→1.0→0.25→0.80→7.0→5.0→2.5→10.0→1.0, oscillating
+  between short-recency (trending regimes) and near-uniform (stable
+  regimes) as the baby's schedule alternates between drifting and
+  settling. The prior export's open question (monitor for directional
+  trend re-emergence) resolved on this export: directional drift
+  reappeared, and the optimum swung back to DRIFT=1.0. Future exports
+  should continue tracking this alternation. A sustained DRIFT<2
+  regime across multiple exports would suggest a persistent drift phase
+  worth studying separately.
+- **Template seed at slot_count=8:** 3 of 11 days match the episode-
+  level median of 8 (Apr 15, 16, 18), a modest improvement over the
+  prior 2-day seed. If episode counts drift further up toward median 9,
+  the seed may need a wider window or a tolerant rule.
 - **LOOKBACK landscape volatility:** The optimum has moved 5→7→10→14→11
-  across recent exports, tracking episode-count shifts. Monitor whether
-  LOOKBACK=11 remains an interior peak on future exports or whether the
-  optimum continues to move.
+  across recent exports, and LOOKBACK=11 has now held across two
+  exports while other constants shifted. At DRIFT=1.0 the drift-
+  estimation dependence on LOOKBACK is weak (older days get near-zero
+  weight); LOOKBACK=11 now primarily governs the unweighted slot-
+  count median. Monitor whether this stability persists.
+- **THRESHOLD plateau width as a drift-regime indicator:** On this
+  export THRESHOLD plateaus from 2.75h to ∞ at DRIFT=1.0; on the prior
+  export it peaked at 2.25h with a sharper interior at DRIFT=10. The
+  wider plateau under short-recency drift is mechanistically consistent
+  (old-day outliers carry near-zero weight) and may be a general
+  signature of the regime, worth tracking as a diagnostic next time
+  DRIFT extends.
 
 ### Cross-cutting
 
-- **Timing as shared bottleneck:** Count (95.6) still substantially
-  outperforms timing (61.2) but the gap has narrowed to 34.4 points
-  (from 38.5 on the prior export). This pattern persists across all
-  five models — see `feedcast/research/README.md`. Slot Drift's +14.4
-  timing gain on this export is the largest single-export timing
-  improvement in its history; the mechanism (tighter threshold + near-
-  uniform drift weighting over a narrower window) may be worth testing
-  as a hypothesis in the timing-variance research item tracked at the
-  hub.
+- **Timing as shared bottleneck:** Count (95.9) still substantially
+  outperforms timing (57.9) and the gap has widened to 38.0 points
+  (from 34.4 on the prior export) as directional drift reemerged and
+  absorbed ~3 points of timing gain that count retained. This pattern
+  persists across all five models — see `feedcast/research/README.md`.
+  Slot Drift's swing between short-DRIFT and long-DRIFT regimes,
+  tracked across exports, may serve as a diagnostic for the broader
+  timing-variance research item: timing suffers more in trending
+  regimes than stable ones, implying the timing-variance bottleneck is
+  at least partially driven by the evaluation period's drift state
+  rather than being a fixed property of the data.

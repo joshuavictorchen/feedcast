@@ -43,10 +43,10 @@ MIN_COMPLETE_DAYS = 3
 
 # Maximum time-of-day distance (hours) for a feed to match a slot.
 # Feeds farther than this are left unmatched (cluster feeds, extras).
-MATCH_COST_THRESHOLD_HOURS = 2.25
+MATCH_COST_THRESHOLD_HOURS = 3.0
 
 # Recency half-life for weighting days in drift and volume estimation.
-DRIFT_WEIGHT_HALF_LIFE_DAYS = 10.0
+DRIFT_WEIGHT_HALF_LIFE_DAYS = 1.0
 
 
 def forecast_slot_drift(

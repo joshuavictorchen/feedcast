@@ -2,6 +2,93 @@
 
 Tracks behavior-level changes to the Analog Trajectory model. Add newest entries first.
 
+## Retune on new export: episode history, means-only weighting, broader recency | 2026-04-20
+
+### Problem
+
+The model's production constants (tuned on
+`exports/export_narababy_silas_20260416.csv`, headline 70.5) degraded to
+headline 64.7 on the new export
+(`exports/export_narababy_silas_20260420.csv`). Count dropped from 92.9 to
+90.7 and timing fell from 54.1 to 46.8 on the same 25-window canonical
+replay. The live forecast retrospective on the previous config (score
+70.8, count 95.6, timing 52.5, 9 predicted vs 8 actual) masked the
+replay-level degradation because it sampled only one 24h window.
+
+Two trend shifts are visible in the newest four days:
+
+- Multi-feed clusters have become rare (one in four days on Apr 17-20,
+  down from roughly one per day earlier). Raw history's
+  cluster-preservation advantage is largely spent on the current data.
+- The evening-to-first-night gap has consolidated to 4.3-4.8h (vs
+  3.0-3.8h in the prior baseline), and daytime spacing has tightened to
+  a stable 2-3h band. The baby's daily rhythm is less volatile than it
+  was when the prior retune chose a 36h recency half-life.
+
+### Research
+
+The full 4704-candidate canonical sweep found a joint combination that
+recovers +8.4 headline points:
+
+| Metric | Old production | New production |
+|--------|----------------|----------------|
+| Headline | 64.7 | 73.2 |
+| Count | 90.7 | 94.8 |
+| Timing | 46.8 | 57.2 |
+
+Six constants changed simultaneously:
+
+- `HISTORY_MODE`: `raw` -> `episode`
+- `LOOKBACK_HOURS`: `9` -> `12`
+- `FEATURE_WEIGHTS`: `gap_emphasis [2,2,1,1,1,1]` -> `means_only [0.5,2,0.5,2,1,1]`
+- `K_NEIGHBORS`: `7` -> `5`
+- `RECENCY_HALF_LIFE_HOURS`: `36` -> `120`
+- `ALIGNMENT`: `gap` -> `time_offset`
+
+The top 10 canonical candidates are regime-coherent: all 10 use episode
+history, `lb=12h`, `k=5`, and `median` trajectory length. Seven of 10
+use means_only weighting, five of 10 use `hl=120h`, and six of 10 use
+time_offset alignment. The best raw-history candidate trails by +3.1
+headline points (`70.1` vs `73.2`), the largest raw-vs-episode margin
+since the 2026-04-11 export.
+
+`RECENCY_HALF_LIFE_HOURS=120` is interior on the production grid: rank-6
+uses `hl=72` (72.4) and ranks 2-3 use `hl=240` (72.7 / 72.6), with
+`hl=120` leading at 73.2. No targeted low-boundary probe was needed
+because the grid already brackets the winner on both sides.
+
+The internal/canonical agreement also narrowed: episode history wins
+both the diagnostic (`full_traj_MAE=1.064h` vs raw `1.417h`) and the
+canonical headline (73.2 vs 70.1). The two surfaces still disagree on
+lookback, weighting, K, and alignment, but they agree on history mode
+for the first time since the 2026-04-01 retune.
+
+Alignment is effectively tied: time_offset wins by 0.6 headline points
+over the best gap-alignment candidate (rank 4 at 72.6), continuing the
+long-standing pattern of alignment oscillating across exports.
+
+### Solution
+
+Ship the full canonical sweep winner:
+
+- `HISTORY_MODE`: raw -> episode
+- `LOOKBACK_HOURS`: 9 -> 12
+- `FEATURE_WEIGHTS`: gap_emphasis -> means_only
+- `K_NEIGHBORS`: 7 -> 5
+- `RECENCY_HALF_LIFE_HOURS`: 36 -> 120
+- `ALIGNMENT`: gap -> time_offset
+- `TRAJECTORY_LENGTH_METHOD`: median (unchanged)
+
+The direction of the changes is internally coherent and tracks the
+observed trend. Episode collapse produces cleaner state features now
+that cluster feeding has faded. Means-only weighting exploits the
+current stability: mean_gap and mean_volume over the 12h lookback are
+more informative than the latest single gap/volume when the cadence is
+this regular. Broader recency (120h) keeps informative historical
+analogs in the neighbor pool now that the baby's behavior varies less
+across days. Fewer neighbors (k=5) sharpen retrieval given the cleaner,
+more separable episode state library.
+
 ## Retune on new export: shorter lookback, tighter recency, gap emphasis | 2026-04-16
 
 ### Problem

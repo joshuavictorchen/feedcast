@@ -2,6 +2,93 @@
 
 Tracks behavior-level changes to the Survival Hazard model. Add newest entries first.
 
+## Sharpen overnight shape as feeding consolidates | 2026-04-20
+
+### Problem
+
+The 20260420 export (32 new rows vs the 20260416 export) reversed the
+canonical replay landscape. With the prior constants (ON=2.75,
+DT=1.625), the new export scored 66.99 headline (-1.52 vs the 68.52
+recorded on 20260416). Count held at 89.93 but timing slipped to 50.74.
+The current-run agent insights show a clear consolidation signal:
+evening-to-first-night gaps stretched to 4.3-4.8h across three
+consecutive nights (Apr 17-19), deep-night cadence held at 3.3-3.7h,
+and cluster feeds became rare (one in four days).
+
+### Research
+
+Ran three sweep rounds on `exports/export_narababy_silas_20260420.csv`:
+
+1. Broad 72-candidate grid (OVERNIGHT 2.0-7.0, DAYTIME 1.0-3.5):
+   best at (6.0, 1.25) headline 69.30 (+2.31). Top 11 all sit at
+   OS=5.0-7.0 with DT=1.25-1.5, spread 0.5 headline.
+2. Fine 35-candidate grid (OVERNIGHT 5.0-8.0 x 0.5, DAYTIME 1.125-1.625):
+   best at (5.5, 1.375) headline 69.47 (+2.47). OS=5.5 interior
+   (OS=5.0=69.13, OS=6.0=69.40); DT=1.375 interior (DT=1.25=69.40,
+   DT=1.5=68.81).
+3. Quarter-step probe (OVERNIGHT 4.0-6.5, DAYTIME 1.3125-1.4375):
+   best at (6.0, 1.3125) headline 69.64. The (5.5, 1.375) point is
+   0.17 below the DT=1.3125 optimum, inside plateau noise, and sits
+   on the grid's quarter-step rhythm (other DT values 1.625, 1.875).
+
+The 216-candidate analysis sweep (grid extended to include DT=1.375)
+confirms (5.5, 1.375) as the best standard-grid candidate.
+
+Episode-level MLE: overnight 6.24, daytime 3.06. Overnight MLE moved
+only 0.22 units from the prior export (6.02 -> 6.24), but canonical
+overnight swung 2.75 units (2.75 -> 5.5), re-converging to within 0.74
+of the MLE after last export's 3.27-unit divergence.
+
+| Metric | Previous (2.75, 1.625) | Updated (5.5, 1.375) | Delta |
+|---|---|---|---|
+| Headline | 66.99 | 69.47 | +2.47 |
+| Count | 89.93 | 90.75 | +0.82 |
+| Timing | 50.74 | 53.72 | +2.98 |
+
+Availability unchanged at 25/25.
+
+First tune in the recent series where both count and timing improve
+without a trade. Per-window outcomes are mixed on the tail: the
+top-weight window (04-19T18:05, weight 1.0) dropped from 66.4 to 57.6
+headline (count 83.3 -> 92.4 but timing 52.9 -> 35.9). The aggregate
+gain comes from mid-weight windows where sharper shapes line up with
+the consolidating overnight rhythm.
+
+Holdout (04/19 18:05 cutoff) predicted 10 vs actual 8 feeds with 3.00h
+mean timing error. First-gap prediction was good (0.32h error), but
+chained deterministic medians of ~3.1h overnight and ~1.9h daytime run
+predictions ahead of actuals. The canonical aggregate is the primary
+shipping evidence, not this single day.
+
+Secondary finding: the episode-level volume LR dropped from 14.64
+(significant) to 3.00 (not significant) on this export. The volume
+overlay remains rejected either way, but the weakened LR is a
+notable swing on a question the cross-cutting volume-gap article
+tracks.
+
+### Solution
+
+Updated production shapes:
+
+- `OVERNIGHT_SHAPE`: 2.75 to 5.5
+- `DAYTIME_SHAPE`: 1.625 to 1.375
+
+Overnight swung back toward the MLE after last export's sharp
+divergence, matching the consolidation signal in the agent insights.
+Daytime is a mild further softening; the daytime MLE/canonical gap
+stays in the same range it has occupied across the tracked history.
+
+Extended the analysis script's `DAYTIME_SHAPE` grid to include 1.375
+(quarter-step between 1.25 and 1.5) so the chosen value is reachable
+from a single recorded sweep. The 198-candidate grid's previous
+closest standard values (1.25 and 1.5) straddled the optimum.
+
+The overnight oscillation (4.75 -> 7.5 -> 4.5 -> 6.0 -> 2.75 -> 5.5)
+has widened in absolute range but the last two swings are nearly
+symmetric around the ~6 MLE: -3.25 then +2.75. That is more
+consistent with short-window noise than a sustained trend. The open
+question about fixed-shape architecture stability remains live.
+
 ## Soften both shapes sharply for more variable feeding | 2026-04-16
 
 ### Problem
