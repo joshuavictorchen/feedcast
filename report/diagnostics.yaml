@@ -1,43 +1,36 @@
-run_id: 20260416-223550
-cutoff: '2026-04-16T20:57:11'
+run_id: 20260420-190913
+cutoff: '2026-04-20T18:05:41'
 featured_slug: consensus_blend
 forecasts:
 - name: Slot Drift
   slug: slot_drift
   available: true
   error_message: null
-  raw_point_count: 8
-  episode_count: 8
+  raw_point_count: 7
+  episode_count: 7
   collapsed_attachments: 0
   diagnostics:
     slot_count: 8
     template_hours:
-    - 1.69
-    - 5.19
-    - 8.12
-    - 10.62
-    - 13.01
-    - 15.4
-    - 17.88
-    - 20.24
+    - 3.36
+    - 6.85
+    - 9.31
+    - 12.13
+    - 14.74
+    - 16.86
+    - 18.61
+    - 23.87
     template_times:
-    - 01:41
-    - 05:11
-    - 08:06
-    - '10:37'
-    - '13:00'
-    - '15:24'
-    - '17:52'
-    - '20:14'
-    complete_days_used: 14
+    - 03:21
+    - 06:50
+    - 09:18
+    - '12:07'
+    - '14:44'
+    - '16:51'
+    - '18:36'
+    - '23:52'
+    complete_days_used: 11
     daily_episode_counts:
-      '2026-04-02': 8
-      '2026-04-03': 9
-      '2026-04-04': 7
-      '2026-04-05': 7
-      '2026-04-06': 10
-      '2026-04-07': 7
-      '2026-04-08': 8
       '2026-04-09': 9
       '2026-04-10': 7
       '2026-04-11': 7
@@ -45,84 +38,60 @@ forecasts:
       '2026-04-13': 9
       '2026-04-14': 9
       '2026-04-15': 8
+      '2026-04-16': 8
+      '2026-04-17': 7
+      '2026-04-18': 8
+      '2026-04-19': 9
     per_slot:
-    - slot: 1
-      template: 01:41
-      projected: 02:18
-      drift_hours_per_day: 0.137
-      avg_volume_oz: 3.78
-      observations: 14
-    - slot: 2
-      template: 05:11
-      projected: 06:12
-      drift_hours_per_day: 0.207
-      avg_volume_oz: 3.85
-      observations: 13
-    - slot: 3
-      template: 08:06
-      projected: 08:40
-      drift_hours_per_day: 0.106
-      avg_volume_oz: 3.71
-      observations: 14
-    - slot: 4
-      template: '10:37'
-      projected: '11:23'
-      drift_hours_per_day: 0.12
-      avg_volume_oz: 3.54
-      observations: 13
-    - slot: 5
-      template: '13:00'
-      projected: '13:57'
-      drift_hours_per_day: 0.129
-      avg_volume_oz: 3.81
-      observations: 14
-    - slot: 6
-      template: '15:24'
-      projected: '16:07'
-      drift_hours_per_day: 0.094
-      avg_volume_oz: 3.7
-      observations: 12
-    - slot: 7
-      template: '17:52'
-      projected: '17:37'
-      drift_hours_per_day: -0.028
-      avg_volume_oz: 4.58
-      observations: 13
     - slot: 8
-      template: '20:14'
-      projected: '19:43'
-      drift_hours_per_day: -0.075
-      avg_volume_oz: 4.01
-      observations: 13
+      template: '23:52'
+      projected: 00:03
+      drift_hours_per_day: 0.031
+      avg_volume_oz: 3.95
+      observations: 9
+    - slot: 1
+      template: 03:21
+      projected: 03:15
+      drift_hours_per_day: -0.015
+      avg_volume_oz: 3.63
+      observations: 11
+    - slot: 2
+      template: 06:50
+      projected: 06:52
+      drift_hours_per_day: 0.005
+      avg_volume_oz: 3.88
+      observations: 11
+    - slot: 3
+      template: 09:18
+      projected: 09:13
+      drift_hours_per_day: -0.012
+      avg_volume_oz: 3.82
+      observations: 11
+    - slot: 4
+      template: '12:07'
+      projected: '12:13'
+      drift_hours_per_day: 0.018
+      avg_volume_oz: 3.96
+      observations: 11
+    - slot: 5
+      template: '14:44'
+      projected: '14:52'
+      drift_hours_per_day: -0.024
+      avg_volume_oz: 3.8
+      observations: 11
+    - slot: 6
+      template: '16:51'
+      projected: '17:19'
+      drift_hours_per_day: -0.014
+      avg_volume_oz: 3.96
+      observations: 10
+    - slot: 7
+      template: '18:36'
+      projected: '19:11'
+      drift_hours_per_day: -0.004
+      avg_volume_oz: 4.28
+      observations: 10
     per_day_match_quality:
-      '2026-04-02':
-        total_episodes: 8
-        matched: 8
-        unmatched: 0
-      '2026-04-03':
-        total_episodes: 9
-        matched: 8
-        unmatched: 1
-      '2026-04-04':
-        total_episodes: 7
-        matched: 7
-        unmatched: 0
-      '2026-04-05':
-        total_episodes: 7
-        matched: 7
-        unmatched: 0
-      '2026-04-06':
-        total_episodes: 10
-        matched: 8
-        unmatched: 2
-      '2026-04-07':
-        total_episodes: 7
-        matched: 7
-        unmatched: 0
-      '2026-04-08':
-        total_episodes: 8
-        matched: 8
-        unmatched: 0
       '2026-04-09':
         total_episodes: 9
         matched: 8
@@ -149,91 +118,116 @@ forecasts:
         unmatched: 1
       '2026-04-15':
         total_episodes: 8
+        matched: 8
+        unmatched: 0
+      '2026-04-16':
+        total_episodes: 8
         matched: 7
+        unmatched: 1
+      '2026-04-17':
+        total_episodes: 7
+        matched: 7
+        unmatched: 0
+      '2026-04-18':
+        total_episodes: 8
+        matched: 8
+        unmatched: 0
+      '2026-04-19':
+        total_episodes: 9
+        matched: 8
         unmatched: 1
     filled_slots_today:
     - 0
     - 1
     - 2
-    - 3
     - 4
+    - 5
     - 6
-    - 7
 - name: Analog Trajectory
   slug: analog_trajectory
   available: true
   error_message: null
-  raw_point_count: 9
-  episode_count: 9
+  raw_point_count: 8
+  episode_count: 8
   collapsed_attachments: 0
   diagnostics:
-    complete_states: 287
-    k_neighbors: 5
-    lookback_hours: 24
-    recency_half_life_hours: 240
+    complete_states: 320
+    k_neighbors: 7
+    lookback_hours: 9
+    recency_half_life_hours: 36
     trajectory_length_method: median
     alignment: gap
     history_mode: raw
     feature_weights:
       last_gap: 2.0
       mean_gap: 2.0
-      last_volume: 0.5
-      mean_volume: 0.5
-      sin_hour: 2.0
-      cos_hour: 2.0
+      last_volume: 1.0
+      mean_volume: 1.0
+      sin_hour: 1.0
+      cos_hour: 1.0
     elapsed_since_last_history_event_hours: 0.0
     query_features:
-      last_gap: 2.152
-      mean_gap: 2.824
-      last_volume: 4.0
-      mean_volume: 3.559
-      sin_hour: -0.716
-      cos_hour: 0.698
+      last_gap: 2.071
+      mean_gap: 2.86
+      last_volume: 4.5
+      mean_volume: 4.125
+      sin_hour: -1.0
+      cos_hour: 0.025
     feature_normalization:
       last_gap:
-        mean: 2.64
-        std: 0.978
+        mean: 2.653
+        std: 0.973
       mean_gap:
-        mean: 2.68
-        std: 0.324
+        mean: 2.754
+        std: 0.545
       last_volume:
-        mean: 3.328
-        std: 1.049
+        mean: 3.368
+        std: 1.053
       mean_volume:
-        mean: 3.35
-        std: 0.465
+        mean: 3.423
+        std: 0.578
       sin_hour:
-        mean: -0.117
-        std: 0.71
+        mean: -0.114
+        std: 0.714
       cos_hour:
-        mean: -0.062
-        std: 0.692
+        mean: -0.067
+        std: 0.687
     neighbors:
-    - state_time: '2026-04-03T19:37:59'
-      distance: 0.755
-      recency_weight: 0.405
-      weight: 0.529
-      trajectory_length: 9
-    - state_time: '2026-04-08T19:51:35'
-      distance: 0.78
-      recency_weight: 0.573
-      weight: 0.724
+    - state_time: '2026-04-17T17:53:15'
+      distance: 1.122
+      recency_weight: 0.249
+      weight: 0.22
+      trajectory_length: 8
+    - state_time: '2026-04-09T18:16:28'
+      distance: 1.204
+      recency_weight: 0.006
+      weight: 0.005
       trajectory_length: 7
-    - state_time: '2026-04-14T19:50:58'
-      distance: 0.783
-      recency_weight: 0.868
-      weight: 1.094
-      trajectory_length: 10
-    - state_time: '2026-03-30T21:30:48'
-      distance: 0.824
-      recency_weight: 0.308
-      weight: 0.37
+    - state_time: '2026-04-13T17:09:49'
+      distance: 1.243
+      recency_weight: 0.039
+      weight: 0.031
+      trajectory_length: 8
+    - state_time: '2026-04-18T17:35:46'
+      distance: 1.267
+      recency_weight: 0.393
+      weight: 0.308
       trajectory_length: 9
-    - state_time: '2026-03-26T20:35:26'
-      distance: 0.859
-      recency_weight: 0.233
-      weight: 0.268
+    - state_time: '2026-04-18T15:03:26'
+      distance: 1.268
+      recency_weight: 0.374
+      weight: 0.293
+      trajectory_length: 8
+    - state_time: '2026-04-11T19:35:11'
+      distance: 1.295
+      recency_weight: 0.016
+      weight: 0.012
       trajectory_length: 9
+    - state_time: '2026-04-13T19:15:38'
+      distance: 1.303
+      recency_weight: 0.04
+      weight: 0.031
+      trajectory_length: 8
 - name: Latent Hunger State
   slug: latent_hunger
   available: true
@@ -242,50 +236,50 @@ forecasts:
   episode_count: 8
   collapsed_attachments: 0
   diagnostics:
-    growth_rate: 0.33
-    satiety_rate: 0.55
+    growth_rate: 0.364
+    satiety_rate: 1.2
     circadian_amplitude: 0.0
     circadian_phase_hour: 0.0
     hunger_threshold: 1.0
     sim_volume_oz: 4.0
-    current_hunger: 0.111
+    current_hunger: 0.004
     elapsed_since_last_hours: 0.0
     recent_episodes_in_window: 57
     fit_episodes_used: 56
     implied_growth_rate_range:
-      min: 0.153
-      max: 0.717
-      std: 0.107
+      min: 0.159
+      max: 0.813
+      std: 0.123
     lookback_days: 7
     recency_half_life_hours: 168
 - name: Survival Hazard
   slug: survival_hazard
   available: true
   error_message: null
-  raw_point_count: 8
-  episode_count: 8
+  raw_point_count: 9
+  episode_count: 9
   collapsed_attachments: 0
   diagnostics:
-    overnight_shape: 6.0
-    overnight_scale: 3.518
-    overnight_median_hours: 3.309
+    overnight_shape: 2.75
+    overnight_scale: 3.245
+    overnight_median_hours: 2.84
     overnight_fit_gaps: 22
-    daytime_shape: 1.75
-    daytime_scale: 2.892
-    daytime_median_hours: 2.346
+    daytime_shape: 1.625
+    daytime_scale: 2.983
+    daytime_median_hours: 2.381
     daytime_fit_gaps: 34
     elapsed_since_last_hours: 0.0
-    first_gap_daypart: overnight
+    first_gap_daypart: daytime
     sim_volume_oz: 4.0
     total_fit_episode_gaps: 56
     lookback_days: 7
     recency_half_life_hours: 168
     uncertainty_25_75_overnight:
-      p25_hours: 2.858
-      p75_hours: 3.715
+      p25_hours: 2.063
+      p75_hours: 3.654
     uncertainty_25_75_daytime:
-      p25_hours: 1.419
-      p75_hours: 3.485
+      p25_hours: 1.386
+      p75_hours: 3.648
 - name: Consensus Blend
   slug: consensus_blend
   available: true
@@ -300,10 +294,10 @@ forecasts:
     - latent_hunger
     - survival_hazard
     component_forecast_counts:
-      slot_drift: 8
-      analog_trajectory: 9
+      slot_drift: 7
+      analog_trajectory: 8
       latent_hunger: 8
-      survival_hazard: 8
+      survival_hazard: 9
     unavailable_components: {}
     algorithm: exact-majority-set-packing
     majority_floor: 3
@@ -311,68 +305,69 @@ forecasts:
     max_candidate_spread_minutes: 150
     selection_conflict_window_minutes: 135
     spread_penalty_per_hour: 5.0
-    candidate_count: 78
+    candidate_count: 67
     selected_candidate_count: 8
     selected_candidates:
-    - time: '2026-04-17 00:15:44.315131'
+    - time: '2026-04-20 20:28:32.598141'
       support: 3
-      spread_minutes: 53.3
+      spread_minutes: 64.5
       models:
       - analog_trajectory
       - latent_hunger
       - survival_hazard
-    - time: '2026-04-17 03:00:23.094863'
+    - time: '2026-04-20 23:25:59.451747'
+      support: 4
+      spread_minutes: 122.2
+      models:
+      - analog_trajectory
+      - latent_hunger
+      - slot_drift
+      - survival_hazard
+    - time: '2026-04-21 02:12:52.483393'
+      support: 4
+      spread_minutes: 120.7
+      models:
+      - analog_trajectory
+      - latent_hunger
+      - slot_drift
+      - survival_hazard
+    - time: '2026-04-21 04:59:43.163331'
+      support: 3
+      spread_minutes: 13.2
+      models:
+      - analog_trajectory
+      - latent_hunger
+      - survival_hazard
+    - time: '2026-04-21 07:46:38.546683'
+      support: 4
+      spread_minutes: 64.3
+      models:
+      - analog_trajectory
+      - latent_hunger
+      - slot_drift
+      - survival_hazard
+    - time: '2026-04-21 10:33:31.578329'
+      support: 4
+      spread_minutes: 123.8
+      models:
+      - analog_trajectory
+      - latent_hunger
+      - slot_drift
+      - survival_hazard
+    - time: '2026-04-21 13:06:38.648180'
+      support: 4
+      spread_minutes: 82.6
+      models:
+      - analog_trajectory
+      - latent_hunger
+      - slot_drift
+      - survival_hazard
+    - time: '2026-04-21 15:39:45.718031'
       support: 4
       spread_minutes: 76.2
       models:
       - analog_trajectory
       - latent_hunger
-      - slot_drift
-      - survival_hazard
-    - time: '2026-04-17 06:54:27.805376'
-      support: 4
-      spread_minutes: 79.9
-      models:
-      - analog_trajectory
-      - latent_hunger
-      - slot_drift
-      - survival_hazard
-    - time: '2026-04-17 09:49:41.185059'
-      support: 4
-      spread_minutes: 99.7
-      models:
-      - analog_trajectory
-      - latent_hunger
-      - slot_drift
-      - survival_hazard
-    - time: '2026-04-17 12:20:45.972588'
-      support: 4
-      spread_minutes: 97.3
-      models:
-      - analog_trajectory
-      - latent_hunger
-      - slot_drift
-      - survival_hazard
-    - time: '2026-04-17 14:52:52.310944'
-      support: 3
-      spread_minutes: 81.5
-      models:
-      - analog_trajectory
-      - slot_drift
-      - survival_hazard
-    - time: '2026-04-17 17:11:58.505805'
-      support: 4
-      spread_minutes: 105.7
-      models:
-      - analog_trajectory
-      - latent_hunger
-      - slot_drift
-      - survival_hazard
-    - time: '2026-04-17 19:34:20.361364'
-      support: 3
-      spread_minutes: 37.4
-      models:
-      - analog_trajectory
       - slot_drift
       - survival_hazard
 - name: Agent Inference
@@ -387,59 +382,59 @@ retrospective:
   available: true
   same_dataset: false
   dataset_id_short: null
-  prior_run_id: 20260413-202434
+  prior_run_id: 20260416-223550
   observed_horizon_hours: 24
   results:
   - name: Slot Drift
     slug: slot_drift
-    score: 62.346
-    count_score: 84.443
-    timing_score: 46.032
-    predicted_episode_count: 6
-    actual_episode_count: 8
-    matched_episode_count: 6
-    status: Full 24h observed
-  - name: Analog Trajectory
-    slug: analog_trajectory
-    score: 63.245
-    count_score: 83.515
-    timing_score: 47.895
-    predicted_episode_count: 9
+    score: 69.833
+    count_score: 85.779
+    timing_score: 56.851
+    predicted_episode_count: 8
     actual_episode_count: 8
     matched_episode_count: 7
     status: Full 24h observed
+  - name: Analog Trajectory
+    slug: analog_trajectory
+    score: 70.836
+    count_score: 95.588
+    timing_score: 52.493
+    predicted_episode_count: 9
+    actual_episode_count: 8
+    matched_episode_count: 8
+    status: Full 24h observed
   - name: Latent Hunger State
     slug: latent_hunger
-    score: 66.664
-    count_score: 86.939
-    timing_score: 51.117
+    score: 60.142
+    count_score: 89.317
+    timing_score: 40.497
     predicted_episode_count: 8
     actual_episode_count: 8
     matched_episode_count: 7
     status: Full 24h observed
   - name: Survival Hazard
     slug: survival_hazard
-    score: 56.327
-    count_score: 86.091
-    timing_score: 36.854
+    score: 73.032
+    count_score: 100.0
+    timing_score: 53.337
     predicted_episode_count: 8
     actual_episode_count: 8
-    matched_episode_count: 7
+    matched_episode_count: 8
     status: Full 24h observed
   - name: Consensus Blend
     slug: consensus_blend
-    score: 51.418
-    count_score: 86.893
-    timing_score: 30.426
+    score: 79.399
+    count_score: 100.0
+    timing_score: 63.043
     predicted_episode_count: 8
     actual_episode_count: 8
-    matched_episode_count: 7
+    matched_episode_count: 8
     status: Full 24h observed
   - name: Agent Inference
     slug: agent_inference
-    score: 82.854
+    score: 65.568
     count_score: 100.0
-    timing_score: 68.647
+    timing_score: 42.992
     predicted_episode_count: 8
     actual_episode_count: 8
     matched_episode_count: 8
