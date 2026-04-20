@@ -181,7 +181,7 @@ def _agent_command(agent: str, prompt: str) -> list[str]:
             "--model",
             "claude-opus-4-7",
             "--effort",
-            "max",
+            "xhigh",
             "-p",
             prompt,
         ]
