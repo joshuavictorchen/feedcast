@@ -17,6 +17,7 @@ from pathlib import Path
 from feedcast.agent_runner import (
     AGENT_TARGET_RUNTIME_SECONDS,
     AGENT_TIMEOUT_SECONDS,
+    DEFAULT_EFFORT,
     invoke_agent,
     validate_agent_forecast,
 )
@@ -59,6 +60,8 @@ AGENT_INFERENCE_SLUG = "agent_inference"
 def main(
     export_path: Path | None = None,
     agent: str = "claude",
+    model: str | None = None,
+    effort: str = DEFAULT_EFFORT,
     skip_tuning: bool = False,
     skip_insights: bool = False,
     skip_agent_inference: bool = False,
@@ -68,6 +71,8 @@ def main(
     Args:
         export_path: Explicit export CSV path. Defaults to the latest export.
         agent: Agent CLI to use ("claude" or "codex").
+        model: Override the default model for the chosen agent.
+        effort: Reasoning effort forwarded to the agent CLI.
         skip_tuning: Skip agent model tuning step.
         skip_insights: Skip agent trend insights step.
         skip_agent_inference: Skip agent inference forecast.
@@ -105,7 +110,9 @@ def main(
     if not skip_insights:
         logger.info("Trend insights: starting...")
         t0 = time.monotonic()
-        agent_insights = _run_trend_insights(agent, snapshot, cutoff)
+        agent_insights = _run_trend_insights(
+            agent, snapshot, cutoff, model=model, effort=effort,
+        )
         logger.info("Trend insights: done (%s)", _elapsed(t0))
     else:
         logger.info("Trend insights: skipped")
@@ -115,7 +122,9 @@ def main(
         slugs = [spec.slug for spec in MODELS]
         logger.info("Model tuning: %d models in parallel (%s)...", len(slugs), ", ".join(slugs))
         t0 = time.monotonic()
-        _run_model_tuning(agent, snapshot, retrospective)
+        _run_model_tuning(
+            agent, snapshot, retrospective, model=model, effort=effort,
+        )
         logger.info("Model tuning: all done (%s)", _elapsed(t0))
     else:
         logger.info("Model tuning: skipped")
@@ -138,6 +147,8 @@ def main(
         snapshot=snapshot,
         cutoff=cutoff,
         skip_agent_inference=skip_agent_inference,
+        model=model,
+        effort=effort,
     )
 
     # Consensus blend and featured selection (scripted models only)
@@ -217,6 +228,9 @@ def _run_trend_insights(
     agent: str,
     snapshot: ExportSnapshot,
     cutoff: datetime,
+    *,
+    model: str | None = None,
+    effort: str = DEFAULT_EFFORT,
 ) -> str:
     """Run the trend insights skill and return the agent's analysis.
 
@@ -241,6 +255,9 @@ def _run_trend_insights(
             "cutoff_time": cutoff.isoformat(),
             "output_path": str(output_path),
         },
+        model=model,
+        effort=effort,
+        label="trend_insights",
     )
 
     insights = (
@@ -259,12 +276,21 @@ def _run_model_tuning(
     agent: str,
     snapshot: ExportSnapshot,
     retrospective: Retrospective,
+    *,
+    model: str | None = None,
+    effort: str = DEFAULT_EFFORT,
 ) -> None:
     """Run model tuning agents in parallel for all scripted models."""
     with ThreadPoolExecutor(max_workers=4) as executor:
         futures = {
             executor.submit(
-                _tune_one_model, agent, snapshot, retrospective, spec.slug,
+                _tune_one_model,
+                agent,
+                snapshot,
+                retrospective,
+                spec.slug,
+                model=model,
+                effort=effort,
             ): spec.slug
             for spec in MODELS
         }
@@ -277,6 +303,9 @@ def _tune_one_model(
     snapshot: ExportSnapshot,
     retrospective: Retrospective,
     model_slug: str,
+    *,
+    model: str | None = None,
+    effort: str = DEFAULT_EFFORT,
 ) -> None:
     """Invoke the model tuning skill for one scripted model."""
     logger.info("Model tuning [%s]: starting", model_slug)
@@ -299,6 +328,9 @@ def _tune_one_model(
             "runtime_start_time": start_time.isoformat(timespec="seconds"),
             "runtime_deadline": deadline.isoformat(timespec="seconds"),
         },
+        model=model,
+        effort=effort,
+        label=f"tuning/{model_slug}",
     )
     logger.info("Model tuning [%s]: done (%s)", model_slug, _elapsed(t0))
 
@@ -308,6 +340,9 @@ def _run_execution(
     snapshot: ExportSnapshot,
     cutoff: datetime,
     skip_agent_inference: bool,
+    *,
+    model: str | None = None,
+    effort: str = DEFAULT_EFFORT,
 ) -> tuple[list[Forecast], Forecast | None]:
     """Run scripted models and agent inference in parallel."""
     t0 = time.monotonic()
@@ -319,6 +354,7 @@ def _run_execution(
     if not skip_agent_inference:
         agent_future = executor.submit(
             _run_agent_inference, agent, snapshot, cutoff,
+            model=model, effort=effort,
         )
 
     # Wait for models first — they're fast. If they fail, surface the
@@ -354,6 +390,9 @@ def _run_agent_inference(
     agent: str,
     snapshot: ExportSnapshot,
     cutoff: datetime,
+    *,
+    model: str | None = None,
+    effort: str = DEFAULT_EFFORT,
 ) -> Forecast:
     """Run the agent inference model and return its Forecast."""
     forecast_path = AGENTS_DIR / "forecast.json"
@@ -387,6 +426,9 @@ def _run_agent_inference(
             "runtime_start_time": start_time.isoformat(timespec="seconds"),
             "runtime_deadline": deadline.isoformat(timespec="seconds"),
         },
+        model=model,
+        effort=effort,
+        label="inference",
     )
 
     points = validate_agent_forecast(

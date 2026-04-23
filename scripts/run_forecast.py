@@ -13,6 +13,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 os.chdir(REPO_ROOT)
 
+from feedcast.agent_runner import DEFAULT_EFFORT
 from feedcast.pipeline import main
 
 
@@ -32,6 +33,19 @@ def cli() -> None:
         choices=["claude", "codex"],
         default="claude",
         help="Agent CLI to use (default: claude).",
+    )
+    parser.add_argument(
+        "--model",
+        default=None,
+        help="Override the agent's default model (e.g. claude-sonnet-4-6).",
+    )
+    parser.add_argument(
+        "--effort",
+        default=DEFAULT_EFFORT,
+        help=(
+            "Reasoning effort forwarded to the agent CLI "
+            f"(default: {DEFAULT_EFFORT})."
+        ),
     )
     parser.add_argument(
         "--skip-tuning",
@@ -64,6 +78,8 @@ def cli() -> None:
     main(
         export_path=args.export_path,
         agent=args.agent,
+        model=args.model,
+        effort=args.effort,
         skip_tuning=args.skip_tuning or args.no_agents,
         skip_insights=args.skip_insights or args.no_agents,
         skip_agent_inference=args.skip_agent_inference or args.no_agents,
