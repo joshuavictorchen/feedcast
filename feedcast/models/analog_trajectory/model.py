@@ -37,25 +37,25 @@ MODEL_METHODOLOGY = load_methodology(__file__)
 # Per-feature weights for weighted Euclidean distance.
 # Order: last_gap, mean_gap, last_volume, mean_volume, sin_hour, cos_hour.
 # Higher weight = more influence on neighbor selection.
-# "gap_emphasis" profile: gap features carry double weight; volume and
-# time-of-day stay at baseline. Emphasizing gap over time-of-day beats the
-# prior gap_hour profile on the current export, where the baby's intra-day
-# cadence has become less hour-anchored than the gap rhythm itself.
-FEATURE_WEIGHTS = np.array([2.0, 2.0, 1.0, 1.0, 1.0, 1.0])
+# "means_only" profile emphasizes mean_gap and mean_volume over their
+# instantaneous counterparts. On the current export, mean-based features
+# separate analogs better than the latest gap or volume because the baby's
+# recent cadence is more stable day-to-day than any single feed.
+FEATURE_WEIGHTS = np.array([0.5, 2.0, 0.5, 2.0, 1.0, 1.0])
 
 # Lookback window for rolling mean features (hours).
 # Events within this window contribute to mean_gap and mean_volume.
-# 9h focuses rolling means on the most recent ~3 feeds, giving the query
-# state a sharper read on the current rhythm rather than a day-long average.
-# Paired with tight recency (36h), this keeps retrieval keyed on the baby's
-# immediate pattern instead of averaging across stale history.
-LOOKBACK_HOURS = 9
+# 12h covers roughly the most recent 4-5 feeds on the current cadence,
+# giving rolling means a stable half-day base while still tracking the
+# immediate rhythm.
+LOOKBACK_HOURS = 12
 
 # Number of nearest neighbors to retrieve.
-# k=7 wins the full canonical replay sweep on the current export. Broader
-# neighbor averaging smooths individual trajectory noise while gap-emphasis
-# weighting still keeps retrieval selective on cadence.
-K_NEIGHBORS = 7
+# k=5 wins the full canonical replay sweep on the current export. All top
+# 10 candidates use k=5, and moderate neighbor counts pair well with
+# means_only weighting: fewer neighbors sharpen the retrieval signal while
+# means-based features already smooth short-horizon noise.
+K_NEIGHBORS = 5
 
 # Minimum number of historical states with complete trajectories.
 MIN_COMPLETE_STATES = 10
@@ -64,13 +64,13 @@ MIN_COMPLETE_STATES = 10
 MIN_PRIOR_EVENTS = 3
 
 # Half-life for recency weighting of neighbor states (hours).
-# 36h (~1.5 days) is the interior canonical optimum on the current export:
-# neighbor selection concentrates weight on the most recent states, which
-# is appropriate because the baby's feeding regime has shifted rapidly
-# (volumes rising, overnight gaps not lengthening). A quick same-axis
-# check at 12/18/24/36h confirms 36h beats tighter values, so the choice
-# is an interior optimum rather than a boundary winner.
-RECENCY_HALF_LIFE_HOURS = 36
+# 120h (~5 days) is the interior canonical optimum on the current export:
+# hl=120 beats both 72h and 240h on the top candidate, and all top 10
+# cluster at 72/120/240 rather than the previous export's 36h winner. The
+# baby's cadence has stabilized (cluster feeding rare, daytime spacing
+# tight, bedtime gap consolidating), so a broader recency window keeps
+# more informative historical states in the neighbor pool.
+RECENCY_HALF_LIFE_HOURS = 120
 
 # Trajectory length aggregation method: "median" or "mean".
 # "median" remains best under canonical replay.
@@ -79,18 +79,21 @@ TRAJECTORY_LENGTH_METHOD = "median"
 # Trajectory alignment method: "gap" or "time_offset".
 # "gap" blends inter-event gaps step-by-step and rolls forward.
 # "time_offset" blends absolute offsets from the state event and
-# positions feeds relative to cutoff. Gap alignment regains the lead
-# on the current export after a single-export time_offset preference.
-ALIGNMENT = "gap"
+# positions feeds relative to cutoff. time_offset leads gap by 0.6
+# headline points on the current export; the axis is effectively tied
+# (6 of top 10 use time_offset, 4 use gap).
+ALIGNMENT = "time_offset"
 
 # History source for state construction: "raw" or "episode".
 # "raw" keeps every bottle event. "episode" collapses close-together
 # bottle feeds into single feeding episodes before building states.
-# Raw history wins the canonical replay on the current export by +1.8
-# headline points (70.5 vs 68.7). Episode still wins the local diagnostic
-# decisively, but canonical replay scores against raw bottle events, so
-# raw state history matches the scoring target more directly.
-HISTORY_MODE = "raw"
+# Episode history wins canonical replay by +3.1 headline points on the
+# current export (73.2 vs 70.1). Multi-feed cluster events have become
+# rare in the newest four days (one cluster in four days, down from
+# roughly daily), so raw history no longer has the cluster-preservation
+# advantage that justified it on prior exports. Episode collapse also
+# wins every local diagnostic decisively.
+HISTORY_MODE = "episode"
 
 # A trajectory is "complete" if it has at least one event this many
 # hours past the state time. This avoids including states whose

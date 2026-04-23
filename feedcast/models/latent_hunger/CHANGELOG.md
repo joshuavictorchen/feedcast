@@ -2,6 +2,88 @@
 
 Tracks behavior-level changes to the Latent Hunger model. Add newest entries first.
 
+## Lower SATIETY_RATE from 1.2 to 0.08 | 2026-04-20
+
+### Problem
+
+On the `20260420` export (four days of new data since the last tuning),
+production `SATIETY_RATE=1.2` scored headline 62.16 — a 1.92-point drop
+from 64.08 on the `20260416` export. The canonical landscape
+restructured in the opposite direction from the prior retune: the
+interior peak at sr=1.20 flattened, and the entire sr≥0.15 region
+collapsed into a shallow band at 62.1–62.9 headline. A new active
+plateau emerged at sr=0.04–0.12. The baby's pattern consolidated
+further: per-episode volumes tightened into a 3.72–4.25 oz band (std
+≈ 0.77 oz at the episode level), multi-feed clusters became rare (one
+across four days), and the evening-to-first-overnight stretch extended
+from 3.0–3.8h to 4.3–4.8h — the first clear sign of a consolidating
+bedtime window.
+
+### Research
+
+Ran a combined sweep (0.01–3.0, then refined 0.04–0.14) on the
+`20260420` export via `run_replay.py`. The landscape:
+
+| sr | headline | count | timing |
+|----|----------|-------|--------|
+| 0.03 | 64.339 | 84.813 | 49.394 |
+| **0.04** | **63.597** | **89.802** | **45.675** |
+| **0.05** | **63.556** | **89.802** | **45.618** |
+| **0.08** | **63.460** | **89.802** | **45.487** |
+| **0.10** | **63.378** | **89.802** | **45.368** |
+| **0.12** | **63.277** | **89.802** | **45.216** |
+| 0.13 | 63.021 | 89.979 | 44.792 |
+| 0.18 | 62.813 | 89.979 | 44.477 |
+| 0.55 | 62.418 | 89.826 | 43.786 |
+| 1.0 | 62.306 | 91.131 | 42.934 |
+| 1.2 (prior) | 62.164 | 90.760 | 42.922 |
+| 3.0 | 62.094 | 91.133 | 42.622 |
+
+Two structural changes vs. the 20260416 sweep:
+
+1. **Interior peak vanished; active plateau moved to low-sr.** sr=0.08
+   (63.46) beats the prior production sr=1.20 (62.16) by 1.30 headline.
+   The sr=0.04–0.12 band has identical count (89.80) and monotonically
+   rising timing as sr drops. This is the tail of the
+   "low-sr good-timing" regime before the count-collapse boundary.
+2. **High-sr region flattened.** The prior plateau at sr=1.00–1.35
+   (63.84–64.08) fell to 62.31–62.16, and the constant-gap limit at
+   sr=3.0 (62.09) is back near the bottom of the surface rather than
+   competitive.
+
+The sr=0.03 spike (64.34 headline, 84.81 count) is the familiar
+count-collapse outlier. Consistently avoided as a production choice.
+
+A half-life cross-check at sr=0.08 (72/120/168/240h) showed 168h remains
+close to optimal (63.52/63.30/63.46/63.48, span 0.22). No change to
+`RECENCY_HALF_LIFE_HOURS`.
+
+### Solution
+
+Set `SATIETY_RATE=0.08`. Interior to the sr=0.04–0.12 plateau, safely
+away from both the sr≤0.03 count-collapse boundary and the sr≥0.13
+monotonic-timing-decline region. Headline +1.30 (62.16→63.46), timing
++2.57 (42.92→45.49), count −0.96 (90.76→89.80). All 25 windows scored at
+100% availability.
+
+At sr=0.08 the model operates in a lightly-attenuating satiety regime
+(1oz → 0.077, 4oz → 0.274, 3.6x ratio, small absolute magnitudes). The
+multiplicative design's volume-sensitivity mechanism stays alive — a
+1oz snack bottle still produces a materially shorter predicted gap than
+a 4oz feed — but the absolute magnitudes are small, which fits a data
+window where typical feeds vary by well under an ounce and most of the
+relevant timing variation comes from elapsed-time-since-last rather than
+from volume differences.
+
+This is the sixth satiety-rate optimum shift in three weeks
+(0.05→0.55→0.18→0.55→1.20→0.08). The latest shift swings sr by an order
+of magnitude in the opposite direction from the prior retune, and the
+landscape shape flipped as well (interior peak → flat high-sr band with
+a new low-sr plateau). The case for making `SATIETY_RATE` self-adapting
+from recent volume–gap pairs (mirroring the runtime growth-rate
+estimator) has strengthened and is now the leading open question for
+this model.
+
 ## Raise SATIETY_RATE from 0.55 to 1.2 | 2026-04-16
 
 ### Problem

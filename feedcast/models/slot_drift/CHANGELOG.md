@@ -2,6 +2,121 @@
 
 Tracks behavior-level changes to the Slot Drift model. Add newest entries first.
 
+## Shorter drift half-life as directional trend re-emerges | 2026-04-20
+
+### Problem
+
+The DRIFT=10 (near-uniform weighting) regime degraded on the 20260420 export:
+headline fell from 76.2 to 66.0 with the same constants
+(DRIFT_WEIGHT_HALF_LIFE_DAYS=10.0, LOOKBACK_DAYS=11,
+MATCH_COST_THRESHOLD_HOURS=2.25). Timing dropped from 61.2 to 47.5 (-13.7).
+The most recent retrospective scored 69.8 (count 85.8, timing 56.9) with
+8 predicted / 8 actual / 7 matched.
+
+Diagnostic evidence of schedule shift: the episode-level template seed days
+moved from [Apr 8, Apr 15] on the prior export to [Apr 15, 16, 18] on this
+export, and slot positions are 0.7-1.9h later across the board over four
+days (~0.2-0.5h per day per slot). The open question flagged on the prior
+export ("monitor whether a directional trend re-emerges") has resolved: a
+directional later-shift trend has appeared.
+
+### Research
+
+560-candidate canonical sweep via `tune_model()` on
+`exports/export_narababy_silas_20260420.csv`, plus replay-CLI boundary
+checks at finer resolution on all three axes.
+
+DRIFT gradient at LOOKBACK=11, THRESHOLD=3.0:
+
+| DRIFT | Headline |
+|-------|----------|
+| 0.25  | 64.8     |
+| 0.5   | 68.7     |
+| 0.75  | 71.7     |
+| 1.0   | 74.3     |
+| 1.25  | 73.3     |
+| 1.5   | 72.6     |
+| 2.0   | 71.4     |
+| 2.5   | 70.7     |
+
+DRIFT=1.0 is a sharp interior peak.
+
+LOOKBACK gradient at DRIFT=1.0, THRESHOLD=3.0:
+
+| LOOKBACK | Headline |
+|----------|----------|
+| 7        | 64.7     |
+| 8        | 66.3     |
+| 9        | 66.0     |
+| 10       | 66.7     |
+| 11       | 74.3     |
+| 12       | 73.3     |
+| 13       | 72.9     |
+| 14       | 71.6     |
+| 21       | 73.8     |
+
+LOOKBACK=11 is a sharp interior peak (+7.6 jump from LOOKBACK=10).
+LOOKBACK=21 (73.8) sits above the 12-14 shoulder because slot_count
+determination uses unweighted median; extra history stabilizes the
+median at 8 without meaningfully affecting drift estimation, which
+already assigns near-zero weight to days older than ~4.
+
+THRESHOLD gradient at LOOKBACK=11, DRIFT=1.0:
+
+| THRESHOLD | Headline |
+|-----------|----------|
+| 2.5       | 72.1     |
+| 2.75      | 74.5     |
+| 3.0       | 74.3     |
+| 3.25      | 74.3     |
+| 3.5       | 74.6     |
+| 4.5+      | 74.7     |
+
+THRESHOLD plateaus from 2.75 upward with total variance 0.4 points.
+THRESHOLD=3.0 selected as the canonical 560-sweep rank-1 value and a
+principled plateau anchor that matches pre-20260416 historical practice.
+
+| Constant | Before | After |
+|---|---|---|
+| `DRIFT_WEIGHT_HALF_LIFE_DAYS` | 10.0 | 1.0 |
+| `LOOKBACK_DAYS` | 11 | 11 |
+| `MATCH_COST_THRESHOLD_HOURS` | 2.25 | 3.0 |
+
+| Metric | Before | After | Delta |
+|---|---|---|---|
+| Headline | 66.0 | 74.3 | +8.3 |
+| Count | 92.2 | 95.9 | +3.7 |
+| Timing | 47.5 | 57.9 | +10.4 |
+| Availability | 25/25 | 25/25 | 0 |
+
+### Solution
+
+Shorter drift half-life (1.0 day) gives yesterday's slot deviation 50%
+weight, 2 days ago 25%, 3 days ago 12.5%, focusing drift estimation on
+the most recent days. The prior DRIFT=10 regime assumed slot timing was
+oscillating without directional trend; on this export all eight slots
+have shifted 0.2-0.5h later per day, which DRIFT=1 captures and DRIFT=10
+averages away.
+
+Looser threshold (3.0h) admits raw-level assignments that exceed the
+prior 2.25h ceiling (Apr 11 max cost 2.50h, Apr 12 max cost 2.93h after
+the template shifts toward the late-biased recent pattern). At DRIFT=1.0
+older days carry near-zero weight in drift estimation, so admitting
+their higher-cost matches primarily affects equal-weighted template
+refinement; the sweep shows the net effect is neutral-to-positive
+across the 2.75h plateau.
+
+LOOKBACK=11 unchanged. The sharp jump from LOOKBACK=10 (66.7) to
+LOOKBACK=11 (74.3) reflects that Apr 9 is important for stabilizing
+the episode-median slot count at 8 despite carrying near-zero drift
+weight.
+
+Timing improved +10.4 (the primary gain), count improved +3.7. This
+export marks the re-emergence of directional drift after the prior
+"oscillating, near-uniform weighting" regime; per the open question
+on the prior export, this was the anticipated trigger for a shorter
+half-life.
+
 ## Narrower lookback, tighter threshold, near-uniform drift weighting | 2026-04-16
 
 ### Problem

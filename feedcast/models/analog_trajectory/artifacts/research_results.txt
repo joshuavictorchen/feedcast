@@ -1,100 +1,100 @@
-Export: exports/export_narababy_silas_20260416.csv
-Dataset: sha256:383bff93af3fbf40ff86f1eccecd6d2fefd9a4b7d5093eb1b37174f552ac6e74
-Cutoff: 2026-04-16 20:57:11
-Raw bottle events: 298
-Episode events: 263
+Export: exports/export_narababy_silas_20260420.csv
+Dataset: sha256:32f132d7269668c4a6a074d8defcd5f0be8f886f90be367325831c743867131a
+Cutoff: 2026-04-20 18:05:41
+Raw bottle events: 330
+Episode events: 294
 
 === STATE LIBRARY COMPARISON ===
 
 Mode     Events  Complete  Incomplete
-raw         298       287           8
-episode     263       253           7
+raw         330       320           7
+episode     294       284           7
 
 === FEATURE STATISTICS (raw, 6h lookback) ===
 
 Feature             Mean      Std      Min      Max
-last_gap           2.640    0.978    0.356    5.155
-mean_gap           2.752    0.652    1.009    4.353
-last_volume        3.328    1.049    0.051    5.250
-mean_volume        3.388    0.651    1.167    4.625
-sin_hour          -0.117    0.710   -1.000    1.000
-cos_hour          -0.062    0.692   -1.000    1.000
+last_gap           2.653    0.973    0.356    5.155
+mean_gap           2.769    0.643    1.009    4.353
+last_volume        3.368    1.053    0.034    5.250
+mean_volume        3.430    0.645    1.167    4.625
+sin_hour          -0.114    0.714   -1.000    1.000
+cos_hour          -0.067    0.687   -1.000    1.000
 
 === FEATURE STATISTICS (raw, 9h lookback) ===
 
 Feature             Mean      Std      Min      Max
-last_gap           2.640    0.978    0.356    5.155
-mean_gap           2.740    0.553    1.288    3.943
-last_volume        3.328    1.049    0.051    5.250
-mean_volume        3.385    0.585    1.571    4.750
-sin_hour          -0.117    0.710   -1.000    1.000
-cos_hour          -0.062    0.692   -1.000    1.000
+last_gap           2.653    0.973    0.356    5.155
+mean_gap           2.754    0.545    1.288    3.943
+last_volume        3.368    1.053    0.034    5.250
+mean_volume        3.423    0.578    1.571    4.750
+sin_hour          -0.114    0.714   -1.000    1.000
+cos_hour          -0.067    0.687   -1.000    1.000
 
 === FEATURE STATISTICS (raw, 12h lookback) ===
 
 Feature             Mean      Std      Min      Max
-last_gap           2.640    0.978    0.356    5.155
-mean_gap           2.732    0.472    1.251    3.979
-last_volume        3.328    1.049    0.051    5.250
-mean_volume        3.382    0.533    1.500    4.562
-sin_hour          -0.117    0.710   -1.000    1.000
-cos_hour          -0.062    0.692   -1.000    1.000
+last_gap           2.653    0.973    0.356    5.155
+mean_gap           2.744    0.464    1.251    3.979
+last_volume        3.368    1.053    0.034    5.250
+mean_volume        3.417    0.527    1.500    4.562
+sin_hour          -0.114    0.714   -1.000    1.000
+cos_hour          -0.067    0.687   -1.000    1.000
 
 === FEATURE STATISTICS (raw, 18h lookback) ===
 
 Feature             Mean      Std      Min      Max
-last_gap           2.640    0.978    0.356    5.155
-mean_gap           2.713    0.371    1.617    3.831
-last_volume        3.328    1.049    0.051    5.250
-mean_volume        3.364    0.487    1.795    4.333
-sin_hour          -0.117    0.710   -1.000    1.000
-cos_hour          -0.062    0.692   -1.000    1.000
+last_gap           2.653    0.973    0.356    5.155
+mean_gap           2.721    0.362    1.617    3.831
+last_volume        3.368    1.053    0.034    5.250
+mean_volume        3.394    0.479    1.795    4.333
+sin_hour          -0.114    0.714   -1.000    1.000
+cos_hour          -0.067    0.687   -1.000    1.000
 
 === FEATURE STATISTICS (raw, 24h lookback) ===
 
 Feature             Mean      Std      Min      Max
-last_gap           2.640    0.978    0.356    5.155
-mean_gap           2.680    0.324    1.660    3.502
-last_volume        3.328    1.049    0.051    5.250
-mean_volume        3.350    0.465    1.833    4.143
-sin_hour          -0.117    0.710   -1.000    1.000
-cos_hour          -0.062    0.692   -1.000    1.000
+last_gap           2.653    0.973    0.356    5.155
+mean_gap           2.686    0.313    1.660    3.502
+last_volume        3.368    1.053    0.034    5.250
+mean_volume        3.379    0.455    1.833    4.143
+sin_hour          -0.114    0.714   -1.000    1.000
+cos_hour          -0.067    0.687   -1.000    1.000
 
 === FEATURE STATISTICS (raw, 48h lookback) ===
 
 Feature             Mean      Std      Min      Max
-last_gap           2.640    0.978    0.356    5.155
-mean_gap           2.663    0.260    1.832    3.502
-last_volume        3.328    1.049    0.051    5.250
-mean_volume        3.326    0.429    2.050    3.909
-sin_hour          -0.117    0.710   -1.000    1.000
-cos_hour          -0.062    0.692   -1.000    1.000
+last_gap           2.653    0.973    0.356    5.155
+mean_gap           2.667    0.250    1.832    3.502
+last_volume        3.368    1.053    0.034    5.250
+mean_volume        3.355    0.418    2.050    3.909
+sin_hour          -0.114    0.714   -1.000    1.000
+cos_hour          -0.067    0.687   -1.000    1.000
 
 === FEATURE STATISTICS (raw, 72h lookback) ===
 
 Feature             Mean      Std      Min      Max
-last_gap           2.640    0.978    0.356    5.155
-mean_gap           2.647    0.239    1.832    3.502
-last_volume        3.328    1.049    0.051    5.250
-mean_volume        3.298    0.427    2.050    3.829
-sin_hour          -0.117    0.710   -1.000    1.000
-cos_hour          -0.062    0.692   -1.000    1.000
+last_gap           2.653    0.973    0.356    5.155
+mean_gap           2.651    0.227    1.832    3.502
+last_volume        3.368    1.053    0.034    5.250
+mean_volume        3.329    0.415    2.050    3.829
+sin_hour          -0.114    0.714   -1.000    1.000
+cos_hour          -0.067    0.687   -1.000    1.000
 
 === INTERNAL DIAGNOSTIC SWEEP (raw, 2352 configs) ===
 (fold-causal normalization, full-trajectory evaluation)
 
 Top 10 configurations by full_traj_MAE:
 
-  1. lb=18h  w=means_only       k=7  hl= 36h  len=median   align=time_offset   full_traj_MAE=1.411h  (n=277)
-  2. lb=18h  w=means_only       k=7  hl= 36h  len=mean     align=time_offset   full_traj_MAE=1.416h  (n=277)
-  3. lb=18h  w=means_only       k=7  hl= 36h  len=mean     align=gap           full_traj_MAE=1.417h  (n=277)
-  4. lb=18h  w=means_only       k=7  hl= 36h  len=median   align=gap           full_traj_MAE=1.428h  (n=277)
-  5. lb=18h  w=means_only       k=7  hl= 72h  len=median   align=time_offset   full_traj_MAE=1.434h  (n=277)
-  6. lb=18h  w=gap_emphasis     k=7  hl= 36h  len=mean     align=gap           full_traj_MAE=1.434h  (n=277)
-  7. lb=18h  w=gap_emphasis     k=7  hl= 36h  len=median   align=time_offset   full_traj_MAE=1.435h  (n=277)
-  8. lb=18h  w=gap_emphasis     k=7  hl= 36h  len=mean     align=time_offset   full_traj_MAE=1.437h  (n=277)
-  9. lb=12h  w=gap_emphasis     k=7  hl= 36h  len=mean     align=gap           full_traj_MAE=1.438h  (n=277)
- 10. lb=18h  w=means_only       k=7  hl= 72h  len=mean     align=gap           full_traj_MAE=1.439h  (n=277)
+  1. lb=18h  w=means_only       k=7  hl= 36h  len=median   align=time_offset   full_traj_MAE=1.417h  (n=310)
+  2. lb=18h  w=means_only       k=7  hl= 36h  len=mean     align=time_offset   full_traj_MAE=1.422h  (n=310)
+  3. lb=18h  w=means_only       k=7  hl= 36h  len=mean     align=gap           full_traj_MAE=1.423h  (n=310)
+  4. lb=18h  w=means_only       k=7  hl= 72h  len=median   align=time_offset   full_traj_MAE=1.425h  (n=310)
+  5. lb=18h  w=means_only       k=7  hl= 72h  len=mean     align=gap           full_traj_MAE=1.429h  (n=310)
+  6. lb=18h  w=means_only       k=7  hl= 72h  len=mean     align=time_offset   full_traj_MAE=1.432h  (n=310)
+  7. lb=18h  w=means_only       k=7  hl= 36h  len=median   align=gap           full_traj_MAE=1.433h  (n=310)
+  8. lb=18h  w=means_only       k=7  hl= 72h  len=median   align=gap           full_traj_MAE=1.439h  (n=310)
+  9. lb=18h  w=means_only       k=7  hl=120h  len=median   align=time_offset   full_traj_MAE=1.443h  (n=310)
+ 10. lb=18h  w=gap_emphasis     k=7  hl= 36h  len=mean     align=gap           full_traj_MAE=1.444h  (n=310)
 
 Best diagnostic configuration:
   LOOKBACK_HOURS = 18
@@ -104,95 +104,95 @@ Best diagnostic configuration:
   TRAJECTORY_LENGTH_METHOD = median
   ALIGNMENT = time_offset
   HISTORY_MODE = raw
-  full_traj_MAE = 1.411h
-  traj3_MAE = 0.758h
-  gap1_MAE = 0.742h
+  full_traj_MAE = 1.417h
+  traj3_MAE = 0.759h
+  gap1_MAE = 0.738h
 
 === FEATURE STATISTICS (episode, 6h lookback) ===
 
 Feature             Mean      Std      Min      Max
-last_gap           2.995    0.807    1.217    6.285
-mean_gap           3.065    0.573    1.995    6.285
-last_volume        3.775    0.793    1.000    7.250
-mean_volume        3.776    0.557    2.433    6.000
-sin_hour          -0.047    0.714   -1.000    1.000
-cos_hour          -0.073    0.694   -1.000    1.000
+last_gap           2.990    0.801    1.217    6.285
+mean_gap           3.069    0.567    1.995    6.285
+last_volume        3.795    0.779    1.000    7.250
+mean_volume        3.799    0.542    2.433    6.000
+sin_hour          -0.045    0.717   -1.000    1.000
+cos_hour          -0.078    0.691   -1.000    1.000
 
 === FEATURE STATISTICS (episode, 9h lookback) ===
 
 Feature             Mean      Std      Min      Max
-last_gap           2.995    0.807    1.217    6.285
-mean_gap           3.042    0.455    2.022    4.042
-last_volume        3.775    0.793    1.000    7.250
-mean_volume        3.771    0.504    2.375    5.667
-sin_hour          -0.047    0.714   -1.000    1.000
-cos_hour          -0.073    0.694   -1.000    1.000
+last_gap           2.990    0.801    1.217    6.285
+mean_gap           3.051    0.460    2.022    4.749
+last_volume        3.795    0.779    1.000    7.250
+mean_volume        3.793    0.487    2.375    5.667
+sin_hour          -0.045    0.717   -1.000    1.000
+cos_hour          -0.078    0.691   -1.000    1.000
 
 === FEATURE STATISTICS (episode, 12h lookback) ===
 
 Feature             Mean      Std      Min      Max
-last_gap           2.995    0.807    1.217    6.285
-mean_gap           3.045    0.398    2.139    4.042
-last_volume        3.775    0.793    1.000    7.250
-mean_volume        3.769    0.464    2.600    5.250
-sin_hour          -0.047    0.714   -1.000    1.000
-cos_hour          -0.073    0.694   -1.000    1.000
+last_gap           2.990    0.801    1.217    6.285
+mean_gap           3.052    0.394    2.139    4.294
+last_volume        3.795    0.779    1.000    7.250
+mean_volume        3.791    0.448    2.600    5.250
+sin_hour          -0.045    0.717   -1.000    1.000
+cos_hour          -0.078    0.691   -1.000    1.000
 
 === FEATURE STATISTICS (episode, 18h lookback) ===
 
 Feature             Mean      Std      Min      Max
-last_gap           2.995    0.807    1.217    6.285
-mean_gap           3.034    0.316    2.334    3.974
-last_volume        3.775    0.793    1.000    7.250
-mean_volume        3.765    0.420    2.686    5.000
-sin_hour          -0.047    0.714   -1.000    1.000
-cos_hour          -0.073    0.694   -1.000    1.000
+last_gap           2.990    0.801    1.217    6.285
+mean_gap           3.039    0.304    2.334    3.974
+last_volume        3.795    0.779    1.000    7.250
+mean_volume        3.789    0.406    2.686    5.000
+sin_hour          -0.045    0.717   -1.000    1.000
+cos_hour          -0.078    0.691   -1.000    1.000
 
 === FEATURE STATISTICS (episode, 24h lookback) ===
 
 Feature             Mean      Std      Min      Max
-last_gap           2.995    0.807    1.217    6.285
-mean_gap           3.018    0.271    2.506    3.852
-last_volume        3.775    0.793    1.000    7.250
-mean_volume        3.768    0.390    2.872    4.857
-sin_hour          -0.047    0.714   -1.000    1.000
-cos_hour          -0.073    0.694   -1.000    1.000
+last_gap           2.990    0.801    1.217    6.285
+mean_gap           3.022    0.260    2.506    3.852
+last_volume        3.795    0.779    1.000    7.250
+mean_volume        3.794    0.377    2.872    4.857
+sin_hour          -0.045    0.717   -1.000    1.000
+cos_hour          -0.078    0.691   -1.000    1.000
 
 === FEATURE STATISTICS (episode, 48h lookback) ===
 
 Feature             Mean      Std      Min      Max
-last_gap           2.995    0.807    1.217    6.285
-mean_gap           3.018    0.182    2.658    3.566
-last_volume        3.775    0.793    1.000    7.250
-mean_volume        3.763    0.325    2.962    4.450
-sin_hour          -0.047    0.714   -1.000    1.000
-cos_hour          -0.073    0.694   -1.000    1.000
+last_gap           2.990    0.801    1.217    6.285
+mean_gap           3.016    0.174    2.658    3.566
+last_volume        3.795    0.779    1.000    7.250
+mean_volume        3.787    0.316    2.962    4.450
+sin_hour          -0.045    0.717   -1.000    1.000
+cos_hour          -0.078    0.691   -1.000    1.000
 
 === FEATURE STATISTICS (episode, 72h lookback) ===
 
 Feature             Mean      Std      Min      Max
-last_gap           2.995    0.807    1.217    6.285
-mean_gap           3.021    0.134    2.682    3.502
-last_volume        3.775    0.793    1.000    7.250
-mean_volume        3.754    0.289    3.044    4.176
-sin_hour          -0.047    0.714   -1.000    1.000
-cos_hour          -0.073    0.694   -1.000    1.000
+last_gap           2.990    0.801    1.217    6.285
+mean_gap           3.014    0.130    2.682    3.502
+last_volume        3.795    0.779    1.000    7.250
+mean_volume        3.777    0.282    3.044    4.176
+sin_hour          -0.045    0.717   -1.000    1.000
+cos_hour          -0.078    0.691   -1.000    1.000
 
 === INTERNAL DIAGNOSTIC SWEEP (episode, 2352 configs) ===
 (fold-causal normalization, full-trajectory evaluation)
 
 Top 10 configurations by full_traj_MAE:
 
-  1. lb=48h  w=means_only       k=7  hl= 36h  len=mean     align=gap           full_traj_MAE=1.078h  (n=243)
-  2. lb=48h  w=means_only       k=7  hl= 36h  len=median   align=time_offset   full_traj_MAE=1.080h  (n=243)
-  3. lb=48h  w=means_only       k=7  hl= 36h  len=mean     align=time_offset   full_traj_MAE=1.080h  (n=243)
-  4. lb=48h  w=means_only       k=5  hl= 36h  len=mean     align=gap           full_traj_MAE=1.086h  (n=243)
-  5. lb=48h  w=means_only       k=7  hl= 36h  len=median   align=gap           full_traj_MAE=1.088h  (n=243)
-  6. lb=48h  w=means_only       k=5  hl= 36h  len=median   align=time_offset   full_traj_MAE=1.089h  (n=243)
-  7. lb=48h  w=means_only       k=5  hl= 36h  len=mean     align=time_offset   full_traj_MAE=1.089h  (n=243)
-  8. lb=48h  w=means_only       k=5  hl= 36h  len=median   align=gap           full_traj_MAE=1.090h  (n=243)
-  9. lb=48h  w=means_only       k=7  hl= 72h  len=mean     align=gap           full_traj_MAE=1.108h  (n=243)
- 10. lb=48h  w=means_only       k=7  hl= 72h  len=median   align=time_offset   full_traj_MAE=1.109h  (n=243)
+  1. lb=48h  w=means_only       k=7  hl= 36h  len=mean     align=gap           full_traj_MAE=1.064h  (n=274)
+  2. lb=48h  w=means_only       k=7  hl= 36h  len=median   align=time_offset   full_traj_MAE=1.066h  (n=274)
+  3. lb=48h  w=means_only       k=7  hl= 36h  len=mean     align=time_offset   full_traj_MAE=1.066h  (n=274)
+  4. lb=48h  w=means_only       k=7  hl= 36h  len=median   align=gap           full_traj_MAE=1.074h  (n=274)
+  5. lb=48h  w=means_only       k=5  hl= 36h  len=mean     align=gap           full_traj_MAE=1.080h  (n=274)
+  6. lb=48h  w=means_only       k=5  hl= 36h  len=mean     align=time_offset   full_traj_MAE=1.082h  (n=274)
+  7. lb=48h  w=means_only       k=5  hl= 36h  len=median   align=time_offset   full_traj_MAE=1.082h  (n=274)
+  8. lb=48h  w=means_only       k=5  hl= 36h  len=median   align=gap           full_traj_MAE=1.083h  (n=274)
+  9. lb=48h  w=means_only       k=7  hl= 72h  len=mean     align=gap           full_traj_MAE=1.084h  (n=274)
+ 10. lb=48h  w=means_only       k=7  hl= 72h  len=median   align=time_offset   full_traj_MAE=1.085h  (n=274)
 
 Best diagnostic configuration:
   LOOKBACK_HOURS = 48
@@ -202,9 +202,9 @@ Best diagnostic configuration:
   TRAJECTORY_LENGTH_METHOD = mean
   ALIGNMENT = gap
   HISTORY_MODE = episode
-  full_traj_MAE = 1.078h
-  traj3_MAE = 0.654h
-  gap1_MAE = 0.645h
+  full_traj_MAE = 1.064h
+  traj3_MAE = 0.660h
+  gap1_MAE = 0.656h
 
 
 ============================================================
@@ -214,38 +214,37 @@ CANONICAL MULTI-WINDOW EVALUATION
 Production-constant evaluation via score_model (same
 infrastructure as the replay CLI).
 
-Aggregate:  headline=70.5  count=92.9  timing=54.1
-Windows:    26 scored / 26 total (100.0% availability)
+Aggregate:  headline=73.2  count=94.8  timing=57.2
+Windows:    25 scored / 25 total (100.0% availability)
 Half-life:  36.0h  Lookback: 96.0h
 
 Per-window breakdown:
   Cutoff                  Weight    Head   Count    Time  Status
-  2026-04-13T00:10:52     0.2660    80.8    94.5    69.1  scored
-  2026-04-13T04:13:30     0.2876    75.7   100.0    57.2  scored
-  2026-04-13T07:10:25     0.3044    59.5    95.3    37.1  scored
-  2026-04-13T10:24:35     0.3239    50.5   100.0    25.5  scored
-  2026-04-13T12:22:45     0.3365    75.9   100.0    57.6  scored
-  2026-04-13T14:50:59     0.3529    77.3   100.0    59.8  scored
-  2026-04-13T17:09:49     0.3689    78.4   100.0    61.5  scored
-  2026-04-13T19:15:38     0.3841    69.6    87.6    55.3  scored
-  2026-04-13T22:57:17     0.4124    77.3    89.8    66.5  scored
-  2026-04-14T02:42:15     0.4433    73.6    95.4    56.8  scored
-  2026-04-14T06:28:30     0.4767    69.8    88.2    55.3  scored
-  2026-04-14T08:50:31     0.4989    61.3    94.6    39.7  scored
-  2026-04-14T11:50:42     0.5286    51.8    82.0    32.8  scored
-  2026-04-14T13:25:22     0.5449    67.8   100.0    45.9  scored
-  2026-04-14T15:45:23     0.5700    83.7   100.0    70.1  scored
-  2026-04-14T17:37:03     0.5908    75.2   100.0    56.5  scored
-  2026-04-14T19:50:58     0.6167    70.9   100.0    50.2  scored
-  2026-04-14T23:39:54     0.6637    63.0    94.8    41.9  scored
-  2026-04-15T02:37:03     0.7026    71.9   100.0    51.7  scored
-  2026-04-15T06:21:32     0.7550    77.4    94.0    63.7  scored
-  2026-04-15T08:35:19     0.7882    59.7    89.3    39.9  scored
-  2026-04-15T11:10:40     0.8284    71.8    92.8    55.6  scored
-  2026-04-15T14:30:59     0.8834    67.5    88.2    51.7  scored
-  2026-04-15T16:29:30     0.9177    76.6    91.6    64.1  scored
-  2026-04-15T17:42:31     0.9394    72.9    76.9    69.2  scored
-  2026-04-15T20:57:11     1.0000    71.1    89.6    56.5  scored
+  2026-04-16T20:57:11     0.2641    57.0   100.0    32.5  scored
+  2026-04-16T23:48:44     0.2791    73.2   100.0    53.6  scored
+  2026-04-17T02:57:56     0.2966    69.1    95.2    50.1  scored
+  2026-04-17T06:35:33     0.3180    67.9    95.3    48.3  scored
+  2026-04-17T08:50:18     0.3321    72.9   100.0    53.2  scored
+  2026-04-17T12:24:06     0.3556    72.4    95.0    55.2  scored
+  2026-04-17T15:09:49     0.3751    75.2    95.3    59.3  scored
+  2026-04-17T17:53:15     0.3953    82.9   100.0    68.7  scored
+  2026-04-17T19:13:52     0.4056    55.8    90.8    34.2  scored
+  2026-04-18T00:04:34     0.4453    73.0    89.0    60.0  scored
+  2026-04-18T03:45:12     0.4780    75.1    95.3    59.2  scored
+  2026-04-18T06:51:08     0.5073    61.2    95.3    39.3  scored
+  2026-04-18T08:59:23     0.5287    53.3    93.7    30.3  scored
+  2026-04-18T12:48:12     0.5689    74.4    95.3    58.1  scored
+  2026-04-18T15:03:26     0.5942    79.0    95.2    65.6  scored
+  2026-04-18T17:35:46     0.6239    81.9   100.0    67.1  scored
+  2026-04-18T19:51:12     0.6517    66.2   100.0    43.8  scored
+  2026-04-19T00:10:08     0.7081    74.4   100.0    55.4  scored
+  2026-04-19T03:26:18     0.7541    68.3    95.2    49.0  scored
+  2026-04-19T07:23:47     0.8138    82.1    95.4    70.7  scored
+  2026-04-19T10:02:23     0.8563    63.9    85.0    48.1  scored
+  2026-04-19T12:13:15     0.8931    83.7    94.8    73.8  scored
+  2026-04-19T15:04:03     0.9434    79.6    94.9    66.7  scored
+  2026-04-19T16:55:20     0.9777    78.5    93.9    65.7  scored
+  2026-04-19T18:05:41     1.0000    76.7    89.7    65.7  scored
 
 
 ============================================================
@@ -258,119 +257,119 @@ History mode, alignment, lookback, feature weights, K, recency half-life, and tr
 Candidates evaluated: 4704
 
                      Headline   Count  Timing  Windows
-Baseline                 70.5    92.9    54.1   26/26
-Best                     70.5    92.9    54.1   26/26
+Baseline                 73.2    94.8    57.2   25/25
+Best                     73.2    94.8    57.2   25/25
 
-Baseline params: {'ALIGNMENT': 'gap', 'FEATURE_WEIGHTS': [2.0, 2.0, 1.0, 1.0, 1.0, 1.0], 'HISTORY_MODE': 'raw', 'K_NEIGHBORS': 7, 'LOOKBACK_HOURS': 9, 'RECENCY_HALF_LIFE_HOURS': 36, 'TRAJECTORY_LENGTH_METHOD': 'median'}
-Best params:     {'ALIGNMENT': 'gap', 'FEATURE_WEIGHTS': [2.0, 2.0, 1.0, 1.0, 1.0, 1.0], 'HISTORY_MODE': 'raw', 'K_NEIGHBORS': 7, 'LOOKBACK_HOURS': 9, 'RECENCY_HALF_LIFE_HOURS': 36, 'TRAJECTORY_LENGTH_METHOD': 'median'}
+Baseline params: {'ALIGNMENT': 'time_offset', 'FEATURE_WEIGHTS': [0.5, 2.0, 0.5, 2.0, 1.0, 1.0], 'HISTORY_MODE': 'episode', 'K_NEIGHBORS': 5, 'LOOKBACK_HOURS': 12, 'RECENCY_HALF_LIFE_HOURS': 120, 'TRAJECTORY_LENGTH_METHOD': 'median'}
+Best params:     {'ALIGNMENT': 'time_offset', 'FEATURE_WEIGHTS': [0.5, 2.0, 0.5, 2.0, 1.0, 1.0], 'HISTORY_MODE': 'episode', 'K_NEIGHBORS': 5, 'LOOKBACK_HOURS': 12, 'RECENCY_HALF_LIFE_HOURS': 120, 'TRAJECTORY_LENGTH_METHOD': 'median'}
 Headline delta:  +0.000
 Availability delta: +0
 
 Top 10 candidates:
-  1. {'ALIGNMENT': 'gap', 'FEATURE_WEIGHTS': [2.0, 2.0, 1.0, 1.0, 1.0, 1.0], 'HISTORY_MODE': 'raw', 'K_NEIGHBORS': 7, 'LOOKBACK_HOURS': 9, 'RECENCY_HALF_LIFE_HOURS': 36, 'TRAJECTORY_LENGTH_METHOD': 'median'}  headline=70.5  count=92.9  timing=54.1
-  2. {'ALIGNMENT': 'gap', 'FEATURE_WEIGHTS': [2.0, 2.0, 1.0, 1.0, 1.0, 1.0], 'HISTORY_MODE': 'raw', 'K_NEIGHBORS': 7, 'LOOKBACK_HOURS': 9, 'RECENCY_HALF_LIFE_HOURS': 36, 'TRAJECTORY_LENGTH_METHOD': 'mean'}  headline=70.4  count=93.0  timing=54.0
-  3. {'ALIGNMENT': 'time_offset', 'FEATURE_WEIGHTS': [2.0, 2.0, 1.0, 1.0, 1.0, 1.0], 'HISTORY_MODE': 'raw', 'K_NEIGHBORS': 7, 'LOOKBACK_HOURS': 9, 'RECENCY_HALF_LIFE_HOURS': 36, 'TRAJECTORY_LENGTH_METHOD': 'mean'}  headline=70.4  count=93.1  timing=53.8
-  4. {'ALIGNMENT': 'time_offset', 'FEATURE_WEIGHTS': [2.0, 2.0, 1.0, 1.0, 1.0, 1.0], 'HISTORY_MODE': 'raw', 'K_NEIGHBORS': 7, 'LOOKBACK_HOURS': 9, 'RECENCY_HALF_LIFE_HOURS': 36, 'TRAJECTORY_LENGTH_METHOD': 'median'}  headline=70.3  count=92.9  timing=53.8
-  5. {'ALIGNMENT': 'gap', 'FEATURE_WEIGHTS': [0.5, 2.0, 0.5, 2.0, 1.0, 1.0], 'HISTORY_MODE': 'raw', 'K_NEIGHBORS': 7, 'LOOKBACK_HOURS': 24, 'RECENCY_HALF_LIFE_HOURS': 120, 'TRAJECTORY_LENGTH_METHOD': 'mean'}  headline=69.7  count=93.0  timing=53.0
-  6. {'ALIGNMENT': 'time_offset', 'FEATURE_WEIGHTS': [2.0, 2.0, 1.0, 1.0, 1.0, 1.0], 'HISTORY_MODE': 'raw', 'K_NEIGHBORS': 7, 'LOOKBACK_HOURS': 9, 'RECENCY_HALF_LIFE_HOURS': 72, 'TRAJECTORY_LENGTH_METHOD': 'mean'}  headline=69.6  count=92.6  timing=53.0
-  7. {'ALIGNMENT': 'time_offset', 'FEATURE_WEIGHTS': [2.0, 2.0, 1.0, 1.0, 1.0, 1.0], 'HISTORY_MODE': 'raw', 'K_NEIGHBORS': 7, 'LOOKBACK_HOURS': 9, 'RECENCY_HALF_LIFE_HOURS': 72, 'TRAJECTORY_LENGTH_METHOD': 'median'}  headline=69.6  count=92.4  timing=53.0
-  8. {'ALIGNMENT': 'gap', 'FEATURE_WEIGHTS': [0.5, 2.0, 0.5, 2.0, 1.0, 1.0], 'HISTORY_MODE': 'raw', 'K_NEIGHBORS': 7, 'LOOKBACK_HOURS': 24, 'RECENCY_HALF_LIFE_HOURS': 120, 'TRAJECTORY_LENGTH_METHOD': 'median'}  headline=69.6  count=92.2  timing=53.3
-  9. {'ALIGNMENT': 'gap', 'FEATURE_WEIGHTS': [2.0, 2.0, 1.0, 1.0, 1.0, 1.0], 'HISTORY_MODE': 'raw', 'K_NEIGHBORS': 7, 'LOOKBACK_HOURS': 9, 'RECENCY_HALF_LIFE_HOURS': 72, 'TRAJECTORY_LENGTH_METHOD': 'mean'}  headline=69.6  count=92.9  timing=52.8
-  10. {'ALIGNMENT': 'gap', 'FEATURE_WEIGHTS': [2.0, 2.0, 1.0, 1.0, 1.0, 1.0], 'HISTORY_MODE': 'raw', 'K_NEIGHBORS': 7, 'LOOKBACK_HOURS': 9, 'RECENCY_HALF_LIFE_HOURS': 72, 'TRAJECTORY_LENGTH_METHOD': 'median'}  headline=69.5  count=92.6  timing=52.8
+  1. {'ALIGNMENT': 'time_offset', 'FEATURE_WEIGHTS': [0.5, 2.0, 0.5, 2.0, 1.0, 1.0], 'HISTORY_MODE': 'episode', 'K_NEIGHBORS': 5, 'LOOKBACK_HOURS': 12, 'RECENCY_HALF_LIFE_HOURS': 120, 'TRAJECTORY_LENGTH_METHOD': 'median'}  headline=73.2  count=94.8  timing=57.2
+  2. {'ALIGNMENT': 'time_offset', 'FEATURE_WEIGHTS': [0.5, 2.0, 0.5, 2.0, 1.0, 1.0], 'HISTORY_MODE': 'episode', 'K_NEIGHBORS': 5, 'LOOKBACK_HOURS': 12, 'RECENCY_HALF_LIFE_HOURS': 240, 'TRAJECTORY_LENGTH_METHOD': 'median'}  headline=72.7  count=94.8  timing=56.3
+  3. {'ALIGNMENT': 'time_offset', 'FEATURE_WEIGHTS': [1.0, 1.0, 1.0, 1.0, 2.0, 2.0], 'HISTORY_MODE': 'episode', 'K_NEIGHBORS': 5, 'LOOKBACK_HOURS': 12, 'RECENCY_HALF_LIFE_HOURS': 240, 'TRAJECTORY_LENGTH_METHOD': 'median'}  headline=72.6  count=95.3  timing=55.8
+  4. {'ALIGNMENT': 'gap', 'FEATURE_WEIGHTS': [0.5, 2.0, 0.5, 2.0, 1.0, 1.0], 'HISTORY_MODE': 'episode', 'K_NEIGHBORS': 5, 'LOOKBACK_HOURS': 12, 'RECENCY_HALF_LIFE_HOURS': 120, 'TRAJECTORY_LENGTH_METHOD': 'median'}  headline=72.6  count=95.5  timing=55.8
+  5. {'ALIGNMENT': 'time_offset', 'FEATURE_WEIGHTS': [0.5, 2.0, 0.5, 2.0, 1.0, 1.0], 'HISTORY_MODE': 'episode', 'K_NEIGHBORS': 5, 'LOOKBACK_HOURS': 12, 'RECENCY_HALF_LIFE_HOURS': 120, 'TRAJECTORY_LENGTH_METHOD': 'mean'}  headline=72.5  count=94.5  timing=56.3
+  6. {'ALIGNMENT': 'time_offset', 'FEATURE_WEIGHTS': [0.5, 2.0, 0.5, 2.0, 1.0, 1.0], 'HISTORY_MODE': 'episode', 'K_NEIGHBORS': 5, 'LOOKBACK_HOURS': 12, 'RECENCY_HALF_LIFE_HOURS': 72, 'TRAJECTORY_LENGTH_METHOD': 'median'}  headline=72.4  count=94.9  timing=56.0
+  7. {'ALIGNMENT': 'gap', 'FEATURE_WEIGHTS': [0.5, 2.0, 0.5, 2.0, 1.0, 1.0], 'HISTORY_MODE': 'episode', 'K_NEIGHBORS': 5, 'LOOKBACK_HOURS': 12, 'RECENCY_HALF_LIFE_HOURS': 120, 'TRAJECTORY_LENGTH_METHOD': 'mean'}  headline=72.3  count=94.7  timing=55.8
+  8. {'ALIGNMENT': 'gap', 'FEATURE_WEIGHTS': [1.0, 1.0, 1.0, 1.0, 2.0, 2.0], 'HISTORY_MODE': 'episode', 'K_NEIGHBORS': 5, 'LOOKBACK_HOURS': 12, 'RECENCY_HALF_LIFE_HOURS': 240, 'TRAJECTORY_LENGTH_METHOD': 'median'}  headline=72.3  count=95.8  timing=54.9
+  9. {'ALIGNMENT': 'time_offset', 'FEATURE_WEIGHTS': [1.0, 1.0, 1.0, 1.0, 2.0, 2.0], 'HISTORY_MODE': 'episode', 'K_NEIGHBORS': 5, 'LOOKBACK_HOURS': 12, 'RECENCY_HALF_LIFE_HOURS': 120, 'TRAJECTORY_LENGTH_METHOD': 'median'}  headline=72.1  count=96.3  timing=54.4
+  10. {'ALIGNMENT': 'gap', 'FEATURE_WEIGHTS': [0.5, 2.0, 0.5, 2.0, 1.0, 1.0], 'HISTORY_MODE': 'episode', 'K_NEIGHBORS': 5, 'LOOKBACK_HOURS': 12, 'RECENCY_HALF_LIFE_HOURS': 72, 'TRAJECTORY_LENGTH_METHOD': 'median'}  headline=72.0  count=95.3  timing=55.1
 
 Best candidate by history mode:
-  raw: headline=70.5  count=92.9  timing=54.1  history=raw, lb=9h, w=gap_emphasis, k=7, hl=36h, len=median, align=gap
-  episode: headline=68.7  count=93.7  timing=51.1  history=episode, lb=18h, w=means_only, k=3, hl=120h, len=median, align=time_offset
+  raw: headline=70.1  count=94.6  timing=52.5  history=raw, lb=48h, w=recent_only, k=3, hl=36h, len=median, align=gap
+  episode: headline=73.2  count=94.8  timing=57.2  history=episode, lb=12h, w=means_only, k=5, hl=120h, len=median, align=time_offset
 
 
 ============================================================
 RAW VS EPISODE COMPARISON
 ============================================================
 
-Feature comparison at canonical-best lookback (9h) and canonical-best history mode (raw).
+Feature comparison at canonical-best lookback (12h) and canonical-best history mode (episode).
 
 Feature           Raw Mean    Ep Mean    Raw Std     Ep Std
-last_gap             2.640      2.995      0.978      0.807
-mean_gap             2.740      3.042      0.553      0.455
-last_volume          3.328      3.775      1.049      0.793
-mean_volume          3.385      3.771      0.585      0.504
-sin_hour            -0.117     -0.047      0.710      0.714
-cos_hour            -0.062     -0.073      0.692      0.694
+last_gap             2.653      2.990      0.973      0.801
+mean_gap             2.744      3.052      0.464      0.394
+last_volume          3.368      3.795      1.053      0.779
+mean_volume          3.417      3.791      0.527      0.448
+sin_hour            -0.114     -0.045      0.714      0.717
+cos_hour            -0.067     -0.078      0.687      0.691
 
 Raw history:
-  Internal best: full_traj_MAE=1.411h  gap1=0.742h  traj3=0.758h  config=lb=18h, w=means_only, k=7, hl=36h, len=median, align=time_offset
-  Canonical best: headline=70.5  count=92.9  timing=54.1  config=history=raw, lb=9h, w=gap_emphasis, k=7, hl=36h, len=median, align=gap
+  Internal best: full_traj_MAE=1.417h  gap1=0.738h  traj3=0.759h  config=lb=18h, w=means_only, k=7, hl=36h, len=median, align=time_offset
+  Canonical best: headline=70.1  count=94.6  timing=52.5  config=history=raw, lb=48h, w=recent_only, k=3, hl=36h, len=median, align=gap
 
 Episode history:
-  Internal best: full_traj_MAE=1.078h  gap1=0.645h  traj3=0.654h  config=lb=48h, w=means_only, k=7, hl=36h, len=mean, align=gap
-  Canonical best: headline=68.7  count=93.7  timing=51.1  config=history=episode, lb=18h, w=means_only, k=3, hl=120h, len=median, align=time_offset
+  Internal best: full_traj_MAE=1.064h  gap1=0.656h  traj3=0.660h  config=lb=48h, w=means_only, k=7, hl=36h, len=mean, align=gap
+  Canonical best: headline=73.2  count=94.8  timing=57.2  config=history=episode, lb=12h, w=means_only, k=5, hl=120h, len=median, align=time_offset
 
 
 ============================================================
 RECENT STATE NEIGHBOR QUALITY
 ============================================================
 
-Last 10 complete states under the canonical-best configuration. Internal full_traj_MAE for this config: 1.528h.
+Last 10 complete states under the canonical-best configuration. Internal full_traj_MAE for this config: 1.124h.
 
-State at 04/15 02:37 (gap=3.0h vol=3.5oz):
-  Actual gaps: ['3.74', '2.23', '2.59']
-  NN avg gaps: ['3.57', '3.05', '2.34']
-  Abs errors:  ['0.17', '0.82', '0.25']
-  Neighbors: ['d=0.52', 'd=0.84', 'd=0.87', 'd=0.93', 'd=0.95', 'd=1.09', 'd=1.11']
+State at 04/18 17:35 (gap=2.5h vol=4.5oz):
+  Actual gaps: ['2.26', '4.32', '3.27']
+  NN avg gaps: ['2.54', '4.52', '3.55']
+  Abs errors:  ['0.28', '0.20', '0.28']
+  Neighbors: ['d=0.79', 'd=1.01', 'd=1.04', 'd=1.09', 'd=1.33']
 
-State at 04/15 06:21 (gap=3.7h vol=4.0oz):
-  Actual gaps: ['2.23', '2.59', '3.34']
-  NN avg gaps: ['2.49', '2.47', '1.97']
-  Abs errors:  ['0.26', '0.12', '1.37']
-  Neighbors: ['d=0.56', 'd=0.64', 'd=0.65', 'd=0.67', 'd=0.72', 'd=0.76', 'd=0.78']
+State at 04/18 19:51 (gap=2.3h vol=4.0oz):
+  Actual gaps: ['4.32', '3.27', '3.96']
+  NN avg gaps: ['3.06', '3.83', '3.40']
+  Abs errors:  ['1.26', '0.56', '0.56']
+  Neighbors: ['d=1.05', 'd=1.15', 'd=1.34', 'd=1.34', 'd=1.43']
 
-State at 04/15 08:35 (gap=2.2h vol=4.0oz):
-  Actual gaps: ['2.59', '3.34', '1.98']
-  NN avg gaps: ['2.79', '2.00', '2.35']
-  Abs errors:  ['0.20', '1.33', '0.37']
-  Neighbors: ['d=0.73', 'd=0.92', 'd=1.06', 'd=1.07', 'd=1.10', 'd=1.10', 'd=1.10']
+State at 04/19 00:10 (gap=4.3h vol=4.0oz):
+  Actual gaps: ['3.27', '3.96', '2.64']
+  NN avg gaps: ['3.65', '3.12', '2.47']
+  Abs errors:  ['0.38', '0.83', '0.17']
+  Neighbors: ['d=1.12', 'd=1.17', 'd=1.19', 'd=1.24', 'd=1.29']
 
-State at 04/15 11:10 (gap=2.6h vol=2.8oz):
-  Actual gaps: ['3.34', '1.98', '1.22']
-  NN avg gaps: ['3.33', '2.82', '1.78']
-  Abs errors:  ['0.01', '0.84', '0.56']
-  Neighbors: ['d=0.76', 'd=0.80', 'd=0.94', 'd=1.12', 'd=1.22', 'd=1.25', 'd=1.27']
+State at 04/19 03:26 (gap=3.3h vol=2.5oz):
+  Actual gaps: ['3.96', '2.64', '2.18']
+  NN avg gaps: ['3.40', '2.19', '3.31']
+  Abs errors:  ['0.56', '0.46', '1.13']
+  Neighbors: ['d=1.10', 'd=1.20', 'd=1.22', 'd=1.28', 'd=1.39']
 
-State at 04/15 14:30 (gap=3.3h vol=4.0oz):
-  Actual gaps: ['1.98', '1.22', '0.69']
-  NN avg gaps: ['2.77', '1.70', '1.38']
-  Abs errors:  ['0.80', '0.48', '0.69']
-  Neighbors: ['d=0.65', 'd=0.70', 'd=0.71', 'd=0.72', 'd=0.85', 'd=0.91', 'd=0.96']
+State at 04/19 07:23 (gap=4.0h vol=4.5oz):
+  Actual gaps: ['2.64', '2.18', '2.85']
+  NN avg gaps: ['2.24', '2.56', '2.45']
+  Abs errors:  ['0.41', '0.37', '0.39']
+  Neighbors: ['d=0.81', 'd=1.03', 'd=1.13', 'd=1.18', 'd=1.20']
 
-State at 04/15 16:29 (gap=2.0h vol=3.8oz):
-  Actual gaps: ['1.22', '0.69', '1.14']
-  NN avg gaps: ['1.91', '2.42', '3.40']
-  Abs errors:  ['0.70', '1.72', '2.27']
-  Neighbors: ['d=0.57', 'd=0.72', 'd=0.75', 'd=0.83', 'd=0.84', 'd=0.91', 'd=0.91']
+State at 04/19 10:02 (gap=2.6h vol=4.0oz):
+  Actual gaps: ['2.18', '2.85', '1.85']
+  NN avg gaps: ['2.55', '3.08', '2.78']
+  Abs errors:  ['0.37', '0.24', '0.92']
+  Neighbors: ['d=0.81', 'd=0.85', 'd=0.87', 'd=0.96', 'd=1.11']
 
-State at 04/15 17:42 (gap=1.2h vol=2.0oz):
-  Actual gaps: ['0.69', '1.14', '4.45']
-  NN avg gaps: ['0.43', '1.94', '3.86']
-  Abs errors:  ['0.27', '0.80', '0.60']
-  Neighbors: ['d=0.95', 'd=1.01', 'd=1.12', 'd=1.14', 'd=1.18', 'd=1.20', 'd=1.23']
+State at 04/19 12:13 (gap=2.2h vol=3.5oz):
+  Actual gaps: ['2.85', '1.85', '2.28']
+  NN avg gaps: ['2.99', '2.19', '2.06']
+  Abs errors:  ['0.15', '0.34', '0.22']
+  Neighbors: ['d=0.76', 'd=0.82', 'd=0.83', 'd=0.88', 'd=0.94']
 
-State at 04/15 18:24 (gap=0.7h vol=2.0oz):
-  Actual gaps: ['1.14', '4.45', '3.21']
-  NN avg gaps: ['0.87', '1.42', '4.38']
-  Abs errors:  ['0.26', '3.03', '1.17']
-  Neighbors: ['d=0.90', 'd=1.21', 'd=1.28', 'd=1.29', 'd=1.37', 'd=1.42', 'd=1.44']
+State at 04/19 15:04 (gap=2.8h vol=4.0oz):
+  Actual gaps: ['1.85', '2.28', '4.76']
+  NN avg gaps: ['2.29', '1.89', '4.60']
+  Abs errors:  ['0.44', '0.39', '0.16']
+  Neighbors: ['d=0.51', 'd=0.71', 'd=0.76', 'd=0.86', 'd=0.86']
 
-State at 04/15 19:32 (gap=1.1h vol=2.0oz):
-  Actual gaps: ['4.45', '3.21', '3.38']
-  NN avg gaps: ['1.16', '4.44', '3.22']
-  Abs errors:  ['3.29', '1.23', '0.17']
-  Neighbors: ['d=0.89', 'd=0.98', 'd=1.03', 'd=1.12', 'd=1.21', 'd=1.21', 'd=1.32']
+State at 04/19 16:55 (gap=1.9h vol=3.0oz):
+  Actual gaps: ['2.28', '4.76', '2.96']
+  NN avg gaps: ['1.85', '4.79', '3.37']
+  Abs errors:  ['0.43', '0.04', '0.41']
+  Neighbors: ['d=0.82', 'd=1.01', 'd=1.04', 'd=1.12', 'd=1.17']
 
-State at 04/15 23:59 (gap=4.5h vol=3.5oz):
-  Actual gaps: ['3.21', '3.38', '2.64']
-  NN avg gaps: ['3.93', '2.91', '2.50']
-  Abs errors:  ['0.71', '0.48', '0.14']
-  Neighbors: ['d=1.18', 'd=1.47', 'd=1.65', 'd=1.67', 'd=1.67', 'd=1.78', 'd=1.93']
+State at 04/19 19:12 (gap=2.3h vol=4.0oz):
+  Actual gaps: ['4.76', '2.96', '3.74']
+  NN avg gaps: ['3.34', '3.83', '3.51']
+  Abs errors:  ['1.41', '0.87', '0.23']
+  Neighbors: ['d=0.71', 'd=0.80', 'd=0.86', 'd=1.00', 'd=1.06']
 
 
 ============================================================
@@ -378,25 +377,25 @@ FINAL SUMMARY
 ============================================================
 
 --- Current production baseline ---
-  history_mode = raw
-  lookback_hours = 9
-  feature_weights = gap_emphasis [2.0, 2.0, 1.0, 1.0, 1.0, 1.0]
-  k_neighbors = 7
-  recency_half_life_hours = 36
+  history_mode = episode
+  lookback_hours = 12
+  feature_weights = means_only [0.5, 2.0, 0.5, 2.0, 1.0, 1.0]
+  k_neighbors = 5
+  recency_half_life_hours = 120
   trajectory_length_method = median
-  alignment = gap
+  alignment = time_offset
 
 --- Canonical replay tuning ---
-  Baseline headline: 70.452
-  Best headline:     70.452
-  Baseline params:   history=raw, lb=9h, w=gap_emphasis, k=7, hl=36h, len=median, align=gap
-  Best params:       history=raw, lb=9h, w=gap_emphasis, k=7, hl=36h, len=median, align=gap
+  Baseline headline: 73.180
+  Best headline:     73.180
+  Baseline params:   history=episode, lb=12h, w=means_only, k=5, hl=120h, len=median, align=time_offset
+  Best params:       history=episode, lb=12h, w=means_only, k=5, hl=120h, len=median, align=time_offset
   Headline delta:    +0.000
   Availability delta:+0
 
 --- Internal diagnostic bests ---
-  raw: full_traj_MAE=1.411h  gap1=0.742h  traj3=0.758h
-  episode: full_traj_MAE=1.078h  gap1=0.645h  traj3=0.654h
+  raw: full_traj_MAE=1.417h  gap1=0.738h  traj3=0.759h
+  episode: full_traj_MAE=1.064h  gap1=0.656h  traj3=0.660h
 
 Production constants are selected by canonical multi-window replay.
 The internal full_traj_MAE sweeps remain diagnostic: they explain retrieval quality and history-mode tradeoffs, but they do not ship constants.

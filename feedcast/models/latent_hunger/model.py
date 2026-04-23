@@ -41,12 +41,13 @@ MODEL_METHODOLOGY = load_methodology(__file__)
 HUNGER_THRESHOLD = 1.0
 
 # Multiplicative satiety rate: hunger_after = threshold * exp(-rate * volume).
-# Selected by canonical multi-window tuning on the 20260416 export.
-# The landscape now has a clear interior peak at sr=1.20 (headline 64.08),
-# with a plateau spanning sr=1.0-1.35 within 0.10 headline points. Higher
-# rates trade near-saturation of typical feeds for larger differentiation
-# between snack and full feeds. See research.md for the sweep evidence.
-SATIETY_RATE = 1.2
+# Selected by canonical multi-window tuning on the 20260420 export. The
+# prior interior peak at sr=1.20 flattened; the active plateau is now
+# sr=0.04-0.12 (headline 63.28-63.60, identical count 89.80) with timing
+# monotonically decreasing across the range. sr=0.08 sits interior to the
+# plateau, safely away from the sr<=0.03 count-collapse boundary and the
+# sr>=0.13 timing-degradation boundary. See research.md for the sweep.
+SATIETY_RATE = 0.08
 
 # How many days of recent history to use for growth rate estimation.
 LOOKBACK_DAYS = 7

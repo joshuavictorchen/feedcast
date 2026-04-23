@@ -3297,6 +3297,362 @@
           }
         ]
       }
+    },
+    {
+      "run_id": "20260420-190913",
+      "timestamp": "2026-04-20T19:41:29",
+      "git_commit": "8c541c3",
+      "git_dirty": false,
+      "dataset_id": "sha256:32f132d7269668c4a6a074d8defcd5f0be8f886f90be367325831c743867131a",
+      "source_file": "export_narababy_silas_20260420.csv",
+      "source_hash": "sha256:b90476ac2e736827cd2f32aa2b2a5c32d6cbf9d5e916329d5e47027c873d8653",
+      "cutoff": "2026-04-20T18:05:41",
+      "featured_slug": "consensus_blend",
+      "model_slugs": [
+        "slot_drift",
+        "analog_trajectory",
+        "latent_hunger",
+        "survival_hazard",
+        "consensus_blend",
+        "agent_inference"
+      ],
+      "model_names": {
+        "slot_drift": "Slot Drift",
+        "analog_trajectory": "Analog Trajectory",
+        "latent_hunger": "Latent Hunger State",
+        "survival_hazard": "Survival Hazard",
+        "consensus_blend": "Consensus Blend",
+        "agent_inference": "Agent Inference"
+      },
+      "predictions": {
+        "slot_drift": [
+          {
+            "time": "2026-04-21T00:03:42.380646",
+            "volume_oz": 3.951,
+            "gap_hours": 5.967
+          },
+          {
+            "time": "2026-04-21T03:14:58.117754",
+            "volume_oz": 3.63,
+            "gap_hours": 3.188
+          },
+          {
+            "time": "2026-04-21T06:52:28.343925",
+            "volume_oz": 3.876,
+            "gap_hours": 3.625
+          },
+          {
+            "time": "2026-04-21T09:13:09.571951",
+            "volume_oz": 3.824,
+            "gap_hours": 2.345
+          },
+          {
+            "time": "2026-04-21T12:14:58.795161",
+            "volume_oz": 3.957,
+            "gap_hours": 3.03
+          },
+          {
+            "time": "2026-04-21T14:50:34.210503",
+            "volume_oz": 3.802,
+            "gap_hours": 2.593
+          },
+          {
+            "time": "2026-04-21T17:18:15.337394",
+            "volume_oz": 3.965,
+            "gap_hours": 2.461
+          }
+        ],
+        "analog_trajectory": [
+          {
+            "time": "2026-04-20T19:45:11.512527",
+            "volume_oz": 2.326,
+            "gap_hours": 1.658
+          },
+          {
+            "time": "2026-04-20T22:01:27.943093",
+            "volume_oz": 3.195,
+            "gap_hours": 2.271
+          },
+          {
+            "time": "2026-04-21T01:14:14.423474",
+            "volume_oz": 3.932,
+            "gap_hours": 3.213
+          },
+          {
+            "time": "2026-04-21T04:46:38.466549",
+            "volume_oz": 3.439,
+            "gap_hours": 3.54
+          },
+          {
+            "time": "2026-04-21T07:56:45.868690",
+            "volume_oz": 3.646,
+            "gap_hours": 3.169
+          },
+          {
+            "time": "2026-04-21T11:16:58.954833",
+            "volume_oz": 4.387,
+            "gap_hours": 3.337
+          },
+          {
+            "time": "2026-04-21T13:37:35.961465",
+            "volume_oz": 3.809,
+            "gap_hours": 2.344
+          },
+          {
+            "time": "2026-04-21T16:06:43.901136",
+            "volume_oz": 3.655,
+            "gap_hours": 2.486
+          }
+        ],
+        "latent_hunger": [
+          {
+            "time": "2026-04-20T20:49:40.242062",
+            "volume_oz": 4.0,
+            "gap_hours": 2.733
+          },
+          {
+            "time": "2026-04-20T23:33:02.783623",
+            "volume_oz": 4.0,
+            "gap_hours": 2.723
+          },
+          {
+            "time": "2026-04-21T02:16:25.325184",
+            "volume_oz": 4.0,
+            "gap_hours": 2.723
+          },
+          {
+            "time": "2026-04-21T04:59:47.866745",
+            "volume_oz": 4.0,
+            "gap_hours": 2.723
+          },
+          {
+            "time": "2026-04-21T07:43:10.408306",
+            "volume_oz": 4.0,
+            "gap_hours": 2.723
+          },
+          {
+            "time": "2026-04-21T10:26:32.949867",
+            "volume_oz": 4.0,
+            "gap_hours": 2.723
+          },
+          {
+            "time": "2026-04-21T13:09:55.491428",
+            "volume_oz": 4.0,
+            "gap_hours": 2.723
+          },
+          {
+            "time": "2026-04-21T15:53:18.032989",
+            "volume_oz": 4.0,
+            "gap_hours": 2.723
+          }
+        ],
+        "survival_hazard": [
+          {
+            "time": "2026-04-20T20:28:32.598141",
+            "volume_oz": 4.0,
+            "gap_hours": 2.381
+          },
+          {
+            "time": "2026-04-20T23:18:56.119871",
+            "volume_oz": 4.0,
+            "gap_hours": 2.84
+          },
+          {
+            "time": "2026-04-21T02:09:19.641601",
+            "volume_oz": 4.0,
+            "gap_hours": 2.84
+          },
+          {
+            "time": "2026-04-21T04:59:43.163331",
+            "volume_oz": 4.0,
+            "gap_hours": 2.84
+          },
+          {
+            "time": "2026-04-21T07:50:06.685061",
+            "volume_oz": 4.0,
+            "gap_hours": 2.84
+          },
+          {
+            "time": "2026-04-21T10:40:30.206791",
+            "volume_oz": 4.0,
+            "gap_hours": 2.84
+          },
+          {
+            "time": "2026-04-21T13:03:21.804932",
+            "volume_oz": 4.0,
+            "gap_hours": 2.381
+          },
+          {
+            "time": "2026-04-21T15:26:13.403073",
+            "volume_oz": 4.0,
+            "gap_hours": 2.381
+          },
+          {
+            "time": "2026-04-21T17:49:05.001214",
+            "volume_oz": 4.0,
+            "gap_hours": 2.381
+          }
+        ],
+        "consensus_blend": [
+          {
+            "time": "2026-04-20T20:28:32.598141",
+            "volume_oz": 4.0,
+            "gap_hours": 2.381
+          },
+          {
+            "time": "2026-04-20T23:25:59.451747",
+            "volume_oz": 3.976,
+            "gap_hours": 2.957
+          },
+          {
+            "time": "2026-04-21T02:12:52.483393",
+            "volume_oz": 3.966,
+            "gap_hours": 2.781
+          },
+          {
+            "time": "2026-04-21T04:59:43.163331",
+            "volume_oz": 4.0,
+            "gap_hours": 2.781
+          },
+          {
+            "time": "2026-04-21T07:46:38.546683",
+            "volume_oz": 3.938,
+            "gap_hours": 2.782
+          },
+          {
+            "time": "2026-04-21T10:33:31.578329",
+            "volume_oz": 4.0,
+            "gap_hours": 2.781
+          },
+          {
+            "time": "2026-04-21T13:06:38.648180",
+            "volume_oz": 3.979,
+            "gap_hours": 2.552
+          },
+          {
+            "time": "2026-04-21T15:39:45.718031",
+            "volume_oz": 3.901,
+            "gap_hours": 2.552
+          }
+        ],
+        "agent_inference": [
+          {
+            "time": "2026-04-20T20:22:30",
+            "volume_oz": 4.0,
+            "gap_hours": 2.28
+          },
+          {
+            "time": "2026-04-21T01:07:52",
+            "volume_oz": 4.0,
+            "gap_hours": 4.756
+          },
+          {
+            "time": "2026-04-21T04:24:02",
+            "volume_oz": 4.0,
+            "gap_hours": 3.269
+          },
+          {
+            "time": "2026-04-21T07:47:06",
+            "volume_oz": 4.0,
+            "gap_hours": 3.384
+          },
+          {
+            "time": "2026-04-21T10:03:55",
+            "volume_oz": 4.0,
+            "gap_hours": 2.28
+          },
+          {
+            "time": "2026-04-21T12:20:44",
+            "volume_oz": 4.0,
+            "gap_hours": 2.28
+          },
+          {
+            "time": "2026-04-21T14:37:33",
+            "volume_oz": 4.0,
+            "gap_hours": 2.28
+          },
+          {
+            "time": "2026-04-21T16:54:22",
+            "volume_oz": 4.0,
+            "gap_hours": 2.28
+          }
+        ]
+      },
+      "retrospective": {
+        "available": true,
+        "same_dataset": false,
+        "dataset_id_short": null,
+        "prior_run_id": "20260416-223550",
+        "observed_horizon_hours": 24,
+        "results": [
+          {
+            "name": "Slot Drift",
+            "slug": "slot_drift",
+            "score": 69.833,
+            "count_score": 85.779,
+            "timing_score": 56.851,
+            "predicted_episode_count": 8,
+            "actual_episode_count": 8,
+            "matched_episode_count": 7,
+            "status": "Full 24h observed"
+          },
+          {
+            "name": "Analog Trajectory",
+            "slug": "analog_trajectory",
+            "score": 70.836,
+            "count_score": 95.588,
+            "timing_score": 52.493,
+            "predicted_episode_count": 9,
+            "actual_episode_count": 8,
+            "matched_episode_count": 8,
+            "status": "Full 24h observed"
+          },
+          {
+            "name": "Latent Hunger State",
+            "slug": "latent_hunger",
+            "score": 60.142,
+            "count_score": 89.317,
+            "timing_score": 40.497,
+            "predicted_episode_count": 8,
+            "actual_episode_count": 8,
+            "matched_episode_count": 7,
+            "status": "Full 24h observed"
+          },
+          {
+            "name": "Survival Hazard",
+            "slug": "survival_hazard",
+            "score": 73.032,
+            "count_score": 100.0,
+            "timing_score": 53.337,
+            "predicted_episode_count": 8,
+            "actual_episode_count": 8,
+            "matched_episode_count": 8,
+            "status": "Full 24h observed"
+          },
+          {
+            "name": "Consensus Blend",
+            "slug": "consensus_blend",
+            "score": 79.399,
+            "count_score": 100.0,
+            "timing_score": 63.043,
+            "predicted_episode_count": 8,
+            "actual_episode_count": 8,
+            "matched_episode_count": 8,
+            "status": "Full 24h observed"
+          },
+          {
+            "name": "Agent Inference",
+            "slug": "agent_inference",
+            "score": 65.568,
+            "count_score": 100.0,
+            "timing_score": 42.992,
+            "predicted_episode_count": 8,
+            "actual_episode_count": 8,
+            "matched_episode_count": 8,
+            "status": "Full 24h observed"
+          }
+        ]
+      }
     }
   ]
 }
