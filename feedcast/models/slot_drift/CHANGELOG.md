@@ -2,6 +2,136 @@
 
 Tracks behavior-level changes to the Slot Drift model. Add newest entries first.
 
+## Wider lookback, near-uniform drift, tight threshold as directional trend fades | 2026-04-23
+
+### Problem
+
+The DRIFT=1.0 / LOOKBACK=11 / THRESHOLD=3.0 regime degraded on the 20260423
+export: headline fell from 74.3 to 66.3 with the same constants. Count
+dropped from 95.9 to 89.0 (-6.9) and timing from 57.9 to 49.9 (-8.0). The
+most recent retrospective scored 73.5 (count 86.2, timing 62.6) with 7
+predicted / 9 actual / 7 matched. The model under-counted by two
+episodes.
+
+Diagnostic evidence of the regime transition: the directional later-shift
+trend flagged on the prior export has faded. Episode times over the
+last six days (Apr 17-22) show 7-9 episodes with no consistent day-over-
+day shift; the last three days (Apr 20-22) all hold 8 episodes with
+similar slot positions. The DRIFT=1.0 half-life (50% weight to
+yesterday, 25% to two days ago) was amplifying day-to-day jitter that no
+longer reflects a trend.
+
+### Research
+
+45+ candidate canonical sweeps via the replay CLI on
+`exports/export_narababy_silas_20260423.csv`, after the initial analysis
+sweep saturated on all three axis boundaries (LOOKBACK=21, DRIFT=14.0,
+THRESHOLD=1.25). Extended boundary checks cover LOOKBACK up to 28,
+DRIFT up to 500, and THRESHOLD down to 0.5.
+
+LOOKBACK gradient at DRIFT=50.0, THRESHOLD=1.0:
+
+| LOOKBACK | Headline |
+|----------|----------|
+| 14       | 67.79    |
+| 16       | 66.36    |
+| 18       | 65.61    |
+| 19       | 69.47    |
+| 20       | 70.84    |
+| 21       | 74.04    |
+| 22       | 68.13    |
+| 24       | 69.73    |
+| 28       | 69.27    |
+
+LOOKBACK=21 is a sharp interior peak (20→70.84, 21→74.04, 22→68.13).
+
+DRIFT gradient at LOOKBACK=21, THRESHOLD=1.0:
+
+| DRIFT | Headline |
+|-------|----------|
+| 14.0  | 73.01    |
+| 18.0  | 73.33    |
+| 21.0  | 73.50    |
+| 25.0  | 73.63    |
+| 30.0  | 73.77    |
+| 35.0  | 73.87    |
+| 40.0  | 73.94    |
+| 50.0  | 74.04    |
+| 100.0 | 74.16    |
+| 500.0 | 74.29    |
+
+A gentle monotonic rise toward an asymptote near 74.3; the elbow is
+around DRIFT=30 where per-step gains drop below 0.15. DRIFT=30 is
+selected as the smallest value on this elbow that preserves meaningful
+recency weighting (oldest day of a 21-day window carries exp(-ln2 *
+21/30) = 61% of yesterday's weight), matching the 20260416 precedent of
+choosing the smallest plateau value rather than going to the asymptote.
+Going to DRIFT=100 would gain +0.39 headline at the cost of reducing
+recency responsiveness (oldest day at 86%).
+
+THRESHOLD gradient at LOOKBACK=21, DRIFT=30.0:
+
+| THRESHOLD | Headline |
+|-----------|----------|
+| 0.5       | 71.02    |
+| 0.75      | 73.63    |
+| 0.9       | 72.79    |
+| 1.0       | 73.77    |
+| 1.1       | 73.67    |
+| 1.25      | 72.44    |
+| 1.5       | 67.35    |
+| 1.75      | 68.80    |
+| 2.0       | 68.23    |
+
+THRESHOLD=1.0 is a sharp interior peak with a 6.4-point cliff down to
+1.5. The tight threshold rejects matches that would admit outlier days
+(e.g., the 7-episode Apr 17) from distorting the template during
+refinement.
+
+| Constant | Before | After |
+|---|---|---|
+| `DRIFT_WEIGHT_HALF_LIFE_DAYS` | 1.0 | 30.0 |
+| `LOOKBACK_DAYS` | 11 | 21 |
+| `MATCH_COST_THRESHOLD_HOURS` | 3.0 | 1.0 |
+
+| Metric | Before | After | Delta |
+|---|---|---|---|
+| Headline | 66.3 | 73.8 | +7.5 |
+| Count | 89.0 | 89.4 | +0.4 |
+| Timing | 49.9 | 61.1 | +11.2 |
+| Availability | 26/26 | 26/26 | 0 |
+
+### Solution
+
+Wider lookback (21 days) stabilizes the slot_count median at 8 across a
+period of sustained episode-count variability (7-10 range over the
+21-day window; 8-9 over the last seven days). The longer window
+anchors the count decision against short-run fluctuation while the
+short DRIFT half-life mechanism used to handle drift has been replaced
+by near-uniform weighting.
+
+Near-uniform drift weighting (DRIFT=30 at LOOKBACK=21 gives the oldest
+day 61% of yesterday's weight) reflects that directional drift has
+faded. The last six days (Apr 17-22) show episode times oscillating
+around stable slot positions rather than systematically shifting
+later. DRIFT=30 is selected as the smallest value on the plateau that
+preserves moderate recency responsiveness, matching the 20260416
+precedent.
+
+Tight threshold (1.0h) rejects outlier matches that would otherwise
+pull the refined template toward atypical days (e.g., Apr 17 with only
+7 episodes). At DRIFT=30 the old days still influence template
+refinement, so a tight threshold is needed to keep that refinement
+clean. The steep cliff at THR=1.5 (-6.4 headline) confirms this is a
+first-order effect on current data.
+
+Timing improved +11.2 (the primary gain, consistent with the model
+settling on a stable template), count improved +0.4, headline improved
++7.5. This export marks the fading of the directional later-shift
+trend that drove the prior export's tuning toward DRIFT=1.0; the
+oscillation between short-recency and near-uniform drift regimes noted
+in the open questions continues.
+
 ## Shorter drift half-life as directional trend re-emerges | 2026-04-20
 
 ### Problem

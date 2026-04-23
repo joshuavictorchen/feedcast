@@ -1,8 +1,8 @@
-Export: exports/export_narababy_silas_20260420.csv
-Dataset: sha256:32f132d7269668c4a6a074d8defcd5f0be8f886f90be367325831c743867131a
-Cutoff: 2026-04-20 18:05:41
-Events (with BF merge): 330
-Events (bottle only):   330
+Export: exports/export_narababy_silas_20260423.csv
+Dataset: sha256:086c63c99ab5c4230dba94aa5ecf1d7b62d6d9f77d2a72d0e3920629def4096b
+Cutoff: 2026-04-23 07:11:41
+Events (with BF merge): 350
+Events (bottle only):   350
 
 === BREASTFEED MERGE IMPACT ===
 
@@ -10,177 +10,178 @@ Events (bottle only):   330
   03/22 11:54: 3.50 -> 3.83 oz (+0.33 oz BF)
   03/23 11:41: 2.00 -> 2.13 oz (+0.13 oz BF)
 
-Affected events: 3 / 330
+Affected events: 3 / 350
 
 === VOLUME-TO-GAP RELATIONSHIP ===
 
-Volume-to-next-gap correlation: 0.255
-Volume: mean=3.38 std=1.04 min=0.03 max=5.25
-Gaps:   mean=2.67 std=0.97 min=0.36 max=5.16
+Volume-to-next-gap correlation: 0.252
+Volume: mean=3.40 std=1.03 min=0.03 max=5.25
+Gaps:   mean=2.69 std=1.01 min=0.36 max=6.56
 
 Volume-binned mean gaps:
   [0.0, 1.5) oz: n= 27, mean_gap=2.11h, std=1.03h
-  [1.5, 2.5) oz: n= 28, mean_gap=2.19h, std=1.17h
-  [2.5, 3.5) oz: n= 44, mean_gap=2.60h, std=0.94h
-  [3.5, 5.0) oz: n=221, mean_gap=2.80h, std=0.88h
+  [1.5, 2.5) oz: n= 30, mean_gap=2.21h, std=1.17h
+  [2.5, 3.5) oz: n= 45, mean_gap=2.58h, std=0.93h
+  [3.5, 5.0) oz: n=238, mean_gap=2.83h, std=0.94h
 
 === CIRCADIAN STRUCTURE ===
 
 Time-of-day binned mean gaps (all history):
-  00-04: n= 46, mean_gap=3.38h, std=0.63h, mean_vol=3.77oz
-  04-08: n= 46, mean_gap=2.98h, std=0.55h, mean_vol=3.78oz
-  08-12: n= 56, mean_gap=2.62h, std=0.91h, mean_vol=3.37oz
-  12-16: n= 67, mean_gap=2.29h, std=0.85h, mean_vol=3.13oz
-  16-20: n= 68, mean_gap=2.29h, std=1.18h, mean_vol=3.24oz
-  20-24: n= 46, mean_gap=2.86h, std=0.96h, mean_vol=3.18oz
+  00-04: n= 49, mean_gap=3.45h, std=0.68h, mean_vol=3.78oz
+  04-08: n= 48, mean_gap=2.97h, std=0.54h, mean_vol=3.79oz
+  08-12: n= 59, mean_gap=2.63h, std=0.89h, mean_vol=3.40oz
+  12-16: n= 70, mean_gap=2.27h, std=0.84h, mean_vol=3.17oz
+  16-20: n= 76, mean_gap=2.36h, std=1.30h, mean_vol=3.26oz
+  20-24: n= 47, mean_gap=2.87h, std=0.95h, mean_vol=3.20oz
 
-Circadian spread: 1.09h (ratio: 1.48)
+Circadian spread: 1.18h (ratio: 1.52)
 
 Recent circadian (last 7 days, 2h bins):
-  00-02: n= 2, mean_gap=3.47h, mean_vol=4.38oz
-  02-04: n= 7, mean_gap=3.62h, mean_vol=3.74oz
-  06-08: n= 7, mean_gap=2.58h, mean_vol=4.00oz
-  08-10: n= 5, mean_gap=3.12h, mean_vol=3.80oz
-  10-12: n= 5, mean_gap=2.63h, mean_vol=3.75oz
-  12-14: n= 5, mean_gap=2.47h, mean_vol=4.15oz
+  00-02: n= 3, mean_gap=3.89h, mean_vol=4.25oz
+  02-04: n= 6, mean_gap=3.88h, mean_vol=3.80oz
+  04-06: n= 1, mean_gap=3.04h, mean_vol=4.00oz
+  06-08: n= 5, mean_gap=2.70h, mean_vol=4.00oz
+  08-10: n= 5, mean_gap=3.16h, mean_vol=4.00oz
+  10-12: n= 4, mean_gap=2.71h, mean_vol=4.00oz
+  12-14: n= 5, mean_gap=2.34h, mean_vol=4.25oz
   14-16: n= 6, mean_gap=2.43h, mean_vol=3.92oz
-  16-18: n= 7, mean_gap=1.50h, mean_vol=3.44oz
-  18-20: n=10, mean_gap=3.15h, mean_vol=2.82oz
+  16-18: n= 7, mean_gap=1.62h, mean_vol=3.44oz
+  18-20: n=11, mean_gap=3.42h, mean_vol=3.17oz
   20-22: n= 1, mean_gap=2.86h, mean_vol=4.00oz
-  22-24: n= 5, mean_gap=3.21h, mean_vol=3.80oz
+  22-24: n= 3, mean_gap=3.25h, mean_vol=3.83oz
 
 === ADDITIVE VS. MULTIPLICATIVE SATIETY ===
 
 Best ADDITIVE constant:  gr=0.341 sc=0.283
-  gap1_MAE=0.786h  pred_std=0.000h
+  gap1_MAE=0.866h  pred_std=0.000h
 
 Best MULTIPLICATIVE constant:  gr=0.341 sr=0.800
-  gap1_MAE=0.782h  gap3_MAE=0.780h  fcount_MAE=0.91  pred_std=0.414h
+  gap1_MAE=0.860h  gap3_MAE=0.837h  fcount_MAE=0.89  pred_std=0.405h
 
 Multiplicative prediction range (recent 15 events):
-  04/18 19:51 vol=4.0oz pred=2.81h actual=4.32h err=-1.51h
-  04/19 00:10 vol=4.0oz pred=2.81h actual=3.27h err=-0.46h
-  04/19 03:26 vol=2.5oz pred=2.53h actual=3.96h err=-1.43h
-  04/19 07:23 vol=4.5oz pred=2.85h actual=2.64h err=+0.21h
-  04/19 10:02 vol=4.0oz pred=2.81h actual=2.18h err=+0.63h
-  04/19 12:13 vol=3.5oz pred=2.75h actual=2.85h err=-0.10h
-  04/19 15:04 vol=4.0oz pred=2.81h actual=1.85h err=+0.96h
-  04/19 16:55 vol=3.0oz pred=2.66h actual=2.28h err=+0.38h
-  04/19 19:12 vol=4.0oz pred=2.81h actual=4.76h err=-1.95h
-  04/19 23:57 vol=4.0oz pred=2.81h actual=2.96h err=-0.15h
-  04/20 02:55 vol=4.0oz pred=2.81h actual=3.74h err=-0.93h
-  04/20 06:39 vol=4.0oz pred=2.81h actual=3.78h err=-0.97h
-  04/20 10:26 vol=4.0oz pred=2.81h actual=3.42h err=-0.61h
-  04/20 13:51 vol=4.0oz pred=2.81h actual=2.17h err=+0.64h
-  04/20 16:01 vol=4.0oz pred=2.81h actual=2.07h err=+0.74h
+  04/21 09:31 vol=4.0oz pred=2.81h actual=2.87h err=-0.06h
+  04/21 12:23 vol=4.0oz pred=2.81h actual=1.68h err=+1.13h
+  04/21 14:04 vol=4.0oz pred=2.81h actual=2.03h err=+0.78h
+  04/21 16:06 vol=4.0oz pred=2.81h actual=1.71h err=+1.10h
+  04/21 17:49 vol=2.0oz pred=2.34h actual=1.40h err=+0.94h
+  04/21 19:13 vol=4.3oz pred=2.84h actual=5.78h err=-2.94h
+  04/22 01:00 vol=4.0oz pred=2.81h actual=4.72h err=-1.91h
+  04/22 05:43 vol=4.0oz pred=2.81h actual=3.04h err=-0.23h
+  04/22 08:45 vol=4.0oz pred=2.81h actual=2.96h err=-0.15h
+  04/22 11:43 vol=4.0oz pred=2.81h actual=2.61h err=+0.20h
+  04/22 14:19 vol=4.0oz pred=2.81h actual=1.85h err=+0.96h
+  04/22 16:10 vol=3.2oz pred=2.71h actual=1.87h err=+0.84h
+  04/22 18:02 vol=4.0oz pred=2.81h actual=1.56h err=+1.25h
+  04/22 19:36 vol=4.0oz pred=2.81h actual=6.56h err=-3.75h
+  04/23 02:09 vol=4.0oz pred=2.81h actual=5.03h err=-2.22h
 
 Top 10 multiplicative parameter sets:
-  gr=0.341 sr=0.800: gap1=0.782h  gap3=0.780h  fcount=0.91  pstd=0.414h
-  gr=0.341 sr=0.774: gap1=0.783h  gap3=0.780h  fcount=0.91  pstd=0.419h
-  gr=0.341 sr=0.748: gap1=0.785h  gap3=0.781h  fcount=0.91  pstd=0.424h
-  gr=0.341 sr=0.722: gap1=0.787h  gap3=0.782h  fcount=0.91  pstd=0.429h
-  gr=0.341 sr=0.697: gap1=0.789h  gap3=0.784h  fcount=0.95  pstd=0.433h
-  gr=0.293 sr=0.516: gap1=0.791h  gap3=0.788h  fcount=0.91  pstd=0.531h
-  gr=0.293 sr=0.490: gap1=0.791h  gap3=0.785h  fcount=0.91  pstd=0.532h
-  gr=0.341 sr=0.671: gap1=0.791h  gap3=0.785h  fcount=0.96  pstd=0.437h
-  gr=0.293 sr=0.464: gap1=0.794h  gap3=0.784h  fcount=0.91  pstd=0.532h
-  gr=0.293 sr=0.541: gap1=0.795h  gap3=0.792h  fcount=0.93  pstd=0.529h
+  gr=0.341 sr=0.800: gap1=0.860h  gap3=0.837h  fcount=0.89  pstd=0.405h
+  gr=0.341 sr=0.774: gap1=0.860h  gap3=0.837h  fcount=0.90  pstd=0.410h
+  gr=0.341 sr=0.748: gap1=0.862h  gap3=0.837h  fcount=0.90  pstd=0.415h
+  gr=0.341 sr=0.722: gap1=0.863h  gap3=0.837h  fcount=0.89  pstd=0.419h
+  gr=0.341 sr=0.697: gap1=0.865h  gap3=0.838h  fcount=0.90  pstd=0.424h
+  gr=0.341 sr=0.671: gap1=0.867h  gap3=0.838h  fcount=0.93  pstd=0.428h
+  gr=0.293 sr=0.490: gap1=0.867h  gap3=0.847h  fcount=0.89  pstd=0.522h
+  gr=0.293 sr=0.464: gap1=0.868h  gap3=0.843h  fcount=0.89  pstd=0.522h
+  gr=0.293 sr=0.516: gap1=0.868h  gap3=0.852h  fcount=0.89  pstd=0.521h
+  gr=0.341 sr=0.645: gap1=0.869h  gap3=0.839h  fcount=0.93  pstd=0.432h
 
 === MULTIPLICATIVE + CIRCADIAN ===
 
 Best circadian (base gr/sr from constant):
-  gr=0.341 sr=0.800 amp=0.200 phase=14.0h
-  gap1_MAE=0.686h  gap3_MAE=0.697h  fcount_MAE=0.91  pred_std=0.575h
+  gr=0.341 sr=0.800 amp=0.250 phase=16.0h
+  gap1_MAE=0.731h  gap3_MAE=0.722h  fcount_MAE=0.90  pred_std=0.657h
 
 Joint-refined:
-  gr=0.3414 sr=0.7200 amp=0.200 phase=14.0h
-  gap1_MAE=0.676h  gap3_MAE=0.692h  fcount_MAE=0.91  pred_std=0.583h
+  gr=0.3814 sr=0.9600 amp=0.250 phase=16.0h
+  gap1_MAE=0.719h  gap3_MAE=0.713h  fcount_MAE=0.90  pred_std=0.584h
 
 === LOOKBACK WINDOW SENSITIVITY ===
 
 How does fitting on only the last N days compare to full history?
 (Using best joint-refined params, varying evaluation window.)
 
-  last  3d: gap1_MAE=0.662h  gap3_MAE=0.688h  fcount_MAE=1.59  (n=24)
-  last  5d: gap1_MAE=0.691h  gap3_MAE=0.687h  fcount_MAE=1.21  (n=42)
-  last  7d: gap1_MAE=0.686h  gap3_MAE=0.702h  fcount_MAE=1.11  (n=60)
-  last 14d: gap1_MAE=0.654h  gap3_MAE=0.678h  fcount_MAE=0.98  (n=120)
-  all data: gap1_MAE=0.676h  gap3_MAE=0.692h  fcount_MAE=0.91  (n=323)
+  last  3d: gap1_MAE=0.834h  gap3_MAE=0.794h  fcount_MAE=1.69  (n=23)
+  last  5d: gap1_MAE=0.761h  gap3_MAE=0.740h  fcount_MAE=1.29  (n=40)
+  last  7d: gap1_MAE=0.767h  gap3_MAE=0.751h  fcount_MAE=1.11  (n=57)
+  last 14d: gap1_MAE=0.727h  gap3_MAE=0.725h  fcount_MAE=0.96  (n=120)
+  all data: gap1_MAE=0.719h  gap3_MAE=0.713h  fcount_MAE=0.90  (n=343)
 
 Re-fitting on last 5 days only:
-  Best 5d params: gr=0.3707 sr=0.8700 (vs full: gr=0.3414 sr=0.7200)
-  5d gap1_MAE=0.694h  (full params on 5d: see above)
-  5d params on full history: gap1_MAE=0.681h
-  Full params on full history: gap1_MAE=0.676h
+  Best 5d params: gr=0.3422 sr=0.7100 (vs full: gr=0.3814 sr=0.9600)
+  5d gap1_MAE=0.737h  (full params on 5d: see above)
+  5d params on full history: gap1_MAE=0.724h
+  Full params on full history: gap1_MAE=0.719h
 
 === MOST RECENT 24H PREDICTION QUALITY (holdout) ===
 
 Simulating a 24h forecast from 24h before cutoff.
 Parameters are re-fit using ONLY events before the anchor (true holdout).
 
-Anchor event: 04/19 16:55 vol=3.0oz
+Anchor event: 04/22 05:43 vol=4.0oz
 Holdout-fit params: gr=0.3256 sr=0.7500
   (vs full-data params: gr=0.3414 sr=0.8000)
 
 Predicted 8 feeds, actual 7 feeds
 
-  pred=19:40  actual=19:12  err=0.47h
-  pred=22:33  actual=23:57  err=1.40h
-  pred=01:26  actual=02:55  err=1.47h
-  pred=04:19  actual=06:39  err=2.32h
-  pred=07:13  actual=10:26  err=3.22h
-  pred=10:06  actual=13:51  err=3.75h
-  pred=12:59  actual=16:01  err=3.03h
+  pred=08:38  actual=08:45  err=0.12h
+  pred=11:32  actual=11:43  err=0.18h
+  pred=14:26  actual=14:19  err=0.12h
+  pred=17:20  actual=18:02  err=0.70h
+  pred=20:14  actual=19:36  err=0.65h
+  pred=23:09  actual=02:09  err=3.01h
+  pred=02:03  actual=16:10  err=9.88h
 
-Paired 7, mean timing error: 2.24h
+Paired 7, mean timing error: 2.09h
 Feed count error: 1
 
 === NAIVE BASELINE COMPARISON ===
 
 Model                                 gap1_MAE
 ------------------------------------------------
-Naive last-gap                           0.978
-Naive mean-3-gaps                        0.909
-Additive constant                        0.786
-Multiplicative constant                  0.782
-Multiplicative + circadian               0.686
-Mult + circadian (joint-refined)         0.676
+Naive last-gap                           0.998
+Naive mean-3-gaps                        1.000
+Additive constant                        0.866
+Multiplicative constant                  0.860
+Multiplicative + circadian               0.731
+Mult + circadian (joint-refined)         0.719
 
 === VOLUME PREDICTION STRATEGY ===
 
-Global median volume: 3.80 oz
+Global median volume: 4.00 oz
 Recency-weighted volume:
-  Last  5: median=4.00 mean=4.10
-  Last 10: median=4.00 mean=3.95
-  Last 15: median=4.00 mean=3.87
+  Last  5: median=4.00 mean=3.85
+  Last 10: median=4.00 mean=3.92
+  Last 15: median=4.00 mean=3.84
 
 === EPISODE-LEVEL COMPARISON ===
 
-Raw events: 330, Episodes: 294 (36 feeds collapsed)
+Raw events: 350, Episodes: 314 (36 feeds collapsed)
 
-Volume-gap correlation: 0.250 (raw: 0.255)
-Episode volume: mean=3.79 std=0.77 min=1.00 max=7.25
-Episode gaps:   mean=3.00 std=0.80 min=1.22 max=6.28
+Volume-gap correlation: 0.238 (raw: 0.252)
+Episode volume: mean=3.80 std=0.76 min=1.00 max=7.25
+Episode gaps:   mean=3.00 std=0.86 min=1.22 max=6.56
 
 Episode-level multiplicative grid search:
-  Best: gr=0.293 sr=0.516
-  gap1_MAE=0.688h  gap3_MAE=0.681h  fcount_MAE=0.87  pred_std=0.251h
+  Best: gr=0.293 sr=0.490
+  gap1_MAE=0.793h  gap3_MAE=0.768h  fcount_MAE=0.87  pred_std=0.256h
 
 Top 5 episode-level parameter sets:
-  gr=0.293 sr=0.516: gap1=0.688h  gap3=0.681h  fcount=0.87  pstd=0.251h
-  gr=0.293 sr=0.490: gap1=0.689h  gap3=0.682h  fcount=0.88  pstd=0.257h
-  gr=0.293 sr=0.541: gap1=0.690h  gap3=0.684h  fcount=0.84  pstd=0.245h
-  gr=0.245 sr=0.334: gap1=0.692h  gap3=0.685h  fcount=0.87  pstd=0.336h
-  gr=0.293 sr=0.567: gap1=0.692h  gap3=0.688h  fcount=0.84  pstd=0.238h
+  gr=0.293 sr=0.490: gap1=0.793h  gap3=0.768h  fcount=0.87  pstd=0.256h
+  gr=0.293 sr=0.516: gap1=0.793h  gap3=0.770h  fcount=0.86  pstd=0.250h
+  gr=0.293 sr=0.464: gap1=0.795h  gap3=0.767h  fcount=0.87  pstd=0.262h
+  gr=0.341 sr=0.800: gap1=0.795h  gap3=0.768h  fcount=0.87  pstd=0.155h
+  gr=0.293 sr=0.541: gap1=0.796h  gap3=0.775h  fcount=0.85  pstd=0.244h
 
 Comparison (raw vs episode-level):
-  gap1_MAE:     0.782h vs 0.688h
-  gap3_MAE:     0.780h vs 0.681h
-  fcount_MAE:   0.91 vs 0.87
-  pred_std:     0.414h vs 0.251h
-  Best sr:      0.800 vs 0.516
+  gap1_MAE:     0.860h vs 0.793h
+  gap3_MAE:     0.837h vs 0.768h
+  fcount_MAE:   0.89 vs 0.87
+  pred_std:     0.405h vs 0.256h
+  Best sr:      0.800 vs 0.490
 
-Episode median volume: 4.00 oz (raw: 3.80 oz)
+Episode median volume: 4.00 oz (raw: 4.00 oz)
 
 
 ============================================================
@@ -190,37 +191,38 @@ CANONICAL MULTI-WINDOW EVALUATION
 Production-constant evaluation via score_model (same
 infrastructure as the replay CLI).
 
-Aggregate:  headline=63.5  count=89.8  timing=45.5
-Windows:    25 scored / 25 total (100.0% availability)
+Aggregate:  headline=65.0  count=87.1  timing=49.5
+Windows:    26 scored / 26 total (100.0% availability)
 Half-life:  36.0h  Lookback: 96.0h
 
 Per-window breakdown:
   Cutoff                  Weight    Head   Count    Time  Status
-  2026-04-16T20:57:11     0.2641    60.8    89.1    41.5  scored
-  2026-04-16T23:48:44     0.2791    50.6    91.9    27.9  scored
-  2026-04-17T02:57:56     0.2966    64.0    94.7    43.3  scored
-  2026-04-17T06:35:33     0.3180    65.5    94.2    45.5  scored
-  2026-04-17T08:50:18     0.3321    63.0    93.7    42.4  scored
-  2026-04-17T12:24:06     0.3556    58.9    95.1    36.5  scored
-  2026-04-17T15:09:49     0.3751    63.4    89.0    45.1  scored
-  2026-04-17T17:53:15     0.3953    52.1    88.4    30.6  scored
-  2026-04-17T19:13:52     0.4056    65.3    84.1    50.8  scored
-  2026-04-18T00:04:34     0.4453    55.8    95.1    32.7  scored
-  2026-04-18T03:45:12     0.4780    68.7    90.4    52.1  scored
-  2026-04-18T06:51:08     0.5073    72.0    94.7    54.8  scored
-  2026-04-18T08:59:23     0.5287    63.4    93.7    43.0  scored
-  2026-04-18T12:48:12     0.5689    56.5    90.0    35.4  scored
-  2026-04-18T15:03:26     0.5942    71.3    93.2    54.5  scored
-  2026-04-18T17:35:46     0.6239    69.2    92.6    51.7  scored
-  2026-04-18T19:51:12     0.6517    64.3    92.0    44.9  scored
-  2026-04-19T00:10:08     0.7081    58.0    82.6    40.7  scored
-  2026-04-19T03:26:18     0.7541    62.5    81.4    47.9  scored
-  2026-04-19T07:23:47     0.8138    66.1    87.5    49.9  scored
-  2026-04-19T10:02:23     0.8563    59.6    94.7    37.5  scored
-  2026-04-19T12:13:15     0.8931    62.2    89.6    43.1  scored
-  2026-04-19T15:04:03     0.9434    53.5    93.7    30.5  scored
-  2026-04-19T16:55:20     0.9777    72.9    86.5    61.5  scored
-  2026-04-19T18:05:41     1.0000    71.4    82.9    61.5  scored
+  2026-04-19T07:23:47     0.2510    66.1    87.5    49.9  scored
+  2026-04-19T10:02:23     0.2641    59.6    94.7    37.5  scored
+  2026-04-19T12:13:15     0.2754    62.2    89.6    43.1  scored
+  2026-04-19T15:04:03     0.2909    53.5    93.7    30.5  scored
+  2026-04-19T16:55:20     0.3015    72.9    86.5    61.5  scored
+  2026-04-19T19:12:09     0.3150    58.7    79.6    43.3  scored
+  2026-04-19T23:57:31     0.3452    65.1    87.6    48.3  scored
+  2026-04-20T02:55:03     0.3655    60.0    91.9    39.2  scored
+  2026-04-20T06:39:18     0.3927    55.7    95.1    32.7  scored
+  2026-04-20T10:26:10     0.4224    68.0   100.0    46.2  scored
+  2026-04-20T13:51:25     0.4512    65.3    86.0    49.6  scored
+  2026-04-20T16:01:26     0.4704    63.3   100.0    40.1  scored
+  2026-04-20T18:05:41     0.4895    57.9    95.7    35.0  scored
+  2026-04-20T19:50:12     0.5062    60.2    88.0    41.2  scored
+  2026-04-20T23:22:47     0.5420    55.7    86.6    35.8  scored
+  2026-04-21T03:01:28     0.5814    65.0    89.2    47.3  scored
+  2026-04-21T06:50:16     0.6256    70.8    87.6    57.2  scored
+  2026-04-21T09:31:46     0.6589    62.4    87.0    44.7  scored
+  2026-04-21T12:23:56     0.6964    53.9    85.5    34.0  scored
+  2026-04-21T14:04:30     0.7192    68.7    78.3    60.3  scored
+  2026-04-21T16:06:31     0.7479    67.5    93.2    48.9  scored
+  2026-04-21T17:49:16     0.7730    78.6    85.4    72.4  scored
+  2026-04-21T19:13:12     0.7941    74.0    78.2    70.0  scored
+  2026-04-22T01:00:06     0.8876    68.8    80.2    59.0  scored
+  2026-04-22T05:43:18     0.9720    65.8    82.6    52.5  scored
+  2026-04-22T07:11:41     1.0000    65.6    84.4    50.9  scored
 
 === CANONICAL PARAMETER TUNING ===
 
@@ -230,37 +232,37 @@ scoring). Growth rate is runtime-estimated, not overridable.
 Candidates evaluated: 18
 
                      Headline   Count  Timing  Windows
-Baseline                 63.5    89.8    45.5   25/25
-Best                     64.3    84.8    49.4   25/25
+Baseline                 65.0    87.1    49.5   26/26
+Best                     65.0    87.1    49.5   26/26
 
 Baseline params: {'SATIETY_RATE': 0.08}
-Best params:     {'SATIETY_RATE': 0.03}
-Headline delta:  +0.879
+Best params:     {'SATIETY_RATE': 0.1}
+Headline delta:  +0.007
 Availability delta: +0
 
 Top 5 candidates:
-  1. {'SATIETY_RATE': 0.03}  headline=64.3  count=84.8  timing=49.4
-  2. {'SATIETY_RATE': 0.05}  headline=63.6  count=89.8  timing=45.6
-  3. {'SATIETY_RATE': 0.1}  headline=63.4  count=89.8  timing=45.4
-  4. {'SATIETY_RATE': 0.02}  headline=63.1  count=65.5  timing=61.0
-  5. {'SATIETY_RATE': 0.2}  headline=62.8  count=90.1  timing=44.4
+  1. {'SATIETY_RATE': 0.1}  headline=65.0  count=87.1  timing=49.5
+  2. {'SATIETY_RATE': 0.05}  headline=65.0  count=86.7  timing=49.7
+  3. {'SATIETY_RATE': 0.02}  headline=65.0  count=66.3  timing=64.0
+  4. {'SATIETY_RATE': 0.2}  headline=65.0  count=87.9  timing=48.9
+  5. {'SATIETY_RATE': 0.3}  headline=65.0  count=88.4  timing=48.6
 
 === FINAL SUMMARY ===
 
 --- Raw-data exploratory grid search ---
-  growth_rate = 0.3414
-  satiety_rate = 0.7200
-  circadian_amp = 0.200
-  circadian_phase = 14.0h
-  gap1_MAE = 0.676h
+  growth_rate = 0.3814
+  satiety_rate = 0.9600
+  circadian_amp = 0.250
+  circadian_phase = 16.0h
+  gap1_MAE = 0.719h
 
 --- Episode-level diagnostic optimum ---
   growth_rate = 0.2931
-  satiety_rate = 0.5155
-  gap1_MAE = 0.688h
-  gap3_MAE = 0.681h
+  satiety_rate = 0.4897
+  gap1_MAE = 0.793h
+  gap3_MAE = 0.768h
   fcount_MAE = 0.87
-  pred_std = 0.251h
+  pred_std = 0.256h
 
 --- Model implementation (current) ---
   history = episode-level via episodes_as_events()

@@ -2,6 +2,105 @@
 
 Tracks behavior-level changes to the Analog Trajectory model. Add newest entries first.
 
+## Retune on new export: raw history, recent-only weighting, broader recency | 2026-04-23
+
+### Problem
+
+The model's production constants (tuned on
+`exports/export_narababy_silas_20260420.csv`, headline 73.2) degraded to
+headline 64.5 on the new export
+(`exports/export_narababy_silas_20260423.csv`). Count dropped from 94.8
+to 92.9 and timing fell from 57.2 to 45.9 on the 26-window canonical
+replay. The live forecast retrospective on the previous config (score
+60.4, count 84.1, timing 43.3, 8 predicted vs 9 actual with 7 matched)
+confirmed the replay-level degradation in the same direction.
+
+Two trend shifts are visible in the newest four days:
+
+- Cluster feeding has returned. Apr 21 evening shows three bottles
+  within 3.1h (17:49, 19:13 cluster with a 2.0oz top-up), followed by a
+  5.8h overnight gap. This reverses the prior export's "cluster feeding
+  rare" observation, where only one cluster event appeared in four
+  days.
+- Cadence volatility is back. After the stable 2-3h daytime band on
+  `20260420`, the newest windows show alternating short-gap cluster
+  sequences and long recovery gaps. The 18h rolling mean sees a wider
+  gap distribution than the 12h mean did on the prior export.
+
+### Research
+
+The full 4704-candidate canonical sweep found a joint combination that
+recovers +6.4 headline points:
+
+| Metric | Old production | New production |
+|--------|----------------|----------------|
+| Headline | 64.5 | 70.9 |
+| Count | 92.9 | 92.8 |
+| Timing | 45.9 | 54.8 |
+
+Four constants changed:
+
+- `HISTORY_MODE`: `episode` -> `raw`
+- `LOOKBACK_HOURS`: `12` -> `18`
+- `FEATURE_WEIGHTS`: `means_only [0.5,2,0.5,2,1,1]` -> `recent_only [2,0.5,2,0.5,1,1]`
+- `RECENCY_HALF_LIFE_HOURS`: `120` -> `240`
+
+K (5), trajectory length (median), and alignment (time_offset) held.
+
+The top of the canonical surface is tight: the top 4 candidates all
+use raw + lb=18h + recent_only + k=5 + hl=240h, and split only on
+trajectory length method and alignment. 8 of the top 10 use raw
+history, 7 of 10 use k=5, and 6 of 10 use hl=240h. The best
+episode-history candidate trails by +3.3 headline points (`67.6` vs
+`70.9`), reversing the prior export's +3.1 episode lead.
+
+`RECENCY_HALF_LIFE_HOURS=240` is the high boundary of the production
+grid. A targeted same-axis probe at `[240, 360, 480, 720]` confirms
+240h is interior with a monotonic decline above it:
+
+| hl | Headline |
+|----|----------|
+| 120 | 70.3 (from full sweep top-10 rank 6) |
+| 240 | 70.9 |
+| 360 | 69.4 |
+| 480 | 68.4 |
+| 720 | 67.1 |
+
+The recency axis has now covered the full grid across four consecutive
+exports (240 -> 36 -> 120 -> 240). The oscillation strongly suggests
+the signal is driven by export-to-export data composition rather than
+by a slow regime drift.
+
+Episode history still wins every local diagnostic
+(`full_traj_MAE=1.070h` vs raw `1.414h`; `gap1_MAE=0.655h` vs raw
+`0.738h`; `traj3_MAE=0.665h` vs raw `0.756h`). The internal/canonical
+divergence on history mode reopens after a single-export alignment.
+
+Alignment remains effectively tied: time_offset leads gap by 0.3
+headline points at the top candidate (70.9 vs 70.6 at rank 3). The
+top 10 split 6/4 between alignments.
+
+### Solution
+
+Ship the full canonical sweep winner:
+
+- `HISTORY_MODE`: episode -> raw
+- `LOOKBACK_HOURS`: 12 -> 18
+- `FEATURE_WEIGHTS`: means_only -> recent_only
+- `RECENCY_HALF_LIFE_HOURS`: 120 -> 240
+- `K_NEIGHBORS`: 5 (unchanged)
+- `TRAJECTORY_LENGTH_METHOD`: median (unchanged)
+- `ALIGNMENT`: time_offset (unchanged)
+
+The direction of the changes is internally coherent and tracks the
+observed trend. Raw history preserves the cluster-internal feeds that
+returned on Apr 21 evening, which the bottle-only scorer rewards. The
+18h lookback widens the rolling-mean base to span cluster/recovery
+transitions without diluting the instantaneous signal that recent_only
+weighting already emphasizes. Broader recency (240h) reaches back into
+the baby's older cluster-feed history from Apr 10-14 so the neighbor
+pool contains close analogs for the renewed cluster patterns.
+
 ## Retune on new export: episode history, means-only weighting, broader recency | 2026-04-20
 
 ### Problem

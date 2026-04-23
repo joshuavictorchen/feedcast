@@ -2,6 +2,99 @@
 
 Tracks behavior-level changes to the Survival Hazard model. Add newest entries first.
 
+## Soften overnight shape as bedtime gap variability widens | 2026-04-23
+
+### Problem
+
+The 20260423 export (20 new rows vs the 20260420 export) regressed the
+current constants (ON=5.5, DT=1.375): canonical headline dropped from
+69.47 to 65.87 (-3.60). Count held (90.75 -> 91.09, +0.34) but timing
+slipped sharply (53.72 -> 48.05, -5.67). The agent insights point to a
+real pattern shift rather than noise: the bedtime-to-first-night gap
+stretched from 4.3-4.8h across Apr 17-19 to 5.8h on Apr 21 and 6.6h on
+Apr 22, and Apr 22-23 was a single-wake overnight covering 11.5h
+(19:36 -> 02:09 -> 07:11). Two consecutive nights with a much longer
+first stretch, plus one single-wake night, broadens the overnight gap
+distribution's right tail.
+
+### Research
+
+Ran four sweep rounds on `exports/export_narababy_silas_20260423.csv`:
+
+1. Broad 42-candidate grid (OVERNIGHT 3.0-8.0, DAYTIME 1.0-3.0):
+   best at (4.0, 1.375) headline 66.80 (+0.93). Top 15 all sit at
+   OS=3.0-8.0 with DT=1.0-1.5, spread 0.91 headline; the surface is
+   markedly flat across OS.
+2. Fine 45-candidate grid (OVERNIGHT 3.0-5.0 x 0.25, DAYTIME 1.0-1.5):
+   best at (3.5, 1.25) headline 66.91 (+1.04). OS=4.0 interior at
+   DT=1.375 (OS=3.5=65.99 dip, OS=4.25=66.74).
+3. Quarter-step probe (OVERNIGHT 3.25-4.25, DAYTIME 1.25-1.5):
+   confirms tight plateau from (3.5, 1.25) to (4.0, 1.375), spread
+   0.29 headline across the top 5.
+4. Sub-grid boundary probe (OVERNIGHT 1.25-2.0, DAYTIME 0.75-1.125):
+   identifies corner winner (2.0, 1.0) at headline 68.12 (+2.25). This
+   is the 216-candidate analysis sweep's overall top as well. DT=1.0
+   is the exponential/memoryless boundary; DT<1 inverts the
+   hazard-increasing assumption and is not biologically plausible.
+   OS=2.0 is interior on the extended probe (OS=1.75 scores 67.20,
+   OS=2.25 scores 67.35 per the broader grid).
+
+Episode-level MLE: overnight 5.08, daytime 2.56. The overnight MLE
+dropped -1.16 units from the prior export (6.24 -> 5.08), the first
+substantive MLE shift in the tracked history (prior exports: 5.96 ->
+6.02 -> 6.24). The raw/episode overnight delta also narrowed (+0.58
+prior -> +0.33 here), consistent with cluster feeds becoming rare.
+Both canonical and MLE moved softer in the same direction, so the
+canonical-preferred softening is not divergence from the underlying
+distribution; it is tracking it.
+
+| Metric | Current (5.5, 1.375) | Interior (4.0, 1.375) | Canonical top (2.0, 1.0) |
+|---|---|---|---|
+| Headline | 65.87 | 66.80 | 68.12 |
+| Count | 91.09 | 90.49 | 85.63 |
+| Timing | 48.05 | 49.73 | 54.56 |
+| Mean predicted episodes/24h | 9.0 | 9.0 | 10.0 |
+| Mean actual episodes/24h | 7.6 | 7.6 | 7.6 |
+
+Availability unchanged at 26/26.
+
+Rejected (2.0, 1.0) despite +1.32 headline advantage over (4.0, 1.375):
+the canonical top over-predicts 10 feeds consistently vs the recent
+7-8/day actual. Dropping DT to 1.0 also abandons the day-part
+hazard-increasing structure that this model is designed around.
+Chose (4.0, 1.375) as the interior plateau pick with DT unchanged and
+count precision preserved. This keeps the model responsive to the
+softening overnight signal (OS moves 1.08 units above the new MLE,
+vs 1.5 units below prior MLE) without chasing the DT=1.0 boundary.
+
+Holdout (04/22 07:11 cutoff) predicted 10 vs actual 8 feeds with 2.01h
+mean timing error. First-gap prediction was excellent (0.19h), but the
+last two predicted feeds (pred=21:16 vs actual=02:09 and pred=00:27 vs
+actual=07:11) err by 4.89h and 6.73h because the model expects two
+overnight feeds but Apr 22-23 had a single-wake-up pattern. The
+chained-median forecaster cannot represent "one wake-up or two"
+probabilistically; that is a structural open question.
+
+Secondary finding: the episode-level volume LR held at 2.484 (not
+significant), continuing the weakening trend tracked by the
+cross-cutting volume-gap article.
+
+### Solution
+
+Updated production shapes:
+
+- `OVERNIGHT_SHAPE`: 5.5 to 4.0
+- `DAYTIME_SHAPE`: unchanged at 1.375
+
+Overnight softens toward but stays above the new MLE (5.08). The
+-1.5-unit overnight swing continues the tracked oscillation but
+aligns with a real MLE drop this export (-1.16 units), not only a
+production-forecaster artifact. The oscillation sequence (4.75 -> 7.5
+-> 4.5 -> 6.0 -> 2.75 -> 5.5 -> 4.0) now spans 4.75 shape units; the
+fixed-shape architecture's stability remains an open question. If the
+next export requires another >=1.5-unit swing, the fixed-shape
+architecture is the live candidate for replacement.
+
 ## Sharpen overnight shape as feeding consolidates | 2026-04-20
 
 ### Problem

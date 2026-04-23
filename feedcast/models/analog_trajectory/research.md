@@ -23,12 +23,12 @@ questions are:
 
 | Field | Value |
 |---|---|
-| Run date | 2026-04-20 |
-| Export | `exports/export_narababy_silas_20260420.csv` |
-| Dataset | `sha256:32f132d7269668c4a6a074d8defcd5f0be8f886f90be367325831c743867131a` |
+| Run date | 2026-04-23 |
+| Export | `exports/export_narababy_silas_20260423.csv` |
+| Dataset | `sha256:086c63c99ab5c4230dba94aa5ecf1d7b62d6d9f77d2a72d0e3920629def4096b` |
 | Command | `.venv/bin/python -m feedcast.models.analog_trajectory.analysis` |
-| Canonical headline | 73.2 |
-| Availability | 25/25 windows (100%) |
+| Canonical headline | 70.9 |
+| Availability | 26/26 windows (100%) |
 | Full output | [`artifacts/research_results.txt`](artifacts/research_results.txt) |
 
 > **Staleness check:** if the current export differs from the one listed
@@ -85,9 +85,9 @@ they do not choose shipped constants.
 ### Raw vs. episode comparison
 
 The research script also compares feature distributions across raw and
-episode history at the canonical-best lookback (`9h`). This is the
-simplest way to see how episode collapse changes the state space before
-any tuning metric is applied.
+episode history at the canonical-best lookback (`18h` on this export).
+This is the simplest way to see how episode collapse changes the state
+space before any tuning metric is applied.
 
 ## Results
 
@@ -97,11 +97,11 @@ The full canonical sweep selects:
 
 | Parameter | Value |
 |---|---|
-| `HISTORY_MODE` | `episode` |
-| `LOOKBACK_HOURS` | `12` |
-| `FEATURE_WEIGHTS` | `means_only [0.5, 2, 0.5, 2, 1, 1]` |
+| `HISTORY_MODE` | `raw` |
+| `LOOKBACK_HOURS` | `18` |
+| `FEATURE_WEIGHTS` | `recent_only [2, 0.5, 2, 0.5, 1, 1]` |
 | `K_NEIGHBORS` | `5` |
-| `RECENCY_HALF_LIFE_HOURS` | `120` |
+| `RECENCY_HALF_LIFE_HOURS` | `240` |
 | `TRAJECTORY_LENGTH_METHOD` | `median` |
 | `ALIGNMENT` | `time_offset` |
 
@@ -109,103 +109,113 @@ The current production configuration scores:
 
 | Metric | Score |
 |---|---|
-| Headline | 73.2 |
-| Count | 94.8 |
-| Timing | 57.2 |
+| Headline | 70.9 |
+| Count | 92.8 |
+| Timing | 54.8 |
 
-All 25 windows scored (100% availability).
+All 26 windows scored (100% availability).
 
-This retune on the new export (`20260420`) recovers +8.4 headline
-points over the prior constants (tuned on `20260416`), which had
-degraded from `70.5` to `64.7` on the new data. Count dropped from
-`92.9` to `90.7` and timing fell from `54.1` to `46.8` on the same
-25-window canonical replay. Six constants changed: history mode (`raw`
-to `episode`), lookback (`9h` to `12h`), weights (`gap_emphasis` to
-`means_only`), K (`7` to `5`), recency (`36h` to `120h`), and alignment
-(`gap` to `time_offset`). Trajectory length stays at `median`.
+This retune on the new export (`20260423`) recovers +6.4 headline
+points over the prior constants (tuned on `20260420`), which had
+degraded from `73.2` to `64.5` on the new data. Count dropped from
+`94.8` to `92.9` and timing fell from `57.2` to `45.9` on the 26-window
+canonical replay. Four constants changed: history mode (`episode` to
+`raw`), lookback (`12h` to `18h`), weights (`means_only` to
+`recent_only`), and recency (`120h` to `240h`). K, trajectory length,
+and alignment all held.
 
-The raw-vs-episode canonical margin reversed to episode by +3.1 headline
-points (`73.2` vs `70.1`) — the largest episode-favoring margin since
-the 2026-04-01 retune. The two best candidates disagree on lookback
-(12h vs 48h), weights (means_only vs recent_only), K (5 vs 3), recency
-(120h vs 36h), and alignment (time_offset vs gap). They agree only on
-trajectory length.
+The raw-vs-episode canonical margin reversed to raw by +3.3 headline
+points (`70.9` vs `67.6`). The two best candidates disagree on lookback
+(18h vs 72h), weights (recent_only vs means_only), K (5 vs 7), recency
+(240h vs 120h), trajectory length (median vs mean), and alignment
+(time_offset vs gap). They share no axis agreement this export.
 
-time_offset alignment leads gap by 0.6 headline points on the top
-candidate (73.2 vs 72.6 at rank 4). The axis remains effectively tied:
+time_offset alignment leads gap by 0.3 headline points on the top
+candidate (70.9 vs 70.6 at rank 3). The axis remains effectively tied:
 6 of the top 10 use time_offset and 4 use gap.
 
-The top of the canonical surface is tight: all top 10 candidates use
-episode history, `lb=12h`, `k=5`, and median trajectory length. 7 of 10
-use means_only weighting, with the rest using hour_emphasis. Recency
-clusters at 120h (5 of 10), 240h (3 of 10), and 72h (2 of 10). The
-regime-level signal is a shift back toward broader retrieval on a
-cleaner, means-driven state representation.
+The top of the canonical surface is tight at the top: all top 4
+candidates use raw history, `lb=18h`, `recent_only` weighting, `k=5`,
+`hl=240h`, and split only on trajectory length method and alignment.
+Ranks 5-8 use lb=48h-72h with vol_deemphasis or means_only weighting.
+8 of the top 10 use raw history; 7 of 10 use k=5; 6 of 10 use hl=240h.
+The regime-level signal is a shift back toward raw history, broader
+recency, and instantaneous-value weighting.
 
-`RECENCY_HALF_LIFE_HOURS=120` is interior on the production grid
-`[36, 72, 120, 240]`: rank 6 uses hl=72 (72.4) and ranks 2-3 use
-hl=240 (72.7 / 72.6), with hl=120 leading at 73.2. No same-axis
-probe was needed because the grid brackets the winner on both sides.
+`RECENCY_HALF_LIFE_HOURS=240` is the high boundary of the production
+grid `[36, 72, 120, 240]`. A targeted same-axis check at `[240, 360,
+480, 720]` confirms 240h is interior with a monotonic decline above it:
 
-This reverses the open question from the prior export's 36h interior
-winner. The recency axis has now swung from 240h (three consecutive
-exports) to 36h (one export) to 120h (this export). Tight recency was
-a response to fast regime change between exports; broader recency fits
-the current, more stable cadence.
+| hl | Headline |
+|----|----------|
+| 240 | 70.9 |
+| 360 | 69.4 |
+| 480 | 68.4 |
+| 720 | 67.1 |
 
-Timing recovered substantially (`46.8` to `57.2`, +10.4 points),
-matching the driver of the degradation on the prior config. Count also
-improved (`90.7` to `94.8`, +4.1 points).
+hl=120 from the full sweep scored 70.3 at top-10 rank 6, so 240h is
+bracketed on both sides. The recency axis has now swung from 240h
+(three consecutive exports) to 36h to 120h to 240h across four
+exports, covering the full production grid. Broader recency fits the
+current data regime because cluster feeding has returned on Apr 21
+evening and older cluster-feed history is needed in the neighbor pool.
+
+Timing recovered substantially (`45.9` to `54.8`, +8.9 points),
+matching the driver of the degradation on the prior config. Count
+stayed essentially flat (`92.9` to `92.8`, -0.1 points).
 
 ### Diagnostic findings
 
-**Episode history is locally cleaner and now also canonically preferred:**
-The best diagnostic episode configuration beats the best diagnostic raw
-configuration on every local metric:
+**Episode history is locally cleaner but canonically dispreferred
+again:** The best diagnostic episode configuration beats the best
+diagnostic raw configuration on every local metric:
 
 | Metric | Raw best | Episode best |
 |---|---|---|
-| `full_traj_MAE` | 1.417h | 1.064h |
-| `gap1_MAE` | 0.738h | 0.656h |
-| `traj3_MAE` | 0.759h | 0.660h |
+| `full_traj_MAE` | 1.414h | 1.070h |
+| `gap1_MAE` | 0.738h | 0.655h |
+| `traj3_MAE` | 0.756h | 0.665h |
 
-The diagnostic/canonical disagreement on history mode is resolved on
-this export: both surfaces prefer episode history. This is the first
-time since 2026-04-01 that the two layers agree on history mode.
+The internal/canonical divergence on history mode reopens this export:
+episode wins the local diagnostic but raw wins canonical replay by
++3.3 headline points (`70.9` vs `67.6`). This reverses the single-export
+agreement seen on `20260420`.
 
-**Internal and canonical metrics still diverge on most other axes:** The
-best episode diagnostic configuration is (`episode`, `48h`, `means_only`,
-`k=7`, `36h`, `mean`, `gap`), while the shipped canonical configuration
-is (`episode`, `12h`, `means_only`, `k=5`, `120h`, `median`,
-`time_offset`). They agree on history mode (episode) and weighting
-(means_only), but disagree on lookback, K, recency, trajectory length
-method, and alignment. Weighting is a new point of agreement this
-export as both surfaces moved to means_only.
+**Internal and canonical metrics diverge on every axis:** The best raw
+diagnostic configuration is (`raw`, `18h`, `means_only`, `k=7`, `36h`,
+`median`, `time_offset`), while the shipped canonical configuration is
+(`raw`, `18h`, `recent_only`, `k=5`, `240h`, `median`, `time_offset`).
+They agree on history mode (raw), lookback (18h), trajectory length
+(median), and alignment (time_offset). They disagree on weights, K,
+and recency. This is the most agreement the two surfaces have shown
+in several exports.
 
 **Feature distributions still show the episode advantage for retrieval:**
-At the canonical-best 12-hour lookback, episode history produces larger
+At the canonical-best 18-hour lookback, episode history produces larger
 and tighter gap/volume signals than raw history:
 
-- `last_gap`: `2.653 -> 2.990`
-- `mean_gap`: `2.744 -> 3.052`
-- `last_volume`: `3.368 -> 3.795`
-- `mean_volume`: `3.417 -> 3.791`
+- `last_gap`: `2.678 -> 2.995`
+- `mean_gap`: `2.735 -> 3.034`
+- `last_volume`: `3.396 -> 3.798`
+- `mean_volume`: `3.420 -> 3.792`
 
 Standard deviations also tighten under episode collapse (e.g. `last_gap`
-std `0.973 -> 0.801`, `last_volume` std `1.053 -> 0.779`). These shifts
+std `0.989 -> 0.829`, `last_volume` std `1.039 -> 0.770`). These shifts
 are consistent with cluster-internal top-ups being removed from the
-state library, and the canonical advantage of raw (prior exports) has
-faded because multi-feed clusters have become rare in the newest four
-days (one cluster over Apr 17-20, vs roughly one per day earlier).
+state library. Raw history has regained the canonical advantage because
+cluster feeding has returned on Apr 21 evening (three bottles in 3.1h),
+and the scoring events (bottle-only) reward models that predict those
+cluster-internal events.
 
-**Means-only weighting replaces gap_emphasis at the top:** The prior
-export's top cluster used gap_emphasis `[2, 2, 1, 1, 1, 1]`, which
-emphasized the most recent gap. The current top 10 instead clusters on
-means_only `[0.5, 2, 0.5, 2, 1, 1]`, which emphasizes rolling mean_gap
-and mean_volume over their instantaneous counterparts. This is a
-regime-level shift: when the cadence is volatile, the latest gap is the
-most informative signal; when the cadence is stable, averaged values
-separate analogs more reliably.
+**Recent_only weighting replaces means_only at the top:** The prior
+export's top cluster used means_only `[0.5, 2, 0.5, 2, 1, 1]`, which
+emphasized rolling mean_gap and mean_volume. The current top 4 instead
+cluster on recent_only `[2, 0.5, 2, 0.5, 1, 1]`, which emphasizes the
+instantaneous last_gap and last_volume over their means. This is a
+regime-level shift back toward the volatility-friendly weighting: when
+the cadence becomes volatile again (cluster feeding, rapid gap
+alternation), the latest event is the most informative signal; when
+the cadence is stable, averaged values separate analogs more reliably.
 
 ### Simulation-study findings
 
@@ -251,87 +261,95 @@ assertions.
 
 **Disposition: Change.** Analog Trajectory ships updated constants:
 
-- `HISTORY_MODE = "episode"`
-- `LOOKBACK_HOURS = 12`
-- `FEATURE_WEIGHTS = means_only [0.5, 2, 0.5, 2, 1, 1]`
+- `HISTORY_MODE = "raw"`
+- `LOOKBACK_HOURS = 18`
+- `FEATURE_WEIGHTS = recent_only [2, 0.5, 2, 0.5, 1, 1]`
 - `K_NEIGHBORS = 5`
-- `RECENCY_HALF_LIFE_HOURS = 120`
+- `RECENCY_HALF_LIFE_HOURS = 240`
 - `TRAJECTORY_LENGTH_METHOD = "median"`
 - `ALIGNMENT = "time_offset"`
 
-The retune on the new export moved six constants: history mode (`raw`
-to `episode`), lookback (`9h` to `12h`), weights (`gap_emphasis` to
-`means_only`), K (`7` to `5`), recency (`36h` to `120h`), and alignment
-(`gap` to `time_offset`). Only trajectory length (median) held.
-Headline recovered from `64.7` to `73.2` (+8.4), with count improving
-from `90.7` to `94.8` and timing improving from `46.8` to `57.2`. The
-improvement is strong on both axes, with timing contributing the
-majority of the headline lift (+10.4 points).
+The retune on the new export moved four constants: history mode
+(`episode` to `raw`), lookback (`12h` to `18h`), weights (`means_only`
+to `recent_only`), and recency (`120h` to `240h`). K, trajectory
+length, and alignment all held. Headline recovered from `64.5` to
+`70.9` (+6.4), with count essentially flat (`92.9` to `92.8`) and
+timing improving from `45.9` to `54.8` (+8.9). The improvement is
+entirely from timing, matching the driver of the degradation.
 
-The history-mode flip is the most consequential change. Multi-feed
-cluster events have become rare in the newest four days (one cluster
-over Apr 17-20, down from roughly daily), so raw history no longer has
-the cluster-preservation advantage that justified it on prior exports.
-Episode collapse now wins both the diagnostic and canonical surfaces,
-the first joint agreement on history mode since 2026-04-01.
+The history-mode flip is the most consequential change. Cluster feeding
+has returned in the newest four days — three bottles within 3.1h on
+Apr 21 evening (17:49, 19:13 cluster, followed by a 5.8h overnight
+gap). Raw history regains the cluster-preservation advantage because
+the canonical scorer evaluates against bottle-only events, including
+cluster-internal ones. Episode collapse still wins every local
+diagnostic, reopening the internal/canonical divergence on this axis.
 
 The recency half-life has moved again: 240h (three exports) to 36h
-(one export) to 120h (this export). Tight recency was a response to
-fast regime change; broader recency fits the current, more stable
-cadence. 120h is interior on the production grid (72h scores 72.4 and
-240h scores 72.7). The swing across three exports is large but not
-unexpected given how much the underlying pattern has shifted over the
-same period.
+(one export) to 120h (one export) to 240h (this export). The axis has
+now covered the full production grid across four consecutive exports.
+240h is interior with a monotonic decline above it (hl=360 scores
+69.4, hl=480 scores 68.4, hl=720 scores 67.1). Broader recency fits
+the current data regime because the baby's older cluster-feed history
+from Apr 10-14 is informative again now that cluster patterns have
+returned.
 
-Means-only weighting replaces gap_emphasis at the top. The shift away
-from instantaneous-gap emphasis toward rolling means tracks the
-transition from volatile short-gap patterns to a stable 2-3h daytime
-cadence with a consolidating 4-5h bedtime gap.
+Recent_only weighting replaces means_only at the top. The shift away
+from rolling-mean emphasis back toward instantaneous values tracks
+the transition from the stable 2-3h cadence on `20260420` to the
+current cluster/recovery alternation. When the cadence becomes
+volatile again, the latest event carries more signal than any rolling
+mean.
 
-time_offset alignment leads gap by 0.6 headline points, continuing the
-long-standing pattern of alignment oscillating between exports. The
-axis is effectively tied.
+time_offset alignment leads gap by 0.3 headline points, continuing
+the long-standing pattern of alignment oscillating between exports.
+The axis is effectively tied.
 
-The internal/canonical divergence narrowed on history mode and weights
-(both now agree) but remains on lookback, K, recency, trajectory
-length, and alignment. Canonical replay continues to be the shipping
-gate.
+The internal/canonical divergence narrowed on lookback (both 18h),
+trajectory length (both median), and alignment (both time_offset)
+but reopens on history mode, weights, K, and recency. Canonical
+replay continues to be the shipping gate.
 
 ## Open questions
 
 ### Model-local
 
-- **Recency half-life swung wildly again.** The optimum has now moved
-  240h -> 36h -> 120h across the last three exports, covering most of
-  the production grid. 120h is interior this export, so the grid is
-  locally adequate. The larger question is whether the recency axis is
-  driven by real regime shifts (cluster feeding density, bedtime gap
-  consolidation) or by noise on a shallow canonical surface. Tracking
-  the recency winner across the next several exports should clarify
-  whether a smoother adaptation strategy is warranted in place of
-  export-by-export retuning.
+- **Recency half-life covers the full production grid across four
+  exports.** The optimum has now moved 240h -> 36h -> 120h -> 240h
+  across four consecutive exports. The same-axis probe at
+  `[240, 360, 480, 720]` confirms 240h is interior on this export. The
+  axis has visited every grid value in the last four exports, which
+  strongly suggests the signal is not driven by a slow drift in an
+  underlying regime but by export-to-export data composition. A smoother
+  adaptation strategy (e.g., a median over the last N export winners,
+  or a hand-set value with an acceptability band) may outperform
+  export-by-export retuning if the oscillation continues.
 - **Constant churn between exports continues.** The optimal constant
-  combination has now shifted on every one of the last seven exports.
-  Six constants changed this export (history, lookback, weights, K,
-  recency, alignment). Only trajectory length (median) has held for
-  multiple consecutive exports. The shallow canonical surface means
-  small data changes can move the exact winner, and no individual
-  constant is stable enough to call a long-term choice.
+  combination has now shifted on every one of the last eight exports.
+  Four constants changed this export (history, lookback, weights,
+  recency). K, trajectory length, and alignment held. Only trajectory
+  length (median) has held for more than two consecutive exports. The
+  shallow canonical surface means small data changes can move the exact
+  winner, and no individual constant is stable enough to call a
+  long-term choice.
 - **Gap/time_offset alignment remains effectively tied.** The top 10
-  split 6/4 between alignments, and the headline margin is 0.6 points
+  split 6/4 between alignments, and the headline margin is 0.3 points
   at the best config. This axis has oscillated across every recent
   export and is expected to continue doing so.
-- **Raw-vs-episode margin is now large enough to matter.** Episode leads
-  by +3.1 headline points on this export, the largest margin since
-  2026-04-01. Prior exports saw narrow raw leads while cluster feeding
-  was more common. If cluster feeding remains rare in the next export,
-  episode history may stabilize as the long-term choice; if clusters
-  return, history mode may flip again.
+- **Raw-vs-episode margin flipped again.** Raw leads by +3.3 headline
+  points on this export (70.9 vs 67.6), reversing the prior export's
+  +3.1 episode lead. The flip tracks the return of cluster feeding on
+  Apr 21 evening. This axis has flipped on five of the last seven
+  exports and is driven almost entirely by cluster-feeding frequency
+  in the scoring window.
 - **Top-up/cluster windows still the hardest cases.** The last-10-state
-  neighbor-quality table shows the Apr 18 19:51 state (gap=2.3h, near a
-  cluster) produces the largest step-1 error in the recent set (1.26h).
-  Cluster-adjacent states remain harder to retrieve than steady-state
-  ones even with cluster-reduced data.
+  neighbor-quality table shows the Apr 21 17:49 state (gap=1.7h,
+  vol=2.0oz, cluster-internal top-up) produces the largest step-2
+  error (2.75h) in the recent set, and the Apr 21 19:13 state
+  (gap=1.4h, end of cluster) produces the next largest (2.11h at step
+  1). Cluster-adjacent states remain the hardest cases, and the recent
+  neighbor distances (d=1.57-2.16 on the Apr 22 01:00 state) indicate
+  the state library has no close analogs for these transitions.
 - **How robust is the model once archetypes overlap or drift?** The
   simulation suite validates clean recurrence, not ambiguous or
   contaminated states. The next synthetic extensions should test
@@ -340,25 +358,28 @@ gate.
 
 ### Cross-cutting
 
-- **Timing as shared bottleneck:** Count is `94.8`; timing is `57.2`.
-  Timing remains the binding constraint but the gap narrowed further
-  this export (timing +3.1 vs the prior shipped export, count +1.9).
-  The count-vs-timing asymmetry still dominates the headline across all
-  five models (see `feedcast/research/README.md`).
+- **Timing as shared bottleneck:** Count is `92.8`; timing is `54.8`.
+  Timing remains the binding constraint. Both numbers regressed vs the
+  prior shipped export (count -2.0, timing -2.4), partly reflecting
+  that the new canonical replay windows include the hard Apr 21 evening
+  cluster. The count-vs-timing asymmetry still dominates the headline
+  across all five models (see `feedcast/research/README.md`).
 - **Cluster-feeding frequency drives history-mode choice.** The analog
-  model's history-mode flip back to episode coincides with cluster
-  feeding becoming rare in the newest four days. If other models that
-  choose between raw and episode history encode this tradeoff, they
-  likely face the same decision on the current export.
-- **Broader recency may be returning across models.** The analog model's
-  retune moved recency from 36h back up to 120h. If other base models
-  (slot_drift, latent_hunger, survival_hazard) also have parameters
-  controlling historical weight decay, they may benefit from a similar
-  widening now that the baby's cadence has stabilized. This is the
-  opposite signal from the prior export's "tighten recency everywhere"
-  note.
-- **Means-only weighting replaces gap_emphasis at the top.** The shift
-  from emphasizing the most recent gap to emphasizing rolling-mean
-  features tracks the transition from volatile to stable cadence.
-  Other models may encode an analogous "latest vs averaged" tradeoff
-  and could benefit from rechecking that choice.
+  model's history-mode flip back to raw coincides with cluster feeding
+  returning on Apr 21 evening. This is the second flip in three exports
+  and is the strongest single predictor of history-mode choice. Other
+  models that choose between raw and episode history likely face the
+  same decision on the current export.
+- **Broader recency remains the signal.** The analog model's retune
+  moved recency from 120h up to 240h, crossing the high boundary of
+  the prior production grid. If other base models (slot_drift,
+  latent_hunger, survival_hazard) have parameters controlling
+  historical weight decay, they may benefit from similar widening now
+  that the neighbor pool needs to reach back into older cluster-feed
+  history from Apr 10-14.
+- **Recent_only weighting replaces means_only at the top.** The shift
+  from rolling-mean emphasis back to instantaneous last_gap and
+  last_volume tracks the transition from stable to volatile cadence
+  on this export. Other models may encode an analogous "latest vs
+  averaged" tradeoff and could benefit from rechecking that choice
+  whenever cluster feeding returns.
