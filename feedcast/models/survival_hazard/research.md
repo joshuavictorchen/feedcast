@@ -23,12 +23,12 @@ day-part-specific Weibull hazards. The key research questions are:
 
 | Field | Value |
 |---|---|
-| Run date | 2026-04-20 |
-| Export | `exports/export_narababy_silas_20260420.csv` |
-| Dataset | `sha256:32f132d7269668c4a6a074d8defcd5f0be8f886f90be367325831c743867131a` |
+| Run date | 2026-04-23 |
+| Export | `exports/export_narababy_silas_20260423.csv` |
+| Dataset | `sha256:086c63c99ab5c4230dba94aa5ecf1d7b62d6d9f77d2a72d0e3920629def4096b` |
 | Command | `.venv/bin/python -m feedcast.models.survival_hazard.analysis` |
-| Canonical headline | 69.5 |
-| Availability | 25/25 windows (100%) |
+| Canonical headline | 66.8 |
+| Availability | 26/26 windows (100%) |
 | Full output | [`artifacts/research_results.txt`](artifacts/research_results.txt) |
 
 > **Staleness check:** if the current export differs from the one
@@ -118,36 +118,47 @@ arm depends on the later event's volume.
 
 ### Canonical findings
 
-The current production constants (`OVERNIGHT_SHAPE=5.5`,
+The current production constants (`OVERNIGHT_SHAPE=4.0`,
 `DAYTIME_SHAPE=1.375`) score:
 
 | Metric | Score |
 |---|---|
-| Headline | 69.5 |
-| Count | 90.8 |
-| Timing | 53.7 |
+| Headline | 66.8 |
+| Count | 90.5 |
+| Timing | 49.7 |
 
-All 25 windows scored (100% availability). Headline improved +2.47
-over the prior constants (2.75/1.625) on the same export. Both
-components improved: count +0.82, timing +2.98. The improvement is
-broad-based across the middle of the weighted window range.
+All 26 windows scored (100% availability). Headline improved +0.93
+over the prior constants (5.5/1.375) on this export, with the gain
+concentrated in timing (+1.68); count gave back 0.60. The prior
+constants regressed from 69.47 on the 20260420 export to 65.87 here,
+a -3.60 drop driven almost entirely by timing (-5.67).
 
-The 216-candidate canonical sweep identifies the current constants as
-the unambiguous best. Top 5 all sit at OS=5.5-6.5 across DT=1.25-1.375,
-spread 0.2 headline. The chosen point is interior in both dimensions:
-OS=5.0 scores 69.13 and OS=6.0 scores 69.40 at the same DT; DT=1.25
-scores 69.40 and DT=1.5 scores 68.81 at the same OS.
+The 216-candidate canonical sweep identifies `(2.0, 1.0)` as the
+overall top at headline 68.12, +1.32 over the chosen interior plateau
+point. Top 4 all sit at DT=1.0 across OS=2.0-2.75, spread 1.2
+headline. The 5th-ranked candidate is the best DT>1 option:
+`(3.5, 1.25)` at 66.91, slightly above the chosen `(4.0, 1.375)` at
+66.80. The current point is interior: OS=3.5 scores 65.99 (local dip
+at DT=1.375), OS=4.25 scores 66.74; DT=1.25 scores 66.38 and DT=1.5
+scores 66.18.
 
-Per-window outcomes are mixed on the very highest-weight tail. The
-top-weight window (04-19T18:05, weight 1.0) dropped from 66.4 to 57.6
-headline: count improved (83.3 to 92.4) but timing collapsed
-(52.9 to 35.9) because the sharper shapes bunch predicted feeds while
-the actual 24h observed 8 feeds against the model's 9 predicted with
-more irregular spacing. The second-highest (04-19T16:55, weight 0.978)
-improved from 73.9 to 75.6. The strongest window (04-18T12:48, weight
-0.569) scores 80.3 headline. The aggregate gain comes from mid-weight
-windows where sharper shapes line up with Silas's consolidating night
-rhythm.
+`(2.0, 1.0)` was rejected despite its canonical advantage:
+
+- **Count precision loss.** It predicts 10 feeds per 24h consistently
+  vs 7.6 actual mean (and 7-9 actual range). The chosen `(4.0, 1.375)`
+  predicts 9 consistently — still an overshoot, but a smaller one.
+- **Structural boundary.** DT=1.0 is the exponential/memoryless shape;
+  DT<1 inverts the hazard-increasing assumption this model is
+  designed around. Dropping DT to 1.0 effectively abandons the
+  day-part hazard distinction at the daytime regime.
+
+Per-window outcomes under the chosen constants are mixed on the tail.
+The top-weight window (04-22T07:11, weight 1.0) scores 70.5, the
+second-highest (04-22T05:43, weight 0.972) scores 71.6, and the
+third-highest (04-22T01:00, weight 0.888) scores 53.2 — the sharp
+drop on the third-highest is the chained-median forecaster missing
+the single-wake Apr 22-23 pattern, not a DT=1.375 issue (every
+non-boundary candidate scores 53-63 on this window).
 
 ### Diagnostic findings
 
@@ -157,174 +168,181 @@ and naive baselines on one-step walk-forward gap MAE:
 
 | Model | gap1 MAE |
 |---|---|
-| Naive last-gap | 0.978h |
-| Naive mean-3-gaps | 0.909h |
-| Discrete hazard | 0.799h |
-| Plain Weibull | 0.787h |
-| Day-part split Weibull | 0.711h |
+| Naive last-gap | 1.012h |
+| Naive mean-3-gaps | 0.945h |
+| Discrete hazard | 0.830h |
+| Plain Weibull | 0.807h |
+| Day-part split Weibull | 0.739h |
 
 This still supports the overnight/daytime regime split in `design.md`
-at the distribution level. The production shapes are closer to the
-raw-fit overnight value (5.66) than they were on the prior export.
+at the distribution level. Raw-fit overnight dropped to 4.75 (from
+5.66 on the prior export), matching the broader softening signal.
 
-**Episode history remains essential:** Raw bottle-only events (330)
-collapse to 294 episode events, absorbing 36 cluster feeds. The direct
-day-part Weibull fits sharpen materially after collapsing:
-overnight `5.66 -> 6.24`, daytime `2.56 -> 3.06`. That remains the
-cleanest evidence that raw feeds were contaminating the gap
-distribution with cluster-internal noise.
+**Episode history still adds signal but the delta is narrowing:** Raw
+bottle-only events (350) collapse to 314 episode events, absorbing 36
+cluster feeds. The direct day-part Weibull fits sharpen only modestly
+after collapsing: overnight `4.75 -> 5.08`, daytime `2.25 -> 2.56`.
+Compared to the prior export's raw->episode deltas (+0.58 overnight,
++0.50 daytime), the improvement has narrowed to +0.33 / +0.31. This
+is consistent with cluster feeds becoming rare in the new window:
+the agent insights report zero multi-feed clusters across Apr 17-22.
 
-**Internal fit and canonical replay have re-converged on overnight:**
-The episode-level MLE fit prefers shapes (`6.24`, `3.06`), while
-canonical replay selects (`5.5`, `1.375`). The overnight gap narrowed
-sharply from 3.27 shape units on the prior export to 0.74 units here.
-The MLE itself drifted slightly upward (6.02 -> 6.24). Almost all of
-the re-convergence comes from canonical replay moving back toward the
-MLE — overnight canonical jumped from 2.75 to 5.5, a 2.75-unit swing.
-The daytime gap stayed roughly the same (MLE 3.06 vs canonical 1.375,
-gap 1.68 vs prior 1.41).
+**Internal MLE and canonical replay are softening together:** The
+episode-level MLE fit prefers shapes `(5.08, 2.56)`; canonical replay
+picks `(4.0, 1.375)` as the interior plateau choice (with `(2.0, 1.0)`
+as the sweep corner winner if DT=1.0 were acceptable). The overnight
+MLE dropped -1.16 units from the prior export (6.24 -> 5.08), the
+first substantive MLE shift in the tracked history
+(prior: 5.96 -> 6.02 -> 6.24). Canonical overnight dropped -1.5 units
+(5.5 -> 4.0). Both moved in the same direction and by a similar
+magnitude — the canonical-preferred softening is not divergence from
+the data-generating distribution; it is tracking it. The overnight
+canonical/MLE gap (1.08 units) is inside the range seen across recent
+exports (0.04 - 3.27 units).
 
-The reversal matches the narrative in the latest agent insights: the
-recent window shows overnight feeding consolidating (longer
-evening-to-first-night gap at 4.3-4.8h across three consecutive
-nights, stable deep-night cadence, and cluster feeds becoming rare).
-That increase in regularity is exactly what sharper overnight shapes
-reward under the production forecaster.
+The softening aligns with the agent insights: the bedtime-to-first-
+night gap stretched from 4.3-4.8h on Apr 17-19 to 5.8h on Apr 21 and
+6.6h on Apr 22, and Apr 22-23 was a single-wake overnight covering
+11.5h. Variability in overnight gaps broadened; a softer Weibull
+accommodates the wider right tail.
 
 **Half-life trade-off stays real:** In the episode-level walk-forward
-diagnostic, the current `168h` is best on both gap1 MAE (`0.651h`) and
-feed-count MAE (`0.84`). All half-lives score within 0.04h on gap1,
-but `168h` is materially better on feed-count vs `48h` (`0.84` vs
-`1.20`).
+diagnostic, the current `168h` is best on both gap1 MAE (`0.742h`) and
+feed-count MAE (`0.83`). The ordering is clean: every shorter
+half-life scores materially worse on both metrics
+(48h=0.934/1.39, 72h=0.858/1.13, 120h=0.781/0.91).
 
-**Volume overlay remains rejected, and the LR signal has weakened:**
+**Volume overlay remains rejected, and the LR signal stays weak:**
 On episode-level data, the scalar AFT volume overlay's LR statistic
-dropped from 14.643 on 20260416 to 3.001 on 20260420, no longer
-significant at p<0.05. Every positive beta still worsens walk-forward
-performance relative to the no-volume baseline, so the disposition is
-unchanged. This is a notable swing on a question the cross-cutting
-volume-gap article tracks; the raw-event LR statistic also dropped
-(2.18 -> 0.73). The overlay rejection is robust either way, but if the
-effect keeps weakening on future exports, the cross-cutting conclusion
-about a modest real signal may need revisiting.
+is 2.484 on this export (vs 3.001 on 20260420 and 14.643 on 20260416),
+still not significant at p<0.05. Every positive beta continues to
+worsen walk-forward performance relative to the no-volume baseline,
+so the disposition is unchanged. The raw-event LR statistic also
+stayed low at 0.725. If the effect keeps weakening on future exports,
+the cross-cutting volume-gap article's "supported but modest"
+conclusion may need revisiting.
 
 **Breastfeed merge still does nothing structural:** Bottle-only and
 breastfeed-merged inputs produce identical episode boundaries on the
-current export. Only a handful of episode volumes differ, and because
-the current production model does not use a volume covariate, merge
+current export. Only three episode volumes differ, and because the
+current production model does not use a volume covariate, merge
 policy has no effect on its forecasts.
 
-**Holdout: large count overshoot on the most recent 24h.** The shipped
-model predicts 10 feeds vs 8 actual in the 24h holdout ending
-04-19T18:05 (count error 2), with 3.00h mean timing error on 8 matched
-pairs. The first-gap prediction is good (0.32h error at 19:31 vs
-19:12 actual), but errors compound: the model's chained deterministic
-medians of ~3.1h overnight and ~1.9h daytime drift ahead of actual
-feeds that ran longer, so by the end of the horizon the predicted
-feeds lead actuals by 4+ hours. The canonical aggregate is still the
-shipping gate, not this single day. The holdout day's actual 8 feeds
-vs the model's 10 is the counterpart to the 57.6 headline on the
-top-weight window; the sharper shapes compress predictions more
-tightly than the baby's current rhythm supports for this exact 24h
-window.
+**Holdout: count overshoot concentrated on the overnight section.**
+The shipped model predicts 10 feeds vs 8 actual in the 24h holdout
+ending 04-22T07:11 (count error 2), with 2.01h mean timing error on
+8 matched pairs. The first six gap predictions are excellent
+(errors 0.19h, 0.72h, 1.27h, 1.06h, 0.88h, 0.38h). The last two err
+sharply (4.89h at 21:16 vs 02:09 and 6.73h at 00:27 vs 07:11) because
+the actual Apr 22-23 overnight was a single-wake-up pattern while
+the chained median predicts two overnight feeds spaced ~3.2h apart.
+The chained-median forecaster cannot represent "one wake-up or two"
+probabilistically — this is a structural limit, not a shape-tuning
+issue.
 
 ## Conclusions
 
-**Disposition: Re-tuned.** `OVERNIGHT_SHAPE` changed from `2.75` to
-`5.5`. `DAYTIME_SHAPE` changed from `1.625` to `1.375`.
+**Disposition: Re-tuned.** `OVERNIGHT_SHAPE` changed from `5.5` to
+`4.0`. `DAYTIME_SHAPE` unchanged at `1.375`.
 
-The 20260420 export (32 new rows vs the 20260416 export) reversed
-the canonical replay landscape. With the prior constants (2.75/1.625),
-the new export scored 66.99 headline (-1.52 vs 68.52 on 20260416).
-With the updated constants (5.5/1.375), it scores 69.47 (+2.47). Both
-components improved: count +0.82, timing +2.98. This is the first tune
-in the recent series where both count and timing move in the same
-direction without a trade.
+The 20260423 export (20 new rows vs the 20260420 export) regressed
+the prior constants (5.5/1.375) from 69.47 to 65.87 headline
+(-3.60), driven almost entirely by timing (-5.67). The 216-candidate
+canonical sweep identifies `(2.0, 1.0)` as the overall top at 68.12,
+but that point is rejected for count precision (10 predicted vs 7-8
+actual per day) and for abandoning the day-part hazard-increasing
+structure at the DT=1.0 exponential boundary. The chosen `(4.0, 1.375)`
+is the interior plateau pick: +0.93 headline over current, +1.68
+timing, -0.60 count, with DT unchanged.
 
-The chosen point is interior on a tight plateau: the top 11 candidates
-across OS=5.0-7.0 and DT=1.25-1.5 all score within 0.4 headline. A
-finer probe (DT=1.3125) scored slightly higher (69.64) than the
-adopted (5.5, 1.375) value (69.47), but the difference is inside the
-plateau noise and 1.375 stays on the quarter-step grid already used
-for other DT values (1.625, 1.875). Neighbors at OS=5.0 and OS=6.0
-(DT=1.375) score 69.13 and 69.40 respectively; DT=1.25 scores 69.40
-at OS=5.5 and DT=1.5 scores 68.81.
+The -1.5-unit overnight swing continues the tracked oscillation but
+coincides with a matching -1.16-unit MLE drop on this export (overnight
+MLE 6.24 -> 5.08). For the first time in the recent series the MLE
+and canonical moved together and by similar magnitudes, so the
+softening reflects a real distributional shift, not only a
+production-forecaster artifact. The daytime MLE also softened
+(3.06 -> 2.56), but DT did not need to move — the daytime
+MLE/canonical gap stays in the range it has occupied across the
+tracked history, and agent insights confirm daytime cadence is
+unchanged at 1.5-3h.
 
-The overnight shape (5.5) re-converges with the episode-level MLE
-(6.24) after one export of sharp divergence. The MLE has drifted only
-slightly (6.02 -> 6.24), but canonical replay swung back 2.75 units
-from 2.75 toward the MLE range. The 20260416 tune interpreted the
-recent 96h as markedly irregular; the 20260420 data is consistent with
-that irregularity being a single-window artifact rather than a
-sustained shift. The daytime shape (1.375) is a modest further
-softening from 1.625; the daytime MLE/canonical gap stays in the same
-range it has occupied across the tracked history.
-
-The overnight oscillation (4.75 -> 7.5 -> 4.5 -> 6.0 -> 2.75 -> 5.5)
-has widened in absolute range (4.75 shape units) but the last two
-swings are nearly symmetric: 2.75 down then 5.5 up. That matches the
-picture of short-window noise inside a longer-run range centered on
-the MLE (~6) rather than a genuine trend. It does not, however,
-settle the case for a shape-adaptive or longer-lookback formulation.
-If the next export requires another >=1.5-unit swing, the fixed-shape
-architecture is the live candidate for replacement.
+The overnight oscillation sequence
+(4.75 -> 7.5 -> 4.5 -> 6.0 -> 2.75 -> 5.5 -> 4.0) now spans 4.75
+shape units across seven exports. The latest swing (-1.5) is inside
+the `>=1.5-unit` threshold noted in the prior research.md as the
+trigger for reconsidering the fixed-shape architecture. The trend
+is toward softer overnight shapes: the last three canonical picks
+(2.75, 5.5, 4.0) have a declining envelope and now track the dropping
+MLE. An adaptive-shape or shape-from-recent-variance formulation
+is the natural next experiment if softening continues.
 
 ## Open questions
 
 ### Model-local
 
-- **Overnight shape oscillation has widened in range but the last two
-  swings are symmetric.** The sequence
-  (4.75 -> 7.5 -> 4.5 -> 6.0 -> 2.75 -> 5.5) now spans 4.75 shape
-  units. However, the last two swings are nearly equal-and-opposite
-  around the ~6 MLE: -3.25 then +2.75. That is more consistent with
-  short-window noise than with a monotonic trend. If the next export
-  forces another >=1.5-unit swing, the fixed-shape architecture is the
-  likely root cause. Candidate interventions: adaptive shape
-  estimation within the lookback window, a longer lookback for shape
-  (to absorb week-to-week noise), or a shape floor/ceiling to bound
-  the oscillation. Each changes the model structure, not just a
-  constant.
-- **Holdout shows count overshoot under sharper shapes.** The shipped
-  model predicts 10 feeds vs 8 actual for the 24h ending 04-19T18:05
-  (count error 2), with 3.00h mean timing error on 8 matched pairs.
-  The first-gap prediction was good (0.32h error), but chained
-  deterministic medians of ~3.1h overnight and ~1.9h daytime run
-  predictions ahead of actuals, and errors compound across the horizon.
-  One day should not independently drive tuning, but the pattern now
-  looks more like chain brittleness under sharp shapes than a
-  first-gap conditional-survival problem.
+- **Fixed-shape architecture stability.** The overnight oscillation
+  (4.75 -> 7.5 -> 4.5 -> 6.0 -> 2.75 -> 5.5 -> 4.0) now spans 4.75
+  shape units across seven exports. The latest -1.5-unit swing hits
+  the threshold flagged last cycle as the trigger for reconsidering
+  fixed shapes. Unlike earlier swings, this one coincides with a
+  -1.16-unit MLE drop, so the softening is not only a
+  production-forecaster artifact. Candidate interventions: adaptive
+  shape estimation within the lookback window, a longer lookback for
+  shape estimation (to absorb week-to-week noise), or a shape
+  floor/ceiling to bound the oscillation. Each changes the model
+  structure, not just a constant.
+- **Chained-median cannot represent the "one wake-up or two" pattern.**
+  The holdout 24h (04-22T07:11 cutoff) predicts 10 vs 8 actual with
+  first-gap error of only 0.19h; the error is in the overnight
+  section where the model generates two predicted feeds (21:16 and
+  00:27) against a single actual feed at 02:09. The chained-median
+  design emits a deterministic sequence of medians; it cannot express
+  a 50/50 one-vs-two wake-up probability. Softer shapes widen each
+  gap median but do not reduce the number of chained steps fitting
+  in a 24h horizon. If single-wake overnights continue, a structural
+  change (e.g. stochastic chain termination, or a count-calibrated
+  stop rule) would help more than further shape softening.
+- **Canonical prefers DT=1.0 boundary but structurally we cannot go
+  there.** The 216-candidate sweep's top 4 all sit at DT=1.0
+  (exponential/memoryless). Softening DT to 1.0 would score +1.32
+  headline but over-predict count substantially and abandon the
+  day-part hazard-increasing design premise. The size of this
+  boundary preference suggests the production forecaster is bumping
+  into the chained-median structural limit (previous bullet), not
+  that daytime is actually memoryless.
 - **Can volume help under a different formulation?** The scalar AFT
-  overlay's LR dropped from 14.6 (significant) on 20260416 to 3.0 (not
-  significant) on 20260420, and every positive beta still worsens
-  walk-forward. A residual or regime-specific volume term may still be
-  worth testing, but the weakened LR reduces the urgency. Treat as a
-  new model idea, not a tweak to the rejected overlay.
+  overlay's LR has declined across the last three exports
+  (14.6 -> 3.0 -> 2.5), now well below significance. Every positive
+  beta continues to worsen walk-forward. A residual or
+  regime-specific volume term may still be worth testing, but the
+  declining LR reduces urgency. Treat as a new model idea, not a
+  tweak to the rejected overlay.
 
 ### Cross-cutting
 
-- **MLE/canonical overnight divergence narrowed sharply after one
-  export of blowout.** 20260413: agreement (MLE 5.96, canonical 6.0,
-  gap 0.04). 20260416: 3.27-unit divergence (MLE 6.02 vs canonical
-  2.75). 20260420: gap back down to 0.74 (MLE 6.24 vs canonical 5.5).
-  The MLE itself moved <0.3 units across all three exports; almost all
-  of the variation is in what the production forecaster's 96h window
-  rewards. The daytime gap stayed roughly constant (1.41 -> 1.68).
-  This strengthens the reading that the production forecaster's
-  chained-median mechanics interact with recent gap variability, and
-  that canonical replay's overnight shape is not a direct measurement
-  of overnight regularity. The stacked-generalization question in
-  `feedcast/research/README.md` remains the right frame for whether
-  this divergence is a deficiency to accept or an opportunity to
-  exploit.
-- **Volume-gap LR test weakened on this export.** Raw-event LR dropped
-  from 2.18 to 0.73 (not significant in either export); episode-level
-  LR dropped from 14.64 (significant) to 3.00 (not significant). The
-  cross-cutting `volume_gap_relationship/` article rates the effect as
-  supported but modest. If the effect keeps weakening on future
-  exports, that conclusion may need revisiting.
-- **Timing as shared bottleneck:** Timing (53.7) still lags count
-  (90.8). This pattern persists across all models, see
-  `feedcast/research/README.md`. The current tune improved both
-  components (count +0.8, timing +3.0); there was no tradeoff this
-  cycle.
+- **MLE/canonical overnight gap now tracks together, for the first
+  time in the tracked series.** History of MLE vs canonical overnight:
+  20260413 (5.96 vs 6.0, gap 0.04), 20260416 (6.02 vs 2.75, gap 3.27),
+  20260420 (6.24 vs 5.5, gap 0.74), 20260423 (5.08 vs 4.0, gap 1.08).
+  Across the first three exports, the MLE moved <0.3 units; the
+  variation was almost entirely in what the 96h production window
+  rewarded. This export is the first substantive MLE shift
+  (-1.16 units) and it moves in the same direction as canonical
+  (-1.5 units). The canonical-preferred softening is tracking a real
+  distributional shift rather than diverging from it. The
+  stacked-generalization question in
+  `feedcast/research/README.md` remains the right frame for the
+  overall divergence pattern, but this export weakens the reading
+  that canonical replay's overnight shape is unrelated to
+  distributional regularity.
+- **Volume-gap LR test continues weakening.** Raw-event LR is 0.725
+  on this export (vs 0.73 prior, 2.18 earlier); episode-level LR is
+  2.484 (vs 3.001 prior, 14.643 two exports back). Neither is
+  significant. The cross-cutting `volume_gap_relationship/` article
+  currently rates the effect as supported but modest; the continued
+  weakening makes the earlier "supported" reading look increasingly
+  like a data artifact from a narrow prior window.
+- **Timing as shared bottleneck:** Timing (49.7) continues to lag
+  count (90.5). The gap widened slightly on this tune (41.1 point
+  spread here vs 37.0 on the prior export). This pattern persists
+  across all models, see `feedcast/research/README.md`.

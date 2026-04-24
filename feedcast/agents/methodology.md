@@ -11,12 +11,11 @@ starts the gap and assigned to one of four sub-periods: evening
 (19:00-22:00), deep night (22:00-03:00), early morning (03:00-07:00),
 and daytime (07:00-19:00). Within each sub-period, the recency-weighted
 median of observed gaps yields a characteristic gap duration. For this
-run: evening 4.76h (n=6), deep night 3.27h (n=11), early morning 3.38h
-(n=9), daytime 2.28h (n=30).
+run: evening 5.78h (n=7), deep night 3.74h (n=9), early morning 3.04h
+(n=8), daytime 2.07h (n=31).
 
 Starting from the cutoff, the forecast steps forward by applying the
 sub-period gap that matches the clock hour of each predicted feed's
-start. Feed count (8 episodes over 24 hours) aligns with the typical
-recent daily episode count of 8-9. Volume is a flat 4.0 oz per
-predicted episode, the recency-weighted median across recent episode
-volumes.
+start. Feed count (8 episodes over 24 hours) matches the stable recent
+daily episode count of 8. Volume is a flat 4.0 oz per predicted
+episode, the recency-weighted median across recent episode volumes.

@@ -1,6 +1,6 @@
 # Silas Feeding Forecast
 
-**Monday, April 20, 2026** · 52 days old · Cutoff: 6:05 PM
+**Thursday, April 23, 2026** · 55 days old · Cutoff: 7:11 AM
 
 ## Next Feeds
 
@@ -12,37 +12,35 @@
 
 ## Trend Insights
 
-**The newest four days (Apr 17-20, 30 episodes since the last run) introduce one real new pattern:** Silas is now holding a longer stretch between his evening feed and his first overnight feed. The last three nights all ran 4.3-4.8 hours end-of-evening to first night feed (Apr 17→18: 4.8 h, Apr 18→19: 4.3 h, Apr 19→20: 4.8 h), compared with 3.0-3.8 hours in the prior baseline. That is the first clear sign of a bedtime window beginning to consolidate. The deep-night rhythm after midnight has not changed — feeds are still about every 3.3-3.7 hours from midnight to dawn — so the gain is at the bookend, not in the middle of the night. Multi-feed clusters also became rare in the new window: only one across four days (a 3.5 + 1.0 oz top-up on Apr 18), down from roughly one a day earlier in the week.
+**The newest 60 hours (21 feeds since the Apr 20 evening run) push the consolidation story further than the prior report saw.** The bedtime stretch, from Silas's last evening feed to his first overnight feed, jumped from the 4.3-4.8 hour band of Apr 17-19 to 5.8 hours on Apr 21 (19:13 to 01:00) and 6.6 hours on Apr 22 (19:36 to 02:09). The Apr 22 to 23 overnight is the standout: the 02:09 feed was the only wake-up between 19:36 and the 07:11 morning feed, an 11.5-hour overnight window covered by a single feed. Two consecutive nights now show a much longer first stretch than anything in the baseline, so this reads as a real shift rather than noise. Volume in the new window has narrowed sharply too: 16 of 21 new feeds were exactly 4.00 oz, with only one 3.25 oz feed and a 2 oz top-up as outliers. Multi-feed clusters stayed at zero across the entire new window, continuing the pattern the prior report flagged for Apr 19-20.
 
-**Seven-day context:** Intake is sitting still while the pattern cleans up. Per-episode volumes hover around 4 oz every day (3.72-4.25 oz), daily intake stays in a 27-34 oz band, and episode count floats between 7 and 9 as Silas trades feed size for frequency. Daytime spacing is a comfortable 2-3 hours. Today (Apr 20) is the tidiest day of the window so far: every one of the six feeds to date has been at least 4 oz, all spaced 2.1-3.8 hours apart, with no clusters.
+**Seven-day context.** Daily intake has settled into a tight 30-34 oz band across 8 episodes per day (Apr 17-22), with the per-episode average sitting at 3.7-4.3 oz every day. Daytime cadence is unchanged at roughly 1.5-3 hours between feeds, often with a small 2 oz top-up around 17:00-19:00 before the long bedtime gap. The overall picture is that Silas is converging on a simple shape: roughly 6-7 daytime feeds of 4 oz spaced 2-3 hours apart, an evening top-up, then one wake-up overnight before a 6-7 AM morning feed. Two weeks ago the same baseline showed shorter overnight gaps and more frequent top-ups; that pattern is fading.
 
-| Day | Episodes | Total | Avg/Ep | ≥4 oz | Multi | Longest night gap |
-|-----|:--------:|:-----:|:------:|:-----:|:-----:|:-----------------:|
-| Apr 14 | 9 | 33.9 oz | 3.77 oz | 5/9 | 0 | 3.8 h |
-| Apr 15 | 8 | 31.5 oz | 3.94 oz | 4/8 | 1 | 6.3 h\* |
-| Apr 16 | 8 | 33.0 oz | 4.12 oz | 6/8 | 1 | 3.4 h |
-| **Apr 17** | **7** | **27.1 oz** | **3.87 oz** | **5/7** | **0** | **4.8 h** |
-| **Apr 18** | **8** | **34.0 oz** | **4.25 oz** | **7/8** | **1** | **4.3 h** |
-| **Apr 19** | **9** | **33.5 oz** | **3.72 oz** | **6/9** | **0** | **4.8 h** |
-| **Apr 20†** | **6** | **24.5 oz** | **4.08 oz** | **6/6** | **0** | **3.7 h** |
+| Day | Episodes | Total | Avg/Ep | >=4 oz | Multi | Bedtime gap |
+|-----|:--------:|:-----:|:------:|:------:|:-----:|:-----------:|
+| Apr 17 | 7 | 27.1 oz | 3.87 oz | 5/7 | 0 | 4.8 h |
+| Apr 18 | 8 | 34.0 oz | 4.25 oz | 7/8 | 1 | 4.3 h |
+| Apr 19 | 9 | 33.5 oz | 3.72 oz | 6/9 | 0 | 4.8 h |
+| Apr 20 | 8 | 30.5 oz | 3.81 oz | 7/8 | 0 | 3.5 h\* |
+| **Apr 21** | **8** | **30.4 oz** | **3.79 oz** | **7/8** | **0** | **5.8 h** |
+| **Apr 22** | **8** | **31.2 oz** | **3.91 oz** | **7/8** | **0** | **6.6 h** |
 
-\*Follows the 5-7 PM three-feed cluster called out in the prior report.
-†Through the 6:05 PM cutoff only.
+\* Apr 20's bedtime gap was broken by a 2 oz top-up at 19:50 that did not cluster with the prior 18:05 feed; the next stretch ran 19:50 to 23:22.
 
 ## Retrospective Accuracy
 
-The "Last Run" column scores prior run `20260416-223550` against actuals observed in the current export (horizon 24.0h, coverage 100%).
-The "Historical" column is the weighted mean across 9 stored retrospectives (4 full 24h, avg coverage 71%), reflecting the model versions that made those earlier predictions.
+The "Last Run" column scores prior run `20260420-190913` against actuals observed in the current export (horizon 24.0h, coverage 100%).
+The "Historical" column is the weighted mean across 10 stored retrospectives (5 full 24h, avg coverage 74%), reflecting the model versions that made those earlier predictions.
 Higher is better (0-100 scale).
 
 | Model | Last Run | Historical |
 | ----- | -------: | ---------: |
-| Consensus Blend | 79.4 | 59.4 |
-| Survival Hazard | 73.0 | 61.4 |
-| Analog Trajectory | 70.8 | 60.9 |
-| Slot Drift | 69.8 | 61.4 |
-| Agent Inference | 65.6 | 66.9 |
-| Latent Hunger State | 60.1 | 62.7 |
+| Slot Drift | 73.5 | 63.0 |
+| Survival Hazard | 65.6 | 61.9 |
+| Consensus Blend | 62.1 | 59.8 |
+| Latent Hunger State | 60.5 | 62.4 |
+| Analog Trajectory | 60.4 | 60.8 |
+| Agent Inference | 60.2 | 66.0 |
 
 
 ## Methodologies
@@ -215,18 +213,17 @@ starts the gap and assigned to one of four sub-periods: evening
 (19:00-22:00), deep night (22:00-03:00), early morning (03:00-07:00),
 and daytime (07:00-19:00). Within each sub-period, the recency-weighted
 median of observed gaps yields a characteristic gap duration. For this
-run: evening 4.76h (n=6), deep night 3.27h (n=11), early morning 3.38h
-(n=9), daytime 2.28h (n=30).
+run: evening 5.78h (n=7), deep night 3.74h (n=9), early morning 3.04h
+(n=8), daytime 2.07h (n=31).
 
 Starting from the cutoff, the forecast steps forward by applying the
 sub-period gap that matches the clock hour of each predicted feed's
-start. Feed count (8 episodes over 24 hours) aligns with the typical
-recent daily episode count of 8-9. Volume is a flat 4.0 oz per
-predicted episode, the recency-weighted median across recent episode
-volumes.
+start. Feed count (8 episodes over 24 hours) matches the stable recent
+daily episode count of 8. Volume is a flat 4.0 oz per predicted
+episode, the recency-weighted median across recent episode volumes.
 
 ---
 
-*Export: `export_narababy_silas_20260420.csv` · Dataset: `sha256:32f132d7...`
-· Commit: `8c541c3`
-· Generated: 2026-04-20 19:41:29*
+*Export: `export_narababy_silas_20260423.csv` · Dataset: `sha256:086c63c9...`
+· Commit: `081b653`
+· Generated: 2026-04-23 17:21:21*

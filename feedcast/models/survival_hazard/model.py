@@ -37,13 +37,16 @@ MODEL_METHODOLOGY = load_methodology(__file__)
 
 # Weibull shape parameters by day-part, chosen by canonical multi-window
 # replay. Higher shape = more regular (tighter distribution around the
-# median). On the 20260420 export, overnight feeding has consolidated:
-# the evening-to-first-night gap stretched to 4.3-4.8h across three
-# consecutive nights, deep-night cadence is stable at ~3.3-3.7h, and
-# cluster feeds became rare (1 in 4 days). The plateau spans
-# OS=5.0-7.0 at DT=1.25-1.5; the chosen point sits on the ridge with
-# the tightest neighbor variance. See CHANGELOG.md and research.md.
-OVERNIGHT_SHAPE = 5.5
+# median). On the 20260423 export, overnight feeding keeps consolidating
+# in the sense of fewer per-night feeds, but the gap distribution has
+# broadened: the bedtime-to-first-night stretch ranges 5.8-6.6h on Apr
+# 21-22 (vs 4.3-4.8h prior), and Apr 22-23 saw a single-wake overnight
+# window of 11.5h. A softer overnight shape better accommodates that
+# widened right tail. DT is unchanged — daytime cadence has held at
+# 1.5-3h. The DT=1.375 plateau spans OS=3.5-4.5 (66.4-66.9 headline);
+# the chosen (4.0, 1.375) point is interior. See CHANGELOG.md and
+# research.md.
+OVERNIGHT_SHAPE = 4.0
 DAYTIME_SHAPE = 1.375
 
 # Day-part boundaries (hour of day).

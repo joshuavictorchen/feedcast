@@ -2,15 +2,25 @@
 
 from __future__ import annotations
 
+import io
 import json
 import subprocess
 import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from feedcast.agent_runner import invoke_agent, validate_agent_forecast
+
+
+def _fake_proc(returncode: int = 0, stdout: str = "") -> MagicMock:
+    """Return a MagicMock standing in for subprocess.Popen."""
+    proc = MagicMock(spec=subprocess.Popen)
+    proc.stdout = io.StringIO(stdout)
+    proc.returncode = returncode
+    proc.wait.return_value = returncode
+    return proc
 
 
 class InvokeAgentTests(unittest.TestCase):
@@ -26,34 +36,112 @@ class InvokeAgentTests(unittest.TestCase):
                 "Hello {{name}} from {{place}}.\n",
                 encoding="utf-8",
             )
-            expected = subprocess.CompletedProcess(
-                args=["claude"],
-                returncode=0,
-                stdout="ok",
-                stderr="",
-            )
 
             with patch(
-                "feedcast.agent_runner.subprocess.run",
-                return_value=expected,
-            ) as run_mock:
-                result = invoke_agent(
+                "feedcast.agent_runner.subprocess.Popen",
+                return_value=_fake_proc(),
+            ) as popen_mock:
+                invoke_agent(
                     "claude",
                     prompt_path,
                     {"name": "Silas", "place": "home"},
                     timeout=123,
                 )
 
-        self.assertIs(result, expected)
-        call_args, call_kwargs = run_mock.call_args
-        command = call_args[0]
+        command = popen_mock.call_args.args[0]
         self.assertEqual(
-            command[:6],
-            ["claude", "--model", "claude-opus-4-7", "--effort", "xhigh", "-p"],
+            command,
+            [
+                "claude",
+                "--model", "claude-opus-4-7",
+                "--effort", "xhigh",
+                "-p",
+                "Hello Silas from home.\n",
+            ],
         )
-        self.assertEqual(command[-1], "Hello Silas from home.\n")
-        self.assertEqual(call_kwargs["timeout"], 123)
-        self.assertTrue(call_kwargs["check"])
+        popen_mock.return_value.wait.assert_called_with(timeout=123)
+
+    def test_invoke_agent_forwards_model_and_effort_overrides(self) -> None:
+        """Caller-supplied model and effort land in the command."""
+        with tempfile.TemporaryDirectory(
+            prefix="feedcast-agent-runner-test-"
+        ) as temp_dir:
+            prompt_path = Path(temp_dir) / "prompt.md"
+            prompt_path.write_text("hi\n", encoding="utf-8")
+
+            with patch(
+                "feedcast.agent_runner.subprocess.Popen",
+                return_value=_fake_proc(),
+            ) as popen_mock:
+                invoke_agent(
+                    "claude",
+                    prompt_path,
+                    {},
+                    model="claude-sonnet-4-6",
+                    effort="medium",
+                )
+
+        command = popen_mock.call_args.args[0]
+        self.assertIn("claude-sonnet-4-6", command)
+        self.assertIn("medium", command)
+
+    def test_invoke_agent_dispatches_codex_with_effort(self) -> None:
+        """Codex invocation embeds effort in the -c override."""
+        with tempfile.TemporaryDirectory(
+            prefix="feedcast-agent-runner-test-"
+        ) as temp_dir:
+            prompt_path = Path(temp_dir) / "prompt.md"
+            prompt_path.write_text("hi\n", encoding="utf-8")
+
+            with patch(
+                "feedcast.agent_runner.subprocess.Popen",
+                return_value=_fake_proc(),
+            ) as popen_mock:
+                invoke_agent("codex", prompt_path, {})
+
+        command = popen_mock.call_args.args[0]
+        self.assertEqual(command[0], "codex")
+        self.assertEqual(command[1], "exec")
+        self.assertIn("gpt-5.4", command)
+        self.assertIn('model_reasoning_effort="xhigh"', command)
+
+    def test_invoke_agent_raises_on_nonzero_exit(self) -> None:
+        """Non-zero return code surfaces as a RuntimeError."""
+        with tempfile.TemporaryDirectory(
+            prefix="feedcast-agent-runner-test-"
+        ) as temp_dir:
+            prompt_path = Path(temp_dir) / "prompt.md"
+            prompt_path.write_text("hi\n", encoding="utf-8")
+
+            with patch(
+                "feedcast.agent_runner.subprocess.Popen",
+                return_value=_fake_proc(returncode=2),
+            ):
+                with self.assertRaisesRegex(RuntimeError, "exit code 2"):
+                    invoke_agent("claude", prompt_path, {})
+
+    def test_invoke_agent_raises_on_timeout(self) -> None:
+        """TimeoutExpired from wait() becomes a RuntimeError after kill."""
+        with tempfile.TemporaryDirectory(
+            prefix="feedcast-agent-runner-test-"
+        ) as temp_dir:
+            prompt_path = Path(temp_dir) / "prompt.md"
+            prompt_path.write_text("hi\n", encoding="utf-8")
+
+            proc = _fake_proc()
+            proc.wait.side_effect = [
+                subprocess.TimeoutExpired(cmd="claude", timeout=1),
+                0,
+            ]
+
+            with patch(
+                "feedcast.agent_runner.subprocess.Popen",
+                return_value=proc,
+            ):
+                with self.assertRaisesRegex(RuntimeError, "exceeded"):
+                    invoke_agent("claude", prompt_path, {}, timeout=1)
+
+            proc.kill.assert_called_once()
 
     def test_invoke_agent_rejects_missing_context(self) -> None:
         """Missing placeholders should fail before invoking the CLI."""

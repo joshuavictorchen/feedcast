@@ -7,6 +7,7 @@ import logging
 import math
 import re
 import subprocess
+import threading
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -16,6 +17,11 @@ logger = logging.getLogger(__name__)
 
 AGENT_TIMEOUT_SECONDS = 1800
 AGENT_TARGET_RUNTIME_SECONDS = 1200
+DEFAULT_EFFORT = "xhigh"
+_DEFAULT_MODELS = {
+    "claude": "claude-opus-4-7",
+    "codex": "gpt-5.4",
+}
 _PLACEHOLDER_PATTERN = re.compile(r"{{\s*([A-Za-z0-9_]+)\s*}}")
 
 
@@ -23,18 +29,23 @@ def invoke_agent(
     agent: str,
     prompt_path: Path,
     context: dict[str, str],
+    *,
+    model: str | None = None,
+    effort: str = DEFAULT_EFFORT,
     timeout: int = AGENT_TIMEOUT_SECONDS,
-) -> subprocess.CompletedProcess[str]:
-    """Render a prompt file and invoke one CLI agent.
+    label: str | None = None,
+) -> None:
+    """Render a prompt file and invoke one CLI agent with live streaming.
 
     Args:
         agent: Agent CLI to invoke (`claude` or `codex`).
         prompt_path: Prompt markdown file.
         context: Placeholder values used to render the prompt.
+        model: Override the default model for this agent.
+        effort: Reasoning effort level forwarded to the CLI.
         timeout: Process timeout in seconds.
-
-    Returns:
-        The completed subprocess result.
+        label: Prefix used when streaming agent output to the logger. Defaults
+            to the agent name.
 
     Raises:
         ValueError: If the prompt has unresolved placeholders or the agent is
@@ -42,24 +53,40 @@ def invoke_agent(
         RuntimeError: If the CLI exits non-zero or times out.
     """
     prompt = _render_prompt(prompt_path, context)
+    command = _agent_command(agent, prompt, model=model, effort=effort)
+    log_label = label or agent
+
+    proc = subprocess.Popen(
+        command,
+        cwd=_repo_root(),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        bufsize=1,
+    )
+    pump = threading.Thread(
+        target=_stream_output,
+        args=(proc, log_label),
+        daemon=True,
+    )
+    pump.start()
 
     try:
-        return subprocess.run(
-            _agent_command(agent, prompt),
-            cwd=_repo_root(),
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-            check=True,
-        )
-    except subprocess.CalledProcessError as error:
-        stderr = error.stderr.strip()
-        raise RuntimeError(
-            f"{agent} failed with exit code {error.returncode}: "
-            f"{stderr or 'no stderr'}"
-        ) from error
+        proc.wait(timeout=timeout)
     except subprocess.TimeoutExpired as error:
-        raise RuntimeError(f"{agent} exceeded {timeout} seconds.") from error
+        proc.kill()
+        proc.wait()
+        pump.join(timeout=5)
+        raise RuntimeError(
+            f"{agent} ({log_label}) exceeded {timeout} seconds."
+        ) from error
+
+    pump.join(timeout=5)
+
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"{agent} ({log_label}) failed with exit code {proc.returncode}."
+        )
 
 
 def validate_agent_forecast(
@@ -173,15 +200,21 @@ def _render_prompt(prompt_path: Path, context: dict[str, str]) -> str:
     return rendered
 
 
-def _agent_command(agent: str, prompt: str) -> list[str]:
+def _agent_command(
+    agent: str,
+    prompt: str,
+    *,
+    model: str | None,
+    effort: str,
+) -> list[str]:
     """Return the CLI command used to invoke one agent."""
     if agent == "claude":
         return [
             "claude",
             "--model",
-            "claude-opus-4-7",
+            model or _DEFAULT_MODELS["claude"],
             "--effort",
-            "xhigh",
+            effort,
             "-p",
             prompt,
         ]
@@ -190,12 +223,20 @@ def _agent_command(agent: str, prompt: str) -> list[str]:
             "codex",
             "exec",
             "--model",
-            "gpt-5.4",
+            model or _DEFAULT_MODELS["codex"],
             "-c",
-            'model_reasoning_effort="xhigh"',
+            f'model_reasoning_effort="{effort}"',
             prompt,
         ]
     raise ValueError(f"Unsupported agent: {agent}")
+
+
+def _stream_output(proc: subprocess.Popen[str], label: str) -> None:
+    """Log each line the agent subprocess emits while it runs."""
+    if proc.stdout is None:
+        return
+    for line in proc.stdout:
+        logger.info("[%s] %s", label, line.rstrip())
 
 
 def _parse_datetime(raw_value: object, forecast_path: Path) -> datetime:

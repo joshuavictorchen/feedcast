@@ -115,6 +115,10 @@ A full run takes a few minutes, most of it the agents thinking.
 # Use Codex instead of Claude
 .venv/bin/python scripts/run_forecast.py --agent codex
 
+# Lower reasoning effort or override the model (defaults: xhigh, claude-opus-4-7)
+.venv/bin/python scripts/run_forecast.py --effort high
+.venv/bin/python scripts/run_forecast.py --model claude-sonnet-4-6
+
 # Scripted models only, no agents
 .venv/bin/python scripts/run_forecast.py --no-agents
 
